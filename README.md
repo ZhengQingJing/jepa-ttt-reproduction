@@ -82,6 +82,8 @@ We replayed the released arm commands in MuJoCo. The Cube display camera uses a 
 
 ## Results
 
+[Baseline and ablation protocols](experiments/v2/) · [All archived comparisons](results/additional-measurements.md) · [PushT diagnosis](results/pusht-diagnostics/)
+
 For each shift we ran **three 500-episode deployments** from one offline checkpoint. Every 50 episodes we evaluated on the same 100 held-out starts. The shaded regions show one sample standard deviation across deployment runs.
 
 ![Held-out terminal scores over 500 episodes for Two-Room, Reacher and OGBench-Cube, with fixed baselines and one-standard-deviation bands.](docs/media/curves-en.png)
@@ -96,6 +98,10 @@ For each shift we ran **three 500-episode deployments** from one offline checkpo
 | [Reacher · Harmonic](results/additional/reacher/harmonic/) | 0.190 | **0.741 ± 0.088** | 0.688 | 15.0% → 30.7% |
 | [Cube · Quadratic](results/additional/cube/quadratic/) | 0.206 | **0.641 ± 0.012** | 0.628 | 26.0% → 98.3% |
 | [Cube · Delayed](results/additional/cube/delayed/) | 0.057 | **0.645 ± 0.003** | 0.643 | 0.0% → 100.0% |
+
+### PushT · A failure worth checking
+
+PushT scores peak block coverage. We report it separately from the six terminal-score tasks above. On contact rotation, peak coverage improved from **0.135 to 0.577**. On action rotation it improved from **0.075 to 0.084**, far below the paper’s **0.490**. In our pinned simulator the pusher can leave the camera almost immediately. Copying the last latent beats the adapted model on the resulting nearly static diagnostic trajectories. [See both replays, the 100-trajectory audit and the separate clipping test](results/pusht-diagnostics/).
 
 ### Which starts improved?
 
@@ -176,7 +182,7 @@ python scripts/reproduce.py wave
 |---|---|---|
 | [Reacher](experiments/reacher/README.md) | Joint-phase and harmonic motor fields | [Replay commands](experiments/reacher/replay/) |
 | [OGBench-Cube](experiments/cube/README.md) | Quadratic coupling and delayed cyclic actuation | [Replay commands](experiments/cube/replay/) |
-| [PushT](experiments/pusht/README.md) | Rotated pusher target or contact displacement | Implementation and simulator checks only |
+| [PushT](experiments/pusht/README.md) | Rotated pusher target or contact displacement | [Both shifts and simulator audit](results/pusht-diagnostics/) |
 
 The [v1.1.0 arm release](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.1.0) includes weights, offline traces, paired videos and replay records. See the [setup and checksum instructions](results/robot-arms/README.md) and the [shared benchmark driver](src/benchmark.py).
 

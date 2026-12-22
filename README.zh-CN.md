@@ -82,6 +82,8 @@
 
 ## 实验结果
 
+[基线与消融实验运行方法](experiments/v2/) · [归档实验对照表](results/additional-measurements.md) · [PushT 异常诊断](results/pusht-diagnostics/)
+
 每种扰动都从同一份离线权重出发，**独立部署三次，每次 500 轮**。每隔 50 轮，用相同的 100 个留出起点评测一次。曲线阴影表示三次部署之间的一个样本标准差。
 
 ![Two-Room、Reacher 和 OGBench-Cube 共六种动力学变化下，500 轮部署中的平均终点得分、标准差和冻结基线。](docs/media/curves-zh.png)
@@ -96,6 +98,10 @@
 | [Reacher · 谐波扰动](results/additional/reacher/harmonic/) | 0.190 | **0.741 ± 0.088** | 0.688 | 15.0% → 30.7% |
 | [Cube · 二次串扰](results/additional/cube/quadratic/) | 0.206 | **0.641 ± 0.012** | 0.628 | 26.0% → 98.3% |
 | [Cube · 循环延迟](results/additional/cube/delayed/) | 0.057 | **0.645 ± 0.003** | 0.643 | 0.0% → 100.0% |
+
+### PushT · 推杆为什么消失了？
+
+PushT 统计整段执行中 T 形物块与目标的最高重叠率，和上方六组终点得分分开列出。接触旋转从 **0.135 提高到 0.577**。动作旋转从 **0.075 提高到 0.084**，低于论文的 **0.490**。在我们使用的模拟器版本中，推杆很快就飞出了画面。此后观察几乎静止，直接复制最后一次看到的表征，预测误差甚至低于适应后的模型。[查看回放、100 条轨迹核验和单独的边界对照](results/pusht-diagnostics/)。
 
 ### 哪些起点有提升？
 
@@ -176,7 +182,7 @@ python scripts/reproduce.py wave
 |---|---|---|
 | [Reacher](experiments/reacher/README.md) | 关节相位扰动和谐波扰动 | [重放动作记录](experiments/reacher/replay/) |
 | [OGBench-Cube](experiments/cube/README.md) | 三轴二次串扰和循环延迟 | [重放动作记录](experiments/cube/replay/) |
-| [PushT](experiments/pusht/README.md) | 推杆目标旋转或接触位移旋转 | 提供任务实现和模拟器检查，未列入上方六组成绩 |
+| [PushT](experiments/pusht/README.md) | 推杆目标旋转或接触位移旋转 | [两组成绩与模拟器诊断](results/pusht-diagnostics/) |
 
 [v1.1.0 机械臂资源](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.1.0)包含模型权重、离线轨迹、配对视频和回放记录。另见[安装与校验说明](results/robot-arms/README.md)和[共用的评测脚本](src/benchmark.py)。
 

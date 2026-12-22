@@ -1,0 +1,150 @@
+# JEPA-TTT baselines and controlled comparisons
+
+These experiments follow [JEPA-TTT v2, sections 7–15](https://arxiv.org/html/2610.00722v2#S7). We also retain the [matched reset experiment in v1](https://arxiv.org/html/2610.00722v1#S12.SS1). The two versions use different persistence tests.
+
+## What each experiment isolates
+
+| Method key | What learns | What persists across episodes |
+|---|---|---|
+| `frozen` | No updates | Offline weights |
+| `dense-replay` | Action encoder, predictor, prediction projection | Parameters, AdamW moments, all overlapping windows |
+| `sparse-replay` | Same modules, same number of updates | Block-aligned windows with repeated access |
+| `sparse` | Same modules, block-aligned examples once | Weights, optimizer, unconsumed examples |
+| `matched-sparse` | Block-aligned examples repeated to match dense exposure | Same as sparse |
+| `dense` | Overlapping examples once in time order | Same as sparse |
+| `action-only` | Action encoder only | Weights, optimizer, dense replay |
+| `correction` | An initially identity action mapping with two 128-unit SiLU hidden layers | Residual network, optimizer, dense replay |
+| `full` | Visual encoder, latent projection and all prediction components | Weights, normalization buffers, optimizer and raw frames |
+| `persistent` / `reset` | Same three components as dense replay, batches of eight within each episode | Keep weights and optimizer / restore both |
+| `ada-trainable` / `ada-frozen` | Last predictor block and final norm, optionally the visual projection head | Reload source weights before every trial |
+| `ada-retained` | Last predictor block, final norm, visual projection head | Keep adapted weights and buffers, clear history |
+| PPO-TTT | Gaussian policy, value function and shared CNN | Policy, value function and Adam state |
+| FOWM | Pixel TD-MPC model, reward model, critics, value function and actor | Online weights, optimizer state and replay |
+
+PPO-TTT and FOWM receive oracle task scores during adaptation. The JEPA methods plan with a frozen learned reward head. Simulator coordinates, joint angles and coverage labels are used to define and evaluate the tasks. They are never concatenated to the learned visual state.
+
+## Setup
+
+Use Linux and Python 3.11. Run from the repository root after following the [base environment instructions](../../README.md#reproduce). Use the task-specific dependencies for [PushT](../pusht/), [Reacher](../reacher/) and [Cube](../cube/). They may be installed in separate environments. The MuJoCo arms support EGL on the GPU. For software rendering with matching Mesa libraries set `MUJOCO_GL=osmesa` and `PYOPENGL_PLATFORM=osmesa` before Python starts.
+
+```bash
+python -m pip install opencv-python-headless==4.11.0.86 PyYAML tqdm
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
+export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
+python scripts/download_assets.py
+```
+
+The Two-Room checkpoints live under `models/`. The [arm assets](../../results/robot-arms/) put Reacher weights in `models/reacher/` and Cube weights in `experiments/cube/models/`. Override `CUBE_MODELS` for a different Cube directory. PushT uses `experiments/pusht/models/world.pt` and `reward.pt` from its offline training guide.
+
+| Task key | Shifts | Steps per deployment episode | Score used for evaluation |
+|---|---|---:|---|
+| `two` | `grid`, `wave` | 50 | Final distance-based score via the doorway |
+| `pusht` | `action`, `contact` | 300 | Maximum overlap reached during the rollout |
+| `reacher` | `joint-phase`, `harmonic` | 50 | Final wrapped joint-angle score |
+| `cube` | `quadratic`, `delayed` | 50 | Final end-effector distance score |
+
+## Run the JEPA controls
+
+```bash
+python experiments/v2/verify.py --output runs/v2/checks/numerics.json
+python experiments/v2/run_jepa.py two --out runs/v2/formal \
+  --modes dense-replay action-only correction full sparse-replay ada-retained
+python experiments/v2/run_jepa.py two --out runs/v2/formal \
+  --modes ada-trainable ada-frozen sparse matched-sparse dense persistent reset
+```
+
+Substitute a task key to run both of its shifts. Select a subset with `--shifts grid` or `--seeds 0`. The paper-budget defaults use 256 candidates, 32 elites and six CEM iterations. Five blocks of five commands are predicted, one block is executed. The discount is 0.99 per block. Evaluations at episodes 0, 50, …, 500 use the same 100 held-out starts with adaptation disabled. Deployment continues after goal hits to fix interaction counts. Episodic AdaJEPA instead evaluates 100 fresh trials per seed with updates inside each trial. Its episode-average score supplies both reported metrics.
+
+For the short matched comparisons, keep a separate output directory.
+
+```bash
+python experiments/v2/run_jepa.py two --out runs/v2/paired \
+  --modes dense-replay action-only correction full sparse-replay ada-retained \
+          ada-trainable ada-frozen sparse matched-sparse dense persistent reset \
+  --episodes 16 --period 16 --eval-n 8 --ada-episodes 8 \
+  --samples 32 --elites 4 --iterations 3 --chunk 4 --save-period 8
+```
+
+Short runs check learning under limited interaction. With a single evaluation after adaptation, only the endpoint and the change from initialization are informative. The two-point trapezoid is unsuitable for measuring the shape of the learning curve. Keep it separate from paper AUCs.
+
+### Implementation choices
+
+- Window starts advance one raw step at a time for dense sampling and five for sparse sampling. A dense window is admitted after 20 observation rows. A 50-step deployment supplies 32 dense windows, a 300-step deployment supplies 282. Accumulating one update per 64 new windows gives 250 and 2,203 AdamW updates per 500 episodes, respectively. Sparse replay uses replacement only while fewer than 64 windows are available.
+- The action-correction network sees the current latent, the current normalized command block and its two predecessors, left-padded by zeros in normalized coordinates. It predicts a residual. The corrected commands are clipped to the original action bounds **inside the predictor**. The simulator still receives the original proposal.
+- Full-model updates re-encode stored RGB frames. Both sides of the prediction error carry gradients. The SIGReg coefficient is 0.09 with 17 knots and 1,024 projections. Training mode is used during these updates. After an update, the planner re-encodes the observed context in evaluation mode. A 500-episode full-model PushT run uses about 22.7 GB of disk for raw-frame replay.
+- The [AdaJEPA](https://github.com/agentic-learning-ai-lab/adajepa) comparison follows the goal-image-free adaptation in the JEPA-TTT paper. It fits the five latest completed action segments with a fresh Adam optimizer per update, starting from the available prefix. Learning rates are 0.0005 for the predictor end and 0.00001 for the optional projection head. The retained variant updates after each block, yielding 5,000 updates on short tasks and 30,000 on PushT.
+- The matched persistence control streams complete batches of eight in episode order. It drops the unfinished suffix at the reset boundary. The ordinary streams retain their partial batches. Their optimization budgets differ.
+- CUDA graphs replay numerical operations with live parameters. Pass `--no-graph` for eager execution. The layout of the native pixel array is preserved because bfloat16 rounding can change CEM decisions. The numerical check compares the planner before and after a deliberate in-memory weight perturbation and replays archived AdaJEPA starts.
+
+## PPO-TTT
+
+```bash
+python experiments/v2/ppo.py pretrain two --out runs/v2/ppo
+python experiments/v2/ppo.py online two --shift grid --seed 0 \
+  --base runs/v2/ppo/two/source/best.pt --out runs/v2/formal-ppo
+```
+
+Run online seeds 0, 1 and 2 for each shift. Each seed gets a fresh optimizer. A 32/64/64-channel CNN feeds a 256-dimensional layer and diagonal Gaussian actor and value heads. During online learning, 10 episodes produce one group of updates, each with 10 epochs and minibatches of up to 512. The policy uses Adam at 0.0003, discount 0.99, GAE 0.95, ratio clipping 0.2, value coefficient 0.5, no entropy bonus and gradient norm limit 0.5. Evaluation uses the policy mean.
+
+We choose 84 × 84 RGB, one command per simulation step, a fixed-horizon return, four source-training epochs per rollout group and the task score after each move as the environment reward. The source budget is two million raw steps per task except PushT, which requests ten million and stops on a validation plateau. We use 100 distinct validation starts, first check near 20k steps, then about every 100k steps. Our PushT patience is 1.1 million steps without a higher validation score. Source checkpoint selection uses validation only. These choices fill details absent from the paper. Its reported selected steps are observations from the authors' runs.
+
+## FOWM
+
+The learner and actor are loaded directly from the [official implementation](https://github.com/yunhaif/fowm/tree/bf7985876eb4baa827f41567cb6fb47b5da93ed4). The replay adapter handles variable episode lengths and the image/action layout. Prepare source trajectories once for each task. `runs/v2/source` should contain `two/offline.npz`, the Reacher array directory as `reacher/`, the Cube offline array directory as `cube/`, and the PushT data directory with `packed/` as `pusht/`.
+
+```bash
+git clone https://github.com/yunhaif/fowm.git upstream/fowm
+git -C upstream/fowm checkout bf7985876eb4baa827f41567cb6fb47b5da93ed4
+mkdir -p runs/v2/source
+ln -s "$PWD/data" runs/v2/source/two
+python experiments/v2/fowm_data.py two --source runs/v2/source --output runs/v2/fowm-data
+python experiments/v2/fowm_offline.py two --fowm upstream/fowm \
+  --data runs/v2/fowm-data --output runs/v2/fowm-models
+python experiments/v2/verify_fowm.py --fowm upstream/fowm \
+  --data runs/v2/fowm-data --base runs/v2/fowm-models/two/offline-25000.pt \
+  --output runs/v2/checks/fowm.json
+python experiments/v2/fowm_online.py two --fowm upstream/fowm \
+  --data runs/v2/fowm-data --base runs/v2/fowm-models/two/offline-25000.pt \
+  --out runs/v2/formal-fowm --fast --chunk 4
+```
+
+For a reference planner using `TDMPC.act`, omit `--fast --chunk 4`. Both modes use 256 Gaussian proposals plus 25 actor proposals, five blocks, six iterations, 32 elites and an uncertainty coefficient of 1. We preserve sampling among the elites during evaluation as in the upstream implementation. The offline stage uses 25,000 updates with batches of 256 and expectile 0.9. Each online batch contains 32 offline and 32 online samples. The cumulative update count matches dense replay at the end of every episode. Actor optimization is additional compute.
+
+A transition needs a starting image, five commands and the image after those commands from the same episode. This rule retains 2,832 of our 3,000 Two-Room trajectories. The authors retained 2,825 from their own source data. All other tasks retain all 3,000 episodes. We use the score at the end of the block and discount 0.99. At the end of a replay sequence we repeat the last in-episode transition and use the upstream termination mask for the consistency, reward and critic losses. The unmasked upstream actor term also sees the repeated suffix. A time limit allows bootstrapping.
+
+## Common-state ranking
+
+```bash
+python experiments/v2/rank.py two grid --models runs/v2/paired \
+  --seed 0 --states 32 --out runs/v2/rank
+python scripts/audit_rankings.py --root runs/v2/rank --out runs/v2/summary/rank.csv
+```
+
+Two frozen-planner blocks set up each state. Seven models each propose a plan, and nine uniform plans complete the set. Every model scores the same 16 plans. We reset the simulator and replay the observed prefix before each plan. The three context frames must match exactly. We record true discounted returns, chosen actions, rank accuracy and regret relative to the best of the 16. Pairs with true-return differences at most 0.000001 are excluded. States with no valid pairs are counted separately. We measure reward-head MSE on common realized observations, undoing the PushT scale factor of ten.
+
+The training budget of the input checkpoints is part of each ranking record. A full-budget CEM evaluation of short-budget models remains a short-training comparison.
+
+## PushT action-boundary sensitivity
+
+The [diagnostic](../../results/pusht-diagnostics/) checks the native actuator first. This paired study compares raw and bounded rotation under equal online learning budgets. It keeps the original simulation and the intervention in separate output trees.
+
+```bash
+for variant in raw bounded; do
+  opt=()
+  if [[ "$variant" == bounded ]]; then opt=(--bound-rotated-target); fi
+  python experiments/v2/run_jepa.py pusht --shifts action --modes dense-replay \
+    --episodes 100 --period 25 --save-period 5 --eval-n 32 --chunk 4 \
+    --samples 32 --elites 4 --iterations 3 --out "runs/v2/pusht-paired/$variant" "${opt[@]}"
+done
+```
+
+## Audit saved runs
+
+```bash
+python scripts/audit_v2.py --inputs runs/v2 --output runs/v2/summary
+```
+
+The audit recalculates the original comparisons and summarizes only completed trials within each suite. It verifies optimizer counts, score definitions, seed identities, module fingerprints and separation of interactions and evaluations. Select the peak from the three-run mean curve, then compute the standard deviation across runs at that checkpoint. Report the final goal-hit rate separately. Keep short runs, single seeds and interventions visibly labeled.
+
+Use a separate directory per protocol. Resume only locally generated trusted training states. Training snapshots include optimizers and random number states. Portable evaluation weights and public JSON records are separate artifacts.

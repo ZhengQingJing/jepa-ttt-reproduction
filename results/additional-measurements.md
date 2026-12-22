@@ -4,6 +4,8 @@ Values are recomputed from the three complete runs linked in each row. ± is the
 
 | Task / shift / method | Paper best | Reproduced best | Paper AUC | Reproduced AUC | Paper final MSE | Reproduced final MSE |
 |---|---:|---:|---:|---:|---:|---:|
+| [pusht/action](additional/pusht/action) | 0.4900 | 0.0840 ± 0.0035 | 0.3780 | 0.0796 ± 0.0004 | 0.19988 | 0.0282 ± 0.0064 |
+| [pusht/contact](additional/pusht/contact) | 0.6190 | 0.5768 ± 0.0211 | 0.5550 | 0.5376 ± 0.0154 | 0.17751 | 0.1696 ± 0.0045 |
 | [reacher/joint-phase](additional/reacher/joint-phase) | 0.7580 | 0.6351 ± 0.0128 | 0.6190 | 0.3787 ± 0.0202 | 0.48927 | 0.2514 ± 0.0322 |
 | [reacher/harmonic](additional/reacher/harmonic) | 0.6880 | 0.7406 ± 0.0876 | 0.5180 | 0.4314 ± 0.0457 | 0.35488 | 0.2782 ± 0.0092 |
 | [cube/quadratic](additional/cube/quadratic) | 0.6280 | 0.6405 ± 0.0116 | 0.5300 | 0.5220 ± 0.0040 | 0.24754 | 0.1501 ± 0.0128 |
@@ -17,3 +19,6 @@ Values are recomputed from the three complete runs linked in each row. ± is the
 | [episodic-baseline/wave/frozen](additional/episodic-baseline/wave/frozen) | 0.5850 | 0.4171 ± 0.0055 | 0.5850 | 0.4171 ± 0.0055 | — | — |
 | [stream-controls/wave/sparse](additional/stream-controls/wave/sparse) | 0.5050 | 0.6559 ± 0.0213 | 0.4270 | 0.4464 ± 0.0073 | — | — |
 | [stream-controls/wave/matched-sparse](additional/stream-controls/wave/matched-sparse) | 0.7900 | 0.7320 ± 0.0037 | 0.6720 | 0.5994 ± 0.0102 | — | — |
+| [stream-controls/wave/dense](additional/stream-controls/wave/dense) | 0.7970 | 0.7530 ± 0.0060 | 0.6970 | 0.6594 ± 0.0099 | — | — |
+
+The [PushT audit](pusht-diagnostics/) examines the gap on action rotation. A no-motion forecast beats the learned predictor on its nearly static diagnostic trajectories. The main table retains the original deployment scores.
