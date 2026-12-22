@@ -43,6 +43,18 @@ $$
 
 The spectral radius changes from 0.469 for $B$ to 1.106 for $A$. The linear dynamics can amplify deviations until the pusher moves far outside the camera. The measured state updates in these probes match the PD recurrence to numerical precision. A state-dependent policy may still avoid this behavior on some starts.
 
+## Could another plan bring the pusher back?
+
+Center the coordinates at the arena center. Let $s_t$ contain planar position and velocity, with command $u_t$ expressed in centered arena coordinates. Then $s_{t+1}=A s_t+b u_t$, with $b=i(1-B_{11},-B_{21})^T$. Every legal input has norm at most $U=256\sqrt{2}$. With $e=(1,0)$, the reverse triangle inequality gives the following lower bound on the distance from the center, for any future controller.
+
+$$
+|e s_{t+k}| \ge |e A^k s_t| - U \sum_{j=0}^{k-1}|e A^j b|.
+$$
+
+If this bound exceeds $U+15$ at every remaining step, the pusher disk cannot intersect the camera view again before the horizon. The enclosing disk overestimates the control range and the visible region. This sufficient condition may detect loss of recoverability later than the actual point of no return.
+
+All 100 diagnostic trajectories satisfied the condition by step 47, with a median of 17.5 steps. The first eight frozen CEM starts satisfied it by step 32, with a median of 21. The measured and predicted updates agreed to within $4\times10^{-15}$ relative to the state norm with a floor of one. [Per-trace bounds](recovery.json) · [Calculation](../../experiments/v2/pusht_recovery.py)
+
 This finding applies to the pinned simulator and our interpretation of the paper. The paper gives the rotation equation. The exact target-boundary handling in the authors’ implementation remains unknown. All main reproduction scores retain the original convention.
 
 ## Repeat the diagnostic
@@ -55,6 +67,8 @@ python experiments/v2/pusht_trace_audit.py --archive runs/pusht \
   --output runs/v2/diagnostics/exact-pusht.json
 python experiments/v2/pusht_closed_loop.py --archive runs/pusht/action/frozen.json \
   --output runs/v2/diagnostics/frozen-cem --count 8
+python experiments/v2/pusht_recovery.py --archive runs/pusht/action/diagnostic.pt \
+  --cem runs/v2/diagnostics/frozen-cem/action.json --out runs/v2/diagnostics/recovery.json
 python experiments/v2/fixed_diagnostics.py --archive runs \
   --output runs/v2/diagnostics/copy-last.json
 ```

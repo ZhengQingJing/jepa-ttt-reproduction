@@ -1,0 +1,12 @@
+{
+  "cem_max_error": 0.0,
+  "cem_after_intervention_max_error": 0.0,
+  "intervention_effect": 0.8601306676864624,
+  "ada_starts": 2,
+  "ada_max_error": 0.0,
+  "full_checkpoint_losses": [
+    1.1152875423431396,
+    1.1152875423431396
+  ],
+  "full_update_matches": true
+}

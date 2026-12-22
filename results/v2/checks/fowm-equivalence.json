@@ -1,0 +1,46 @@
+{
+  "task": "two",
+  "model_sha": "9f91db6c48a49d5fd543abc3ebe5d65819db326c567a6684e9b08d42f3fbc2fa",
+  "results": [
+    {
+      "graph": false,
+      "training": false,
+      "max_abs_by_step": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "graph": false,
+      "training": true,
+      "max_abs_by_step": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "graph": true,
+      "training": false,
+      "max_abs_by_step": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "graph": true,
+      "training": true,
+      "max_abs_by_step": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

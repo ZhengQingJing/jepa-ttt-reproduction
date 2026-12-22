@@ -53,7 +53,7 @@ def replay(task, seed, kind, commands=None):
         actions = []
         residuals = []
         width = int(env.base.window_size)
-        for i in range(300):
+        for i in range(300 if commands is None else len(commands)):
             cmd = sampler(env, i) if commands is None else commands[i]
             cmd = cmd.copy()
             x = states[-1]
