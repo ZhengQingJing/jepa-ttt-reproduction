@@ -26,6 +26,83 @@ def mean_interval(groups, rng, draws):
     return (len(usable), sum(map(len, usable)), np.mean([x.mean() for x in usable]), lo, hi)
 
 
+def read_curve(path, task):
+    data = json.loads(path.read_text())
+    if not data.get("complete", True):
+        return None
+    checkpoints = data["checkpoints"]
+    if [q["episode"] for q in checkpoints] != list(range(0, 501, 50)):
+        return None
+    scores, hits = [], []
+    for point in checkpoints:
+        rows = point["eval"]["episodes"]
+        if isinstance(rows, dict):
+            assert task == "two"
+            ids = rows["seeds"]
+            scores.append(rows["end_score"])
+            hits.append(rows["success"])
+        else:
+            ids = [r["seed"] for r in rows]
+            scores.append([r["score"] for r in rows])
+            hits.append([r["success"] for r in rows])
+        assert ids == list(range(1000000, 1000100))
+    scores = np.asarray(scores, np.float64)
+    return {
+        "score": scores[-1],
+        "goal_hit": np.asarray(hits[-1], np.float64),
+        "auc": ((scores[1:] + scores[:-1]) * 0.05).sum(axis=0),
+    }
+
+
+def paired_controllers(inputs, samples):
+    """Use the same three runs and the same 100 evaluation starts throughout."""
+    original = Path(__file__).resolve().parents[1] / "results"
+    for task, shifts in (
+        ("two", ["grid", "wave"]),
+        ("reacher", ["joint-phase", "harmonic"]),
+        ("cube", ["quadratic", "delayed"]),
+        ("pusht", ["action", "contact"]),
+    ):
+        for shift in shifts:
+            archived = (
+                original / ("two-room-" + shift)
+                if task == "two"
+                else original / "additional" / task / shift
+            )
+            runs = {}
+            for name, sub, method in [
+                ("ppo", "formal-ppo", ""),
+                ("fixed", "ppo-fixed", ""),
+                ("fowm", "formal-fowm", "fowm"),
+                ("action-only", "formal", "action-only"),
+                ("correction", "formal", "correction"),
+                ("full", "formal", "full"),
+                ("sparse-replay", "formal", "sparse-replay"),
+                ("ada-retained", "formal", "ada-retained"),
+            ]:
+                files = [
+                    inputs / sub / task / shift / method / f"run{i}" / "result.json"
+                    for i in range(3)
+                ]
+                if not all(f.is_file() for f in files):
+                    continue
+                raw = [read_curve(f, task) for f in files]
+                if all(x is not None for x in raw):
+                    runs[name] = raw
+            if not runs:
+                continue
+            jepa = [read_curve(archived / f"run{i}" / "ttt.json", task) for i in range(3)]
+            for name, rows in runs.items():
+                if name == "fixed" and "ppo" not in runs:
+                    continue
+                label = "ppo-vs-fixed" if name == "fixed" else "ttt-vs-" + name
+                left = runs["ppo"] if name == "fixed" else jepa
+                for metric in ("score", "goal_hit", "auc"):
+                    samples[(task, shift, label, metric)] = [
+                        a[metric] - b[metric] for a, b in zip(left, rows)
+                    ]
+
+
 def main(args):
     samples = defaultdict(list)
     seen = set()
@@ -95,7 +172,9 @@ def main(args):
         diff = pair[0] - pair[1]
         samples[("pusht", "action", "bounded-vs-raw", "endpoint")].append(diff[1])
         samples[("pusht", "action", "bounded-vs-raw", "net_change")].append(diff[1] - diff[0])
-    rng = np.random.default_rng(220122)
+    paired_controllers(args.inputs, samples)
+    import hashlib
+
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
@@ -113,7 +192,18 @@ def main(args):
             ]
         )
         for key, groups in sorted(samples.items()):
-            writer.writerow([*key, *mean_interval(groups, rng, args.draws)])
+            # A fixed salt per cell keeps already-reported intervals stable as
+            # more independent comparisons are added to the snapshot.
+            salt = hashlib.sha256(("/".join(key) + "/220122").encode()).digest()[:8]
+            rng = np.random.default_rng(int.from_bytes(salt, "big"))
+            if key[2].startswith(("bounded-vs-", "ttt-vs-", "ppo-vs-")):
+                # Held-out starts recur across the three deployment runs.
+                # Resample a start together with ALL its paired evaluations.
+                groups_mean = np.stack(groups).mean(axis=0)
+                _, count, value, lo, hi = mean_interval([groups_mean], rng, args.draws)
+                writer.writerow([*key, len(groups), count, value, lo, hi])
+            else:
+                writer.writerow([*key, *mean_interval(groups, rng, args.draws)])
     print("Resampled", len(seen), "states and", len(samples), "contrast/metric pairs")
 
 

@@ -156,7 +156,9 @@ python experiments/v2/rerank_archive.py --task two --shift grid --seed 0 \
 python scripts/paired_intervals.py --inputs runs/v2 --out runs/v2/summary/paired-deltas.csv
 ```
 
-The intervals resample whole states, with replacement, within each group of states. They condition on the fitted models and candidate pools. They do not measure variation across a new set of training runs. Reusing a single released arm checkpoint for multiple pools does not increase the number of independently trained models.
+The intervals resample whole states, with replacement, within each ranking group. For paired controller evaluations and the PushT boundary study, the same starts recur across deployments. We average each start's paired differences over runs before resampling these starts as units. We report final score, final goal-hit rate and normalized AUC differences for complete three-run comparisons. Selecting the best checkpoint is a separate operation.
+
+The intervals condition on the fitted models and candidate pools. They do not measure variation across a new set of training runs. Reusing a single released arm checkpoint for multiple pools does not increase the number of independently trained models.
 
 ## PushT action-boundary sensitivity
 
