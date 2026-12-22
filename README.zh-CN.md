@@ -1,0 +1,216 @@
+<p align="center">
+  <a href="README.md">English</a> &nbsp; / &nbsp; <strong>简体中文</strong>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ZhengQingJing/jepa-ttt-reproduction/main/docs/media/jepa-ttt-demo.mp4"><picture><source media="(max-width: 920px)" srcset="docs/media/two-room-compact.webp"><img src="docs/media/two-room.webp" width="100%" alt="JEPA-TTT 独立复现。Two-Room 网格旋转下，冻结模型停在墙边，适应后的模型在第 46 步进入目标圈。"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ZhengQingJing/jepa-ttt-reproduction/main/docs/media/jepa-ttt-demo.mp4"><img src="docs/media/nav/demo-zh.png" width="146" alt="49 秒演示视频 MP4"></a>
+  <a href="https://arxiv.org/abs/2610.00722"><img src="docs/media/nav/paper-zh.png" width="146" alt="论文"></a>
+  <a href="https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases"><img src="docs/media/nav/weights-zh.png" width="146" alt="模型权重和数据集"></a>
+  <a href="#复现"><img src="docs/media/nav/quick-zh.png" width="146" alt="快速复现"></a>
+</p>
+
+# JEPA-TTT · 边走边学新的运动规律
+
+在 **Two-Room** 中，小球所处的位置决定了动作会偏转多少。上图两边从同一点出发。冻结模型一直顶着墙走，适应后的模型在第 32 步穿过门，第 46 步进入目标圈。
+
+这是 [JEPA-TTT](https://arxiv.org/abs/2610.00722) 的独立复现。我们想看世界模型能否通过自己发出的动作和实际看到的画面，学会新的运动规律。**视觉编码器、奖励头和规划器都保持不变**。在网格旋转实验中，经过 500 轮部署，100 个留出起点上的平均命中率从 **1.0% 提升到 70.7%**，结果取三次独立部署的均值。
+
+[实验回放](#实验回放) · [实验结果](#实验结果) · [复现](#复现) · [模型如何适应](#模型如何适应)
+
+## 实验回放
+
+每组都从相同状态出发。**橙色**是冻结模型，**青绿色**是经过 500 轮适应的模型。评测时，两边的参数都固定。黄色目标标记、轨迹和分数都是回放时加上的，模型看不到这些标注。
+
+<p align="center">
+  <a href="docs/media/cube-delayed.webp"><img src="docs/media/cube-delayed.webp" alt="UR5e 的动作延迟一步，三个方向循环置换。适应后的机械臂在第 18 步到达悬停目标。" width="368"></a>
+  <a href="docs/media/reacher-harmonic.webp"><img src="docs/media/reacher-harmonic.webp" alt="Reacher 谐波扰动实验。适应后的两个关节在第 41 步同时达标。" width="368"></a>
+</p>
+
+- **OGBench-Cube** · 动作延迟一步，三个方向循环置换。UR5e 机械臂要把末端移到红色方块上方 10 厘米处，允许的三维距离误差为 5 厘米。适应后的机械臂在**第 18 步**到达。
+- **Reacher** · 电机对指令的响应随关节角变化。这段特选的成功样例中，适应后的两个关节在**第 41 步**同时满足要求，角度误差都小于 0.05 弧度。
+
+<details>
+<summary><strong>再看四组回放</strong> · 空间波动、二次串扰、关节相位和一次超时</summary>
+
+### Two-Room · 空间波动
+
+两边都穿过了门。适应后的模型在第 39 步进入目标圈，冻结模型用完 50 步仍在圈外。
+
+![同一动作的偏转角随水平位置变化，只有适应后的模型在规定步数内到达。](docs/media/two-room-wave.webp)
+
+### OGBench-Cube · 二次串扰 &nbsp; / &nbsp; Reacher · 关节相位
+
+<p align="center">
+  <a href="docs/media/cube-quadratic.webp"><img src="docs/media/cube-quadratic.webp" alt="两个方向上的动作会影响第三个方向。适应后的机械臂在第 20 步到达悬停目标。" width="368"></a>
+  <a href="docs/media/reacher-joint-phase-median.webp"><img src="docs/media/reacher-joint-phase-median.webp" alt="两组都超时。适应后，两个关节中较大的角度误差从 3.121 弧度降到 1.791 弧度。" width="368"></a>
+</p>
+
+在 Cube 中，适应后的机械臂用 20 步到达目标。在 Reacher 中，两个关节里较大的角度误差从 3.121 弧度降至 1.791 弧度。两边都没能达到 0.05 弧度的要求。
+
+### Two-Room · 穿过门也可能超时
+
+这次换了一个起点。适应后的模型在第 41 步穿过门，剩下的 9 步只够它接近目标，没能进入目标圈。
+
+![网格旋转实验的另一个起点。适应后的模型穿过了门，两边最终都超时。](docs/media/two-room-timeout.webp)
+
+</details>
+
+<details>
+<summary><strong>这些片段是怎么选的？</strong> 起点编号、模型来源和逐步记录</summary>
+
+| 视频位置 | 任务和扰动 | 留出起点 | 选取方法 |
+|---|---|---:|---|
+| 00:00 | Two-Room · 网格旋转 | 1000015 | 在仅适应后成功的起点中，选得分增量接近中位数的样例 |
+| 00:07 | Two-Room · 空间波动 | 1000018 | 在仅适应后成功的起点中，选得分增量接近中位数的样例 |
+| 00:14 | Reacher · 谐波扰动 | 1000007 | 特选的适应后成功样例 |
+| 00:21 | Reacher · 关节相位 | 1000000 | 得分增量接近全部起点的中位数 |
+| 00:28 | Cube · 二次串扰 | 1000041 | 得分增量接近全部起点的中位数 |
+| 00:35 | Cube · 循环延迟 | 1000049 | 得分增量接近全部起点的中位数 |
+| 00:42 | Two-Room · 网格旋转 | 1000021 | 在两边都失败的起点中，选得分增量接近中位数的样例 |
+
+得分增量是同一起点下，适应后的终点得分减去冻结模型的终点得分。Two-Room 选取三次部署中最终平均分居中的一次，网格旋转为 run 2，空间波动为 run 0。动图依据[逐步坐标和得分](docs/media/two-room-traces.csv)重绘。背景箭头表示小球在各处收到向右的指令后，实际会朝哪个方向运动。黄色目标圈半径为 16 像素。
+
+机械臂画面由 MuJoCo 按照已发布的动作记录重新渲染。为了让夹爪一直留在画面中，Cube 回放扩大了相机视野。Reacher 使用原实验归档的预测器。两段 Cube 视频来自部署种子 0 的独立重跑。下方的表格和统计图都使用每种扰动最初归档的三次部署结果。[回放核验和权重说明](results/robot-arms/)
+
+</details>
+
+[**49 秒中英字幕演示**](https://raw.githubusercontent.com/ZhengQingJing/jepa-ttt-reproduction/main/docs/media/jepa-ttt-demo.mp4) · [机械臂对照视频](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/download/v1.1.0/arm-paired.mp4) · [中文离线视频报告](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/download/v1.1.0/arm-reproduction.html)
+
+## 实验结果
+
+每种扰动都从同一份离线权重出发，**独立部署三次，每次 500 轮**。每隔 50 轮，用相同的 100 个留出起点评测一次。曲线阴影表示三次部署之间的一个样本标准差。
+
+![Two-Room、Reacher 和 OGBench-Cube 共六种动力学变化下，500 轮部署中的平均终点得分、标准差和冻结基线。](docs/media/curves-zh.png)
+
+**TTT 最高分**取第 50 至 500 轮各次评测中，三次部署平均终点得分的最大值，± 后是该评测点的样本标准差。**命中率**比较冻结模型和第 500 轮。网格旋转的最高分出现在第 250 轮，二次串扰出现在第 400 轮，其余四组都在第 500 轮。
+
+| 任务和扰动 | 冻结得分 | TTT 最高分 | 论文最高分 | 命中率变化 |
+|---|---:|---:|---:|---:|
+| [Two-Room · 网格旋转](results/two-room-grid/) | 0.170 | **0.737 ± 0.007** | 0.799 | 1.0% → 70.7% |
+| [Two-Room · 空间波动](results/two-room-wave/) | 0.444 | **0.736 ± 0.006** | 0.799 | 5.0% → 73.0% |
+| [Reacher · 关节相位](results/additional/reacher/joint-phase/) | 0.235 | **0.635 ± 0.013** | 0.758 | 21.0% → 25.0% |
+| [Reacher · 谐波扰动](results/additional/reacher/harmonic/) | 0.190 | **0.741 ± 0.088** | 0.688 | 15.0% → 30.7% |
+| [Cube · 二次串扰](results/additional/cube/quadratic/) | 0.206 | **0.641 ± 0.012** | 0.628 | 26.0% → 98.3% |
+| [Cube · 循环延迟](results/additional/cube/delayed/) | 0.057 | **0.645 ± 0.003** | 0.643 | 0.0% → 100.0% |
+
+### 哪些起点有提升？
+
+每个点代表一个留出起点。横轴是冻结模型的终点得分，纵轴是三次部署到第 500 轮时该起点的平均终点得分。**点在对角线上方，表示这个起点的得分提高了。** 得分相近的点可能重合。
+
+![Two-Room 两种扰动分别有 99 和 98 个起点得分提高，Reacher 有 86 和 89 个，Cube 有 95 和 100 个。](docs/media/pairs-zh.png)
+
+Reacher 关节相位实验中，**100 个起点有 86 个的平均分提高了**，严格命中率只有 **25%**。即使机械臂更接近目标，只要还有一个关节的角度误差过大，这次尝试就无法达标。[查看六组实验的 600 行配对数据](docs/media/paired-scores.csv)
+
+<details>
+<summary><strong>与原论文对比、适应速度和预测误差</strong></summary>
+
+归一化 AUC 用梯形法对第 0 到 500 轮的得分曲线积分，再除以 500，反映整个适应过程中的平均表现。另取冻结控制器产生的 100 条固定轨迹，测量向前预测五个动作块时的潜在表征均方误差（MSE）。独立训练得到的表征坐标不同，所以每个模型都相对自身的初始误差计算降幅。
+
+| 扰动 | 来源 | 冻结得分 | TTT 最高分 | 得分 AUC | 初始 MSE → 第 500 轮 | 降幅 |
+|---|---|---:|---:|---:|---:|---:|
+| 网格旋转 | 论文 | 0.211 | 0.799 ± 0.003 | 0.725 ± 0.019 | 1.48501 → 0.02205 | 98.52% |
+| 网格旋转 | 复现 | 0.170 | 0.737 ± 0.007 | 0.648 ± 0.034 | 1.33103 → 0.05304 | 96.02% |
+| 空间波动 | 论文 | 0.557 | 0.799 ± 0.002 | 0.728 ± 0.012 | 1.74541 → 0.18697 | 89.29% |
+| 空间波动 | 复现 | 0.444 | 0.736 ± 0.006 | 0.596 ± 0.016 | 1.62204 → 0.18579 | 88.55% |
+
+[机械臂实验对比](results/additional-measurements.md)里，Reacher 谐波扰动的复现最高分为 0.741，高于论文的 0.688。看完整段学习过程，复现 AUC 为 0.431，低于论文的 0.518。[论文附录 A4](https://arxiv.org/pdf/2610.00722#page=23) · [附录 A5](https://arxiv.org/pdf/2610.00722#page=26) · [机械臂预测误差](results/robot-arms/)
+
+</details>
+
+## 复现
+
+### 用 CPU 核验已发布的数据
+
+只需 Python 3.11 和标准库，就能用仓库中的评测记录重新计算指标。
+
+```bash
+git clone https://github.com/ZhengQingJing/jepa-ttt-reproduction.git
+cd jepa-ttt-reproduction
+python3.11 scripts/check_results.py
+```
+
+上面的脚本检查 Two-Room 的两种扰动。下面的循环核验四组机械臂实验，并在本地重新生成各自的 `comparison.json`。
+
+```bash
+for condition in reacher/joint-phase reacher/harmonic cube/quadratic cube/delayed; do
+  python3.11 scripts/summarize_benchmark.py "results/additional/$condition"
+done
+```
+
+### 在 GPU 上运行 Two-Room
+
+使用 Linux、Git、Python 3.11 和支持 bfloat16 的 CUDA 显卡。本次复现使用单张 RTX A6000。在仓库根目录安装依赖并获取指定版本的上游代码。
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/setup_upstream.py
+```
+
+下载脚本会根据 [SHA-256 清单](assets.sha256)校验 [v1.0.0 的世界模型、奖励头和轨迹数据](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.0.0)。两条复现命令各自运行一组冻结基线和三次独立部署。
+
+```bash
+python scripts/download_assets.py
+python scripts/reproduce.py grid
+python scripts/reproduce.py wave
+```
+
+新结果写入 `runs/grid/` 和 `runs/wave/`。原始评测记录保留在 `results/`。
+
+<details>
+<summary><strong>从头训练或运行其他任务</strong></summary>
+
+从头训练时，先在全新检出的仓库中安装好环境。下面第一条命令会在缺少数据时采集 3,000 轮轨迹，预训练世界模型 20 个 epoch，拟合奖励头，再完成网格旋转对照。第二条命令会复用同一份离线权重。
+
+```bash
+python scripts/reproduce.py grid --from-scratch
+python scripts/reproduce.py wave
+```
+
+| 任务 | 部署时的变化 | 相关材料 |
+|---|---|---|
+| [Reacher](experiments/reacher/README.md) | 关节相位扰动和谐波扰动 | [重放动作记录](experiments/reacher/replay/) |
+| [OGBench-Cube](experiments/cube/README.md) | 三轴二次串扰和循环延迟 | [重放动作记录](experiments/cube/replay/) |
+| [PushT](experiments/pusht/README.md) | 推杆目标旋转或接触位移旋转 | 提供任务实现和模拟器检查，未列入上方六组成绩 |
+
+[v1.1.0 机械臂资源](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.1.0)包含模型权重、离线轨迹、配对视频和回放记录。另见[安装与校验说明](results/robot-arms/README.md)和[共用的评测脚本](src/benchmark.py)。
+
+</details>
+
+## 模型如何适应
+
+1. **预测。** 冻结的 ViT-Tiny/14 视觉编码器把每幅 224 × 224 的 RGB 图像转成 192 维状态。LeWorldModel 根据最近看到的状态和发出的动作指令，预测下一个状态。
+2. **规划。** 交叉熵方法（CEM）搜索未来 25 步的动作序列，由固定的奖励头给预测状态打分。模型只执行前 5 步，观察实际结果后再规划。
+3. **适应。** 把实际看到的下一幅图像编码为学习目标，计算预测表征与实际表征的均方误差。梯度只更新动作编码器、动力学预测器和预测投影层。更新后的参数跨执行轮次保留。
+
+**跨轮次保留学习结果有多重要？** 在[一组单独的对照实验](results/persistence/README.md)中，每轮重置预测器和优化器时，网格旋转得分的 AUC 为 **0.171**。跨轮次保留两者时，AUC 提升到 **0.651**。两个对照组都只使用当前轮次的窗口，每批 8 个，每次部署各更新 2,000 次。主实验每次部署更新 250 次。
+
+![跨轮次保留预测器和优化器后，网格旋转的得分 AUC 从 0.171 提升到 0.651，空间波动从 0.450 提升到 0.657。](docs/media/persistence-zh.png)
+
+<details>
+<summary><strong>Two-Room 的训练细节、实现选择与消融实验</strong></summary>
+
+- **离线学习。** 预训练使用潜在表征均方误差和 SIGReg。精简数据集保存位置、动作指令和各轮次的起始索引，用于重建原生 RGB 图像。模型接收图像和指令。规划时的上下文包含三个关键帧，相邻关键帧间隔五个仿真步。
+- **规划。** CEM 每轮采样 256 组候选动作，保留得分最高的 32 组，共迭代 6 轮。规划时域为 5 个动作块，每块折扣因子为 0.99。目标固定在 (164, 112)。在左房间时，离线评分使用经过门口 (112, 49) 到达目标的距离。
+- **回放训练。** 每轮部署执行 50 步，得到 32 个相互重叠的窗口。每新增 64 个窗口，从累计经验中均匀、不放回地抽取 64 个窗口，用 AdamW 更新一次。缓存、优化器状态和学到的参数跨轮次保留。500 轮部署共更新 250 次。[规划与回放代码](src/experiment.py)
+- **起点和采样。** 起点限制在左房间（`x < 100`）。训练采用一个 epoch 的线性预热。CEM 从对角高斯分布采样指令并做范围裁剪，模型接收标准化后的指令。模拟器先根据位置旋转动作，再按原生规则裁剪。每种扰动的 1,500 轮部署共使用 1,023 个不同的重置种子，评测和诊断种子均与部署种子分离。
+- **消融。** [逐轮重置的 AdaJEPA](results/episodic/README.md) 使用最近执行的五个动作片段，每轮结束后恢复初始模型。[流式对照](src/stream_controls.py)可用以下命令运行，种子取 0、1、2，扰动取 `grid` 或 `wave`。`sparse` 只用与动作块对齐的窗口，每个用一次。`matched-sparse` 重复这些窗口，使训练样本总量与密集采样一致。`dense` 按时间顺序使用每个重叠窗口一次。
+
+```bash
+python src/stream_controls.py --shift grid --mode sparse --seed 0
+```
+
+[完整消融数据](results/additional-measurements.md) · [网格旋转学习曲线](results/two-room-grid/learning-curves.png) · [空间波动学习曲线](results/two-room-wave/learning-curves.png)
+
+</details>
+
+## 论文与许可
+
+本仓库独立复现了 Zheyuan Zhang 等人的论文 [*JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts*](https://arxiv.org/abs/2610.00722)。[原作者项目主页](https://jepa-ttt.github.io/)
+
+模型和仿真环境基于 [LeWorldModel](https://github.com/lucas-maes/le-wm) 与 [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel)。[锁定的上游版本](scripts/setup_upstream.py) · [MIT 许可](LICENSE) · [上游项目许可](licenses/)

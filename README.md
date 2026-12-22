@@ -1,59 +1,158 @@
-# JEPA-TTT reproduction
+<p align="center">
+  <strong>English</strong> &nbsp; / &nbsp; <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-Independent reproduction of *JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts* by Zheyuan Zhang et al. A pretrained action-conditioned LeWorldModel adapts its dynamics predictor using RGB observations and executed actions. A frozen, offline-trained reward head scores plans during deployment. [Paper](https://arxiv.org/abs/2610.00722) · [Authors' project page](https://jepa-ttt.github.io/)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ZhengQingJing/jepa-ttt-reproduction/main/docs/media/jepa-ttt-demo.mp4"><picture><source media="(max-width: 920px)" srcset="docs/media/two-room-compact.webp"><img src="docs/media/two-room.webp" width="100%" alt="JEPA-TTT reproduction. Under grid rotation the frozen planner stalls at the wall. The adapted planner reaches the goal at step 46."></picture></a>
+</p>
 
-The [robot-arm results and replay guide](results/robot-arms/) covers Reacher and OGBench-Cube across four dynamics shifts. The [v1.1.0 release](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.1.0) includes the paired videos, offline viewer, checkpoints and replay traces.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ZhengQingJing/jepa-ttt-reproduction/main/docs/media/jepa-ttt-demo.mp4"><img src="docs/media/nav/demo-en.png" width="146" alt="49-second MP4 demo"></a>
+  <a href="https://arxiv.org/abs/2610.00722"><img src="docs/media/nav/paper-en.png" width="146" alt="Paper"></a>
+  <a href="https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases"><img src="docs/media/nav/weights-en.png" width="146" alt="Checkpoints and datasets"></a>
+  <a href="#reproduce"><img src="docs/media/nav/quick-en.png" width="146" alt="Quick start"></a>
+</p>
 
-## Task implementations
+# JEPA-TTT · Learning new dynamics
 
-| Task | Test-time dynamics changes | Reproduction entry point |
-|---|---|---|
-| Two-Room | Spatial wave and grid rotation | [End-to-end commands](#reproduce) |
-| PushT | Rotated pusher target and rotated contact displacement | [Native environment, data collection and deployment](experiments/pusht/README.md) |
-| Reacher | Joint-phase and harmonic motor fields | [MuJoCo environment, data collection and deployment](experiments/reacher/README.md) |
-| OGBench-Cube | Quadratic crosstalk and delayed cyclic actuation | [UR5e hover task, data collection and deployment](experiments/cube/README.md) |
+In **Two-Room**, the same command sends the agent in different directions depending on its position. The frozen planner stalls at the wall. From the same start, the adapted planner crosses the doorway at step 32 and reaches the goal at step 46.
 
-The task directories include simulation checks and their task-specific dependencies. The [shared benchmark driver](src/benchmark.py) evaluates frozen planning, fixed-trajectory prediction error and 500 episodes of dense replay. After finishing the three seeds for a shift, run `python scripts/summarize_benchmark.py path/to/task/shift` to verify the seed sets and update counts and recompute the best score, AUC and latent prediction error.
+This independent reproduction of [JEPA-TTT](https://arxiv.org/abs/2610.00722) tests whether a visual world model can learn new dynamics from its own actions. With the **same visual encoder, reward head and planner**, the goal-hit rate under grid rotation rises from **1.0% to 70.7%** after 500 deployment episodes, averaged over three runs on 100 held-out starts.
 
-[Additional measured results and paper comparisons](results/additional-measurements.md) links to the complete three-run records for each reported condition.
+[Replays](#replays) · [Results](#results) · [Reproduce](#reproduce) · [How it works](#how-it-works)
 
-## Two-Room results
+## Replays
 
-Each run starts from the same world model and reward head. We report the mean and sample standard deviation over three separately seeded deployment runs. For each shift, we evaluate every 50 episodes on the same 100 held-out starts. The fixed-trajectory prediction test uses a separate set of 100 trajectories from the frozen controller.
+Each pair starts in the same state. **Orange** shows the frozen model. **Teal** shows the model after 500 episodes of adaptation. Both models keep their weights fixed during these evaluations. The yellow markers and trails are added for the viewer.
 
-| Dynamics shift | Source | Frozen score ↑ | Best TTT score ↑ | TTT score AUC ↑ | Five-block latent MSE, frozen → adapted ↓ | MSE reduction ↑ |
+<p align="center">
+  <a href="docs/media/cube-delayed.webp"><img src="docs/media/cube-delayed.webp" alt="UR5e under delayed cyclic actuation. The adapted arm reaches the hover goal at step 18." width="368"></a>
+  <a href="docs/media/reacher-harmonic.webp"><img src="docs/media/reacher-harmonic.webp" alt="Reacher with harmonic motor interference. Both joint angles meet the target at step 41 after adaptation." width="368"></a>
+</p>
+
+- **OGBench-Cube** · Commands arrive one step late and cycle across axes. The UR5e must move within 5 cm of a point 10 cm above the red cube. The adapted arm gets there in **18 steps**.
+- **Reacher** · The motor response changes with joint angle. In this selected success, the adapted arm brings both joint errors below 0.05 radians at **step 41**.
+
+<details>
+<summary><strong>Four more replays</strong> · Spatial wave, crosstalk, joint phase and a missed goal</summary>
+
+### Two-Room · Spatial wave
+
+Both agents get through the door. The adapted planner reaches the goal at step 39. The frozen planner is still outside the circle when the 50-step budget runs out.
+
+![The same command rotates by different amounts depending on horizontal position. Only the adapted planner reaches the goal in time.](docs/media/two-room-wave.webp)
+
+### OGBench-Cube · Quadratic crosstalk &nbsp; / &nbsp; Reacher · Joint phase
+
+<p align="center">
+  <a href="docs/media/cube-quadratic.webp"><img src="docs/media/cube-quadratic.webp" alt="Quadratic crosstalk couples all three axes. The adapted UR5e reaches the hover target at step 20." width="368"></a>
+  <a href="docs/media/reacher-joint-phase-median.webp"><img src="docs/media/reacher-joint-phase-median.webp" alt="Both arms miss. Adaptation reduces the larger absolute joint error from 3.121 to 1.791 radians." width="368"></a>
+</p>
+
+The UR5e reaches the hover target in 20 steps. In Reacher, the larger of the two absolute angle errors drops from 3.121 to 1.791 radians. Both arms still miss the strict 0.05-radian threshold.
+
+### Two-Room · A near miss
+
+The adapted agent crosses at step 41. With nine steps left it gets closer, but the goal remains out of reach.
+
+![Both agents time out on a different grid-rotation start. The adapted one crosses the doorway at step 41.](docs/media/two-room-timeout.webp)
+
+</details>
+
+<details>
+<summary><strong>How we chose the clips</strong> · Evaluation seeds, model provenance and raw traces</summary>
+
+| Time in the video | Task and shift | Held-out seed | How the start was selected |
+|---|---|---:|---|
+| 00:00 | Two-Room · Grid | 1000015 | Near the median gain among adapted-only hits |
+| 00:07 | Two-Room · Wave | 1000018 | Near the median gain among adapted-only hits |
+| 00:14 | Reacher · Harmonic | 1000007 | Selected adapted-only hit |
+| 00:21 | Reacher · Joint phase | 1000000 | Near the median gain across all starts |
+| 00:28 | Cube · Quadratic | 1000041 | Near the median gain across all starts |
+| 00:35 | Cube · Delayed | 1000049 | Near the median gain across all starts |
+| 00:42 | Two-Room · Grid | 1000021 | Near the median gain among paired misses |
+
+Gain is the change in terminal score for the same start. For Two-Room, we chose the run with the median final mean score, run 2 for grid and run 0 for wave. The maps redraw the [recorded positions and scores](docs/media/two-room-traces.csv). Background arrows show how the environment rotates a rightward command. The yellow ring marks the 16-pixel goal radius.
+
+We replayed the released arm commands in MuJoCo. The Cube display camera uses a wider field of view to keep the gripper visible. The Reacher predictors match the archived runs. The two Cube clips use independent repeats of deployment seed 0. The tables and plots below use the original three runs for every shift. [Replay verification and checkpoint details](results/robot-arms/)
+
+</details>
+
+[**49-second demo with English and Chinese captions**](https://raw.githubusercontent.com/ZhengQingJing/jepa-ttt-reproduction/main/docs/media/jepa-ttt-demo.mp4) · [Arm montage](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/download/v1.1.0/arm-paired.mp4) · [Offline viewer in Chinese](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/download/v1.1.0/arm-reproduction.html)
+
+## Results
+
+For each shift we ran **three 500-episode deployments** from one offline checkpoint. Every 50 episodes we evaluated on the same 100 held-out starts. The shaded regions show one sample standard deviation across deployment runs.
+
+![Held-out terminal scores over 500 episodes for Two-Room, Reacher and OGBench-Cube, with fixed baselines and one-standard-deviation bands.](docs/media/curves-en.png)
+
+**Best TTT** is the highest three-run mean terminal score across checkpoints 50–500, with the standard deviation at that checkpoint. **Goal hits** compare the frozen baseline with episode 500. Grid rotation peaks at episode 250 and quadratic crosstalk at 400. The other four peak at 500.
+
+| Task and shift | Frozen | Best TTT | Paper best | Goal hits → ep. 500 |
+|---|---:|---:|---:|---:|
+| [Two-Room · Grid rotation](results/two-room-grid/) | 0.170 | **0.737 ± 0.007** | 0.799 | 1.0% → 70.7% |
+| [Two-Room · Spatial wave](results/two-room-wave/) | 0.444 | **0.736 ± 0.006** | 0.799 | 5.0% → 73.0% |
+| [Reacher · Joint phase](results/additional/reacher/joint-phase/) | 0.235 | **0.635 ± 0.013** | 0.758 | 21.0% → 25.0% |
+| [Reacher · Harmonic](results/additional/reacher/harmonic/) | 0.190 | **0.741 ± 0.088** | 0.688 | 15.0% → 30.7% |
+| [Cube · Quadratic](results/additional/cube/quadratic/) | 0.206 | **0.641 ± 0.012** | 0.628 | 26.0% → 98.3% |
+| [Cube · Delayed](results/additional/cube/delayed/) | 0.057 | **0.645 ± 0.003** | 0.643 | 0.0% → 100.0% |
+
+### Which starts improved?
+
+One dot represents one held-out start. Its horizontal position gives the frozen score. Its vertical position gives the mean score after 500 episodes across three runs. **Above the diagonal means improvement.** Identical or close scores can overlap.
+
+![Scores increased on 99 and 98 Two-Room starts, 86 and 89 Reacher starts, and 95 and 100 Cube starts, respectively.](docs/media/pairs-en.png)
+
+In Reacher’s joint-phase task, **86 of 100 starts** improved on average. Only **25%** of evaluations met the strict goal condition. An arm can move much closer while still missing the required angle on one joint. [Inspect all 600 paired starts](docs/media/paired-scores.csv)
+
+<details>
+<summary><strong>Paper comparison, adaptation speed and prediction error</strong></summary>
+
+Normalized AUC averages a run’s score over episodes 0–500 using the trapezoid rule. We measure five-block latent prediction error on a separate set of 100 fixed trajectories from the frozen controller. The reduction is relative to each model’s own initial error because independently trained encoders produce different latent coordinates.
+
+| Task and shift | Source | Frozen | Best TTT | Score AUC | Latent MSE → ep. 500 | Reduction |
 |---|---|---:|---:|---:|---:|---:|
-| Grid rotation | Paper | 0.211 | 0.799 ± 0.003 | 0.725 ± 0.019 | 1.48501 → 0.02205 | 98.52% |
-| Grid rotation | This reproduction | 0.170 | 0.737 ± 0.007 | 0.648 ± 0.034 | 1.33103 → 0.05304 | 96.02% |
-| Spatial wave | Paper | 0.557 | 0.799 ± 0.002 | 0.728 ± 0.012 | 1.74541 → 0.18697 | 89.29% |
-| Spatial wave | This reproduction | 0.444 | 0.736 ± 0.006 | 0.596 ± 0.016 | 1.62204 → 0.18579 | 88.55% |
+| Grid | Paper | 0.211 | 0.799 ± 0.003 | 0.725 ± 0.019 | 1.48501 → 0.02205 | 98.52% |
+| Grid | Ours | 0.170 | 0.737 ± 0.007 | 0.648 ± 0.034 | 1.33103 → 0.05304 | 96.02% |
+| Wave | Paper | 0.557 | 0.799 ± 0.002 | 0.728 ± 0.012 | 1.74541 → 0.18697 | 89.29% |
+| Wave | Ours | 0.444 | 0.736 ± 0.006 | 0.596 ± 0.016 | 1.62204 → 0.18579 | 88.55% |
 
-Best score uses the maximum of the three-run mean curve at episodes 50–500. AUC uses the trapezoid rule over episodes 0–500, divided by 500. We use the terminal task score for planning comparisons and also log peak scores and strict goal hits. The paper reference values come from [Appendix A4](https://arxiv.org/pdf/2610.00722#page=23) and [Appendix A5](https://arxiv.org/pdf/2610.00722#page=26). Independently pretrained models have different latent coordinates, so relative MSE reduction compares prediction accuracy within each model.
+The [arm comparisons](results/additional-measurements.md) show why the full curve matters. On harmonic Reacher our best score was 0.741 versus 0.688 in the paper, while normalized AUC was lower at 0.431 versus 0.518. [Paper Appendix A4](https://arxiv.org/pdf/2610.00722#page=23) · [Appendix A5](https://arxiv.org/pdf/2610.00722#page=26) · [Arm prediction errors](results/robot-arms/)
 
-[Grid rotation evaluations and learning curves](results/two-room-grid) · [Spatial wave evaluations and learning curves](results/two-room-wave)
-
-![Held-out score and fixed-trajectory latent error under grid rotation](results/two-room-grid/learning-curves.png)
+</details>
 
 ## Reproduce
 
-Check the published metrics on a CPU with Python 3.11 and its standard library:
+### Check the saved results on CPU
 
-```bash
-python scripts/check_results.py
-```
-
-For training and deployment, use Linux, Python 3.11, Git, and a CUDA GPU with bfloat16 support. The runs reported here used one RTX A6000. Set up the environment and fetch the exact upstream revisions:
+Python 3.11 and the standard library are enough to recompute the published metrics from the checked-in records.
 
 ```bash
 git clone https://github.com/ZhengQingJing/jepa-ttt-reproduction.git
 cd jepa-ttt-reproduction
+python3.11 scripts/check_results.py
+```
+
+The check covers both Two-Room shifts. The following loop checks the four arm conditions and regenerates each local `comparison.json`.
+
+```bash
+for condition in reacher/joint-phase reacher/harmonic cube/quadratic cube/delayed; do
+  python3.11 scripts/summarize_benchmark.py "results/additional/$condition"
+done
+```
+
+### Run Two-Room on a GPU
+
+Use Linux, Git, Python 3.11 and a CUDA GPU with bfloat16 support. We used one RTX A6000. From the repository root, install the dependencies and pin the upstream code.
+
+```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python scripts/setup_upstream.py
 ```
 
-To use the offline model, reward head and compact simulator trajectories produced by this reproduction, download the [v1.0.0 assets](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.0.0). The downloader verifies the files against [SHA-256 checksums](assets.sha256).
+The downloader checks the [v1.0.0 world model, reward head and trajectories](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.0.0) against the [SHA-256 manifest](assets.sha256). Each `reproduce.py` command runs a frozen baseline and three deployments for its shift.
 
 ```bash
 python scripts/download_assets.py
@@ -61,19 +160,57 @@ python scripts/reproduce.py grid
 python scripts/reproduce.py wave
 ```
 
-To train both offline components yourself, run `python scripts/reproduce.py grid --from-scratch` in a fresh checkout after environment setup. This collects the 3,000 training episodes when the dataset is absent, pretrains the world model for 20 epochs and fits the reward head. The second shift can reuse those weights with `python scripts/reproduce.py wave`. Fresh outputs are written to `runs/grid/` and `runs/wave/`. Reference results are stored separately under `results/two-room-*/`.
+New results go to `runs/grid/` and `runs/wave/`. The reference records remain in `results/`.
 
-## Experimental details
+<details>
+<summary><strong>Train from scratch or run another task</strong></summary>
 
-- **World model.** A ViT-Tiny/14 encoder maps 224 × 224 images to 192-dimensional states. The predictor sees three keyframes, spaced five simulation steps apart, along with their action blocks. Pretraining uses latent MSE and SIGReg. The released dataset stores positions, commanded actions and episode offsets for native fixed-layout RGB reconstruction. The predictor consumes images and actions.
-- **Planning.** CEM optimizes five action blocks with 256 candidates, 32 elites, six iterations, and reward discount 0.99 per block. The controller executes one five-action block before replanning. The goal is fixed at (164, 112). On the left of the wall, the offline score uses the distance via the doorway at (112, 49).
-- **Online training.** A 50-step deployment episode contributes 32 valid dense windows. Every 64 new windows schedule one AdamW update, sampling 64 windows from accumulated experience. Each 500-episode deployment performs 250 updates. Only the action encoder, dynamics predictor, and prediction projection receive gradients. We keep learned parameters, optimizer state and the buffer across episodes. Held-out evaluations run without adaptation.
-- **Implementation choices.** We condition the evaluation reset on the left room (`x < 100`), use a one-epoch linear warm-up, and draw raw CEM commands from a clipped diagonal Gaussian. The model receives standardized commanded actions. The simulator applies the wave or grid rotation before native clipping. The 1,500 deployment episodes for a shift use 1,023 distinct simulator reset seeds after conditioning on the left room. Starting positions can recur across runs. The held-out evaluation and fixed-trajectory diagnostic seed suites are disjoint from the deployment reset seeds.
+For a fresh training run, start from a clean checkout after installing the environment. The first command collects 3,000 episodes if needed, trains the world model for 20 epochs, fits the reward head and runs the grid comparison. The wave experiment reuses those weights.
 
-The [matched persistence control](results/persistence/README.md) uses episode-local windows and a batch of eight to compare retaining and resetting the predictor and optimizer. Its update budget is separate from the dense-replay results above.
+```bash
+python scripts/reproduce.py grid --from-scratch
+python scripts/reproduce.py wave
+```
 
-The [episodic AdaJEPA control](results/episodic/README.md) adapts on the five most recent executed segments and restores the original weights each episode. For the streaming ablations in Table 1, run `python src/stream_controls.py --shift grid --mode sparse --seed 0`. Use seeds 0–2, either shift, and modes `sparse`, `matched-sparse`, or `dense`. The first uses every action-block-aligned window once, the second repeats aligned windows to match the dense presentation budget, and the third uses each dense window once in chronological order.
+| Task | What changes at deployment | Resources |
+|---|---|---|
+| [Reacher](experiments/reacher/README.md) | Joint-phase and harmonic motor fields | [Replay commands](experiments/reacher/replay/) |
+| [OGBench-Cube](experiments/cube/README.md) | Quadratic coupling and delayed cyclic actuation | [Replay commands](experiments/cube/replay/) |
+| [PushT](experiments/pusht/README.md) | Rotated pusher target or contact displacement | Implementation and simulator checks only |
 
-## Attribution and license
+The [v1.1.0 arm release](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.1.0) includes weights, offline traces, paired videos and replay records. See the [setup and checksum instructions](results/robot-arms/README.md) and the [shared benchmark driver](src/benchmark.py).
 
-The original method is described in [Zhang et al., arXiv:2610.00722](https://arxiv.org/abs/2610.00722). Model architecture and simulation use [LeWorldModel](https://github.com/lucas-maes/le-wm) and [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel). Upstream commit IDs are pinned in `scripts/setup_upstream.py`. This independent reproduction is released under the [MIT License](LICENSE). The upstream projects retain their respective [license notices](licenses).
+</details>
+
+## How it works
+
+1. **Predict.** A frozen ViT-Tiny/14 encoder turns each 224 × 224 RGB image into a 192-dimensional state. LeWorldModel predicts what the next state will look like given recent states and commanded actions.
+2. **Plan.** The cross-entropy method (CEM) searches 25 steps ahead. A fixed reward head scores the predicted states. The planner executes the first five actions, observes what happened and replans.
+3. **Adapt.** The observed next image provides a target in latent space. The model minimizes the mean squared error between predicted and observed states, updating only the action encoder, dynamics predictor and prediction projection. These updates persist across episodes.
+
+**Does persistence matter?** In a [separate matched-budget test](results/persistence/README.md), retaining the predictor and optimizer across episodes raised grid-rotation score AUC from **0.171 to 0.651**. Both variants used episode-local windows and batches of eight, for 2,000 updates each per deployment. The main experiment uses 250 updates.
+
+![Keeping predictor and optimizer state improves normalized score AUC from 0.171 to 0.651 on grid rotation and from 0.450 to 0.657 on spatial wave.](docs/media/persistence-en.png)
+
+<details>
+<summary><strong>Two-Room protocol, implementation choices and ablations</strong></summary>
+
+- **Offline learning.** Pretraining uses latent MSE and SIGReg. The compact dataset stores positions, commanded actions and episode offsets to regenerate native RGB frames. The model consumes RGB observations and commands. The planning context holds three keyframes spaced five simulator steps apart.
+- **Planning.** CEM samples 256 candidates, retains 32 elites and refits over six iterations. The horizon is five action blocks with a 0.99 discount per block. The goal is fixed at (164, 112). On the left, the offline score uses distance via the doorway at (112, 49).
+- **Replay.** A 50-step deployment episode yields 32 overlapping windows. Every 64 new windows trigger an AdamW update on 64 windows sampled uniformly without replacement from accumulated experience. The buffer, optimizer and learned parameters persist across episodes. Each 500-episode deployment makes 250 updates. [Planner and replay code](src/experiment.py)
+- **Reset and sampling.** We condition starts on the left room (`x < 100`), use one epoch of linear warm-up and sample raw CEM commands from a clipped diagonal Gaussian. The model receives standardized commands. The simulator applies the position-dependent rotation before native clipping. Per shift, the 1,500 deployment episodes use 1,023 distinct reset seeds. Held-out and diagnostic seeds are disjoint from deployment seeds.
+- **Controls.** [Episodic AdaJEPA](results/episodic/README.md) uses the latest five executed segments and restores the initial weights each episode. For the [streaming controls](src/stream_controls.py), run the command below with seeds 0–2 and either shift. Mode `sparse` uses each block-aligned window once. Mode `matched-sparse` repeats those windows to match the dense sample budget. Mode `dense` uses each overlapping window once in chronological order.
+
+```bash
+python src/stream_controls.py --shift grid --mode sparse --seed 0
+```
+
+[Full ablation tables](results/additional-measurements.md) · [Grid learning curves](results/two-room-grid/learning-curves.png) · [Wave learning curves](results/two-room-wave/learning-curves.png)
+
+</details>
+
+## Credits and license
+
+This is an independent implementation of [*JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts*](https://arxiv.org/abs/2610.00722) by Zheyuan Zhang et al. [Authors’ project page](https://jepa-ttt.github.io/)
+
+Built on [LeWorldModel](https://github.com/lucas-maes/le-wm) and [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel). [Pinned revisions](scripts/setup_upstream.py) · [MIT license](LICENSE) · [Upstream notices](licenses/)
