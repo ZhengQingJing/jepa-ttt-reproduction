@@ -237,7 +237,7 @@ def new_trial(d):
         n = d["eval_n"]
         assert d["initial_sha"] != d["final_sha"]
         assert d["updates"] == d["episodes"] * (6 if task == "pusht" else 1)
-    assert shift in WORK[task] and 0 <= seed < 3
+    assert shift in (*WORK[task], "original") and 0 <= seed < 3
     pts = d["checkpoints"]
     for c in pts:
         validate_eval(c["eval"], n, task)
@@ -359,7 +359,7 @@ def check_budget(key, data, inputs):
             assert c["source_steps"] == 25000 and c["mode"] == "fowm"
         else:
             assert c["ada_episodes"] == 100 and c["mode"] != "fowm"
-    elif key in ("paired", "fowm-1k"):
+    elif key in ("paired", "fowm-1k", "no-shift"):
         assert [c[x] for x in ("samples", "elites", "iterations")] == [32, 4, 3]
         assert (c["episodes"], c["period"], c["eval_n"]) == (16, 16, 8)
         if key == "fowm-1k":
@@ -370,6 +370,7 @@ def check_budget(key, data, inputs):
         assert c["task"] == "pusht" and c["shift"] == "action"
         assert [c[x] for x in ("samples", "elites", "iterations")] == [32, 4, 3]
         assert (c["episodes"], c["period"], c["eval_n"]) == (100, 25, 32)
+    assert (c["shift"] == "original") == (key == "no-shift")
     assert bool(c.get("bound_rotated_target")) == (key == "pusht-paired/bounded")
 
 
@@ -405,6 +406,7 @@ if __name__ == "__main__":
         default=[
             "formal",
             "paired",
+            "no-shift",
             "fowm-1k",
             "formal-fowm",
             "formal-ppo",

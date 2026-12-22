@@ -77,6 +77,17 @@ Short runs check learning under limited interaction. With a single evaluation af
 - The matched persistence control streams complete batches of eight in episode order. It drops the unfinished suffix at the reset boundary. The ordinary streams retain their partial batches. Their optimization budgets differ.
 - CUDA graphs replay numerical operations with live parameters. Pass `--no-graph` for eager execution. The layout of the native pixel array is preserved because bfloat16 rounding can change CEM decisions. The numerical check compares the planner before and after a deliberate in-memory weight perturbation and replays archived AdaJEPA starts.
 
+### Hold the source dynamics fixed
+
+The short no-shift control asks whether an update helps on an unchanged body. Use each task key separately and compare to the initial evaluation from the same smaller planning budget.
+
+```bash
+python experiments/v2/run_jepa.py two --shifts original --modes dense-replay \
+  --episodes 16 --period 16 --eval-n 8 --ada-episodes 8 \
+  --samples 32 --elites 4 --iterations 3 --chunk 4 --save-period 8 \
+  --out runs/v2/no-shift
+```
+
 ## PPO-TTT
 
 ```bash
@@ -159,6 +170,13 @@ for variant in raw bounded; do
     --episodes 100 --period 25 --save-period 5 --eval-n 32 --chunk 4 \
     --samples 32 --elites 4 --iterations 3 --out "runs/v2/pusht-paired/$variant" "${opt[@]}"
 done
+```
+
+We also replay the original action-rotation ranking pools under the bounded convention. This measures whether the same commands produce distinguishable outcomes. The two resulting prefix states can differ. Each environment must reproduce the same context pixels on every reset within its own branch.
+
+```bash
+python experiments/v2/pusht_pool.py --pool runs/v2/rank/pusht/action/run0 \
+  --out runs/v2/diagnostics/pool-0.json
 ```
 
 ## Audit saved runs
