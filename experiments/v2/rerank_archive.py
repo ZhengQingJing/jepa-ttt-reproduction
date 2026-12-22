@@ -20,9 +20,10 @@ import hashlib
 def run(args):
     torch.set_float32_matmul_precision("high")
     torch.set_num_threads(1)
-    task = Task("two")
+    task = Task(args.task)
     p = task.planner()
-    folder = args.pool / "two" / args.shift / f"run{args.seed}"
+    weight_seed = args.weight_seed if args.weight_seed is not None else args.seed
+    folder = args.pool / args.task / args.shift / f"run{args.seed}"
     d = json.loads((folder / "ranking.json").read_text())
     assert d["complete"]
     states = d["states"]
@@ -53,14 +54,22 @@ def run(args):
     for mode in ["frozen", "archived500"]:
         if mode == "archived500":
             w = torch.load(args.weights, map_location="cpu", weights_only=True)
-            expected = json.loads(
-                (
-                    ROOT / "results" / ("two-room-" + args.shift) / f"run{args.seed}" / "ttt.json"
-                ).read_text()
-            )
+            run = f"run{weight_seed}"
+            if args.task == "two":
+                path = ROOT / "results" / ("two-room-" + args.shift) / run / "ttt.json"
+                expected = json.loads(path.read_text())["last_predictor_sha"]
+            elif args.task == "reacher":
+                path = ROOT / "results/additional/reacher" / args.shift / run / "ttt.json"
+                expected = json.loads(path.read_text())["final_predictor_sha"]
+            else:
+                # Released Cube videos have independently repeated checkpoints.
+                meta = json.loads(args.replay.read_text())
+                assert meta["shift"] == args.shift and meta["checkpoint_episode"] == 500
+                assert meta["deployment_seed"] == weight_seed
+                expected = meta["checkpoints"]["predictor_sha"]
             assert set(w) == {k for k in p.model.state_dict() if k.split(".")[0] in CORE}
             p.model.load_state_dict({**p.model.state_dict(), **w})
-            assert digest(p.model, CORE) == expected["last_predictor_sha"]
+            assert digest(p.model, CORE) == expected
         values = []
         with torch.no_grad(), amp():
             # Match rank.py batch size to avoid bfloat16 differences at ties.
@@ -98,8 +107,12 @@ def run(args):
     write_json(
         args.out,
         dict(
+            task=args.task,
             shift=args.shift,
             seed=args.seed,
+            weight_seed=weight_seed,
+            weights_sha=expected,
+            independent_repeat=args.task == "cube",
             states=rows,
             candidate_source=d["config"],
             summary=stats,
@@ -110,7 +123,10 @@ def run(args):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pool", type=Path, required=True)
-    ap.add_argument("--shift", choices=["grid", "wave"], required=True)
+    ap.add_argument("--task", choices=["two", "reacher", "cube"], default="two")
+    ap.add_argument("--shift", required=True)
+    ap.add_argument("--weight-seed", type=int)
+    ap.add_argument("--replay", type=Path, help="Cube episode-500 replay.json")
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--weights", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)

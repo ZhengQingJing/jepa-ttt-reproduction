@@ -89,6 +89,15 @@ Run online seeds 0, 1 and 2 for each shift. Each seed gets a fresh optimizer. A 
 
 We choose 84 × 84 RGB, one command per simulation step, a fixed-horizon return, four source-training epochs per rollout group and the task score after each move as the environment reward. The source budget is two million raw steps per task except PushT, which requests ten million and stops on a validation plateau. We use 100 distinct validation starts, first check near 20k steps, then about every 100k steps. Our PushT patience is 1.1 million steps without a higher validation score. Source checkpoint selection uses validation only. These choices fill details absent from the paper. Its reported selected steps are observations from the authors' runs.
 
+### Sensitivity to PPO checkpoint selection
+
+The main comparison chooses source weights by the validation score, without reading the shifted test results. A second experiment takes the validation checkpoint nearest to the paper's selected training step. Both online runs use the same seed schedule. This tests how much the result depends on pretraining. The fixed checkpoints are 1,500,000 steps for Two-Room, 1,200,000 for Reacher, 1,700,000 for Cube and 1,298,700 for PushT. Our PushT validation grid uses groups of 333 complete episodes of 300 steps each.
+
+```bash
+python experiments/v2/ppo.py online two --shift grid --seed 0 \
+  --base runs/v2/ppo/two/source/step-1500000.pt --out runs/v2/ppo-fixed
+```
+
 ## FOWM
 
 The learner and actor are loaded directly from the [official implementation](https://github.com/yunhaif/fowm/tree/bf7985876eb4baa827f41567cb6fb47b5da93ed4). The replay adapter handles variable episode lengths and the image/action layout. Prepare source trajectories once for each task. `runs/v2/source` should contain `two/offline.npz`, the Reacher array directory as `reacher/`, the Cube offline array directory as `cube/`, and the PushT data directory with `packed/` as `pusht/`.
@@ -124,6 +133,19 @@ python scripts/audit_rankings.py --root runs/v2/rank --out runs/v2/summary/rank.
 Two frozen-planner blocks set up each state. Seven models each propose a plan, and nine uniform plans complete the set. Every model scores the same 16 plans. We reset the simulator and replay the observed prefix before each plan. The three context frames must match exactly. We record true discounted returns, chosen actions, rank accuracy and regret relative to the best of the 16. Pairs with true-return differences at most 0.000001 are excluded. States with no valid pairs are counted separately. We measure reward-head MSE on common realized observations, undoing the PushT scale factor of ten.
 
 The training budget of the input checkpoints is part of each ranking record. A full-budget CEM evaluation of short-budget models remains a short-training comparison.
+
+### Rescore a fixed pool after longer training
+
+The checkpoint from the main 500-episode run can be tested on exactly the same proposals. The script checks the predictor hash, rerenders the three context frames and verifies the frozen model's predictions before comparing scores. For a release video checkpoint, provide the matching training seed with `--weight-seed`. The Cube repeat also requires its own `--replay` metadata file.
+
+```bash
+python experiments/v2/rerank_archive.py --task two --shift grid --seed 0 \
+  --pool runs/v2/rank --weights runs/grid/run0/predictor.pt \
+  --out runs/v2/diagnostics/long-grid-0.json
+python scripts/paired_intervals.py --inputs runs/v2 --out runs/v2/summary/paired-deltas.csv
+```
+
+The intervals resample whole states, with replacement, within each group of states. They condition on the fitted models and candidate pools. They do not measure variation across a new set of training runs. Reusing a single released arm checkpoint for multiple pools does not increase the number of independently trained models.
 
 ## PushT action-boundary sensitivity
 

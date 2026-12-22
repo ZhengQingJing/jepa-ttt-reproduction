@@ -319,6 +319,60 @@ def export(label, rows, out):
     )
 
 
+def check_budget(key, data, inputs):
+    """Guard against accidentally moving a pilot into the main tables."""
+    if key in {"formal-ppo", "ppo-early", "ppo-fixed"}:
+        assert data["method"] == "ppo-ttt"
+        assert data["eval_n"] == 100
+        assert data["source"]["sha"] == data["initial_sha"]
+        assert [v["episode"] for v in data["checkpoints"]] == list(range(0, 501, 50))
+        if key == "ppo-early":
+            assert data["source"]["steps"] == 300000
+            return
+        task = data["task"]
+        directory = "ppo-egl" if task == "cube" else "ppo"
+        path = inputs / directory / task / "source" / "result.json"
+        if not path.is_file():
+            path = inputs / "source" / "ppo" / (task + ".json")
+        source = read(path)
+        assert source["task"] == task and source["method"] == "ppo"
+        if key == "ppo-fixed":
+            # Closest archived validation point to each paper-selected step.
+            # 300-step PushT episodes give 1,298,700 in this validation grid.
+            steps = {"two": 1500000, "pusht": 1298700, "cube": 1700000, "reacher": 1200000}
+            chosen = next(c for c in source["checkpoints"] if c["steps"] == steps[task])
+            assert chosen["sha"] == data["initial_sha"] and data["source"]["steps"] == steps[task]
+            return
+        selected = max(source["checkpoints"], key=lambda row: row["eval"]["mean"])
+        assert selected["steps"] == data["source"]["steps"] == source["selected_step"]
+        assert selected["sha"] == data["initial_sha"]
+        if task != "pusht":
+            assert source["steps"] == 2000000
+        else:
+            assert source["steps"] >= 10000000 or source["steps"] - selected["steps"] >= 1100000
+        return
+    c = data["config"]
+    if key in ("formal", "formal-fowm"):
+        assert [c[x] for x in ("samples", "elites", "iterations")] == [256, 32, 6]
+        assert (c["episodes"], c["period"], c["eval_n"]) == (500, 50, 100)
+        if key == "formal-fowm":
+            assert c["source_steps"] == 25000 and c["mode"] == "fowm"
+        else:
+            assert c["ada_episodes"] == 100 and c["mode"] != "fowm"
+    elif key in ("paired", "fowm-1k"):
+        assert [c[x] for x in ("samples", "elites", "iterations")] == [32, 4, 3]
+        assert (c["episodes"], c["period"], c["eval_n"]) == (16, 16, 8)
+        if key == "fowm-1k":
+            assert c["source_steps"] == 1000
+        else:
+            assert c["ada_episodes"] == 8
+    elif key.startswith("pusht-paired/"):
+        assert c["task"] == "pusht" and c["shift"] == "action"
+        assert [c[x] for x in ("samples", "elites", "iterations")] == [32, 4, 3]
+        assert (c["episodes"], c["period"], c["eval_n"]) == (100, 25, 32)
+    assert bool(c.get("bound_rotated_target")) == (key == "pusht-paired/bounded")
+
+
 def main(args):
     export("archive", original(), args.output)
     if args.inputs is None:
@@ -334,6 +388,7 @@ def main(args):
             if not d.get("complete", True):
                 continue
             try:
+                check_budget(key, d, args.inputs)
                 rows.append(new_trial(d))
             except Exception as exc:
                 raise ValueError(f"Check {f}") from exc
@@ -354,6 +409,7 @@ if __name__ == "__main__":
             "formal-fowm",
             "formal-ppo",
             "ppo-early",
+            "ppo-fixed",
             "pusht-paired/bounded",
             "pusht-paired/raw",
         ],
