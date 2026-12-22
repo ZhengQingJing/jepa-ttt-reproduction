@@ -84,7 +84,7 @@ class Policy:
     # Only one copy of the LeWM backbone is live. CEM sees in-place parameter
     # updates when the checkpoint changes. Do not mix per-episode AdaJEPA with
     # the retained-weights variant in this comparison.
-    def __init__(self, task, folder, settings):
+    def __init__(self, task, folder, settings, methods=METHODS):
         self.task = task
         self.p = task.planner()
         self.init = {k: v.detach().cpu().clone() for k, v in self.p.model.state_dict().items()}
@@ -93,7 +93,10 @@ class Policy:
         self.weights = {}
         self.manifest = {}
         self.correction = Correction(self.p.block_dim).cuda().eval()
-        for key in METHODS[1:]:
+        for key in methods[1:]:
+            if key == "dense-replay" and getattr(settings, "archived_two", None) is not None:
+                self._archived_two(settings)
+                continue
             sub = folder / key / f"run{settings.seed}"
             info = json.loads((sub / "result.json").read_text())
             assert info["complete"]
@@ -116,6 +119,33 @@ class Policy:
             self._adapter.rollout,
         )
         self.active = None
+
+    def _archived_two(self, settings):
+        """Reuse the exact 500-episode Two-Room run for the long-horizon pool."""
+        from tasks import ROOT
+        from adapt import CORE
+        from experiment import digest
+
+        assert self.task.key == "two" and settings.shift in ("grid", "wave")
+        rec = (
+            ROOT / "results" / ("two-room-" + settings.shift) / f"run{settings.seed}" / "ttt.json"
+        )
+        ref = json.loads(rec.read_text())
+        assert ref["config"]["run"] == settings.seed
+        assert ref["checkpoints"][-1]["episode"] == 500
+        assert digest(self.p.model, CORE) == ref["initial_predictor_sha"]
+        assert digest(self.p.model, {"encoder", "projector"}) == ref["encoder_sha"]
+        flat = torch.load(settings.archived_two, map_location="cpu", weights_only=True)
+        assert set(flat) == {k for k in self.init if k.split(".")[0] in CORE}
+        self.p.model.load_state_dict({**self.init, **flat})
+        assert digest(self.p.model, CORE) == ref["last_predictor_sha"]
+        expected = names_digest(self.p)
+        self.p.model.load_state_dict(self.init)
+        self.weights["dense-replay"] = {
+            k: {n.split(".", 1)[1]: v for n, v in flat.items() if n.startswith(k + ".")}
+            for k in CORE
+        }
+        self.manifest["dense-replay"] = dict(episode=500, final=expected)
 
     def switch(self, key):
         if self.active == key:
@@ -314,6 +344,9 @@ if __name__ == "__main__":
     p.add_argument("task", choices=SHIFTS)
     p.add_argument("shift")
     p.add_argument("--models", type=Path, required=True)
+    p.add_argument(
+        "--archived-two", type=Path, help="Original episode-500 predictor.pt for Two-Room"
+    )
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--states", type=int, default=32)

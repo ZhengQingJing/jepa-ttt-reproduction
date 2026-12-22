@@ -160,6 +160,21 @@ The intervals resample whole states, with replacement, within each ranking group
 
 The intervals condition on the fitted models and candidate pools. They do not measure variation across a new set of training runs. Reusing a single released arm checkpoint for multiple pools does not increase the number of independently trained models.
 
+When complete 500-episode component checkpoints are available, compare them on the original short-model bank and construct a second bank from the long-run models. Supply the archived JEPA-TTT prediction weights for the matching shift and seed. The driver verifies the recorded parameter digests before scoring.
+
+```bash
+python experiments/v2/rescore_controls.py two grid --seed 0 \
+  --models runs/v2/formal --pool runs/v2/rank \
+  --archived-two runs/grid/run0/predictor.pt \
+  --methods dense-replay action-only \
+  --out runs/v2/diagnostics/rescore-grid-0.json
+python experiments/v2/rank.py two grid --seed 0 --states 32 \
+  --models runs/v2/formal --archived-two runs/grid/run0/predictor.pt \
+  --out runs/v2/formal-rank
+```
+
+The first command accepts a subset of completed long-run variants. The second requires dense replay, action-only, full-model, sparse replay, action correction and retained AdaJEPA for the same seed. It rejects a mixture of training horizons.
+
 ## PushT action-boundary sensitivity
 
 The [diagnostic](../../results/pusht-diagnostics/) checks the native actuator first. This paired study compares raw and bounded rotation under equal online learning budgets. It keeps the original simulation and the intervention in separate output trees.

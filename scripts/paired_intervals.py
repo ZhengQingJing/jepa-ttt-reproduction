@@ -139,6 +139,42 @@ def main(args):
                     if a is not None and b is not None:
                         paired.append(a - b)
                 samples[(task, shift, "500-vs-" + baseline, metric)].append(paired)
+    # Keep the candidates fixed also when comparing long-trained controls.
+    for path in sorted((args.inputs / "diagnostics").glob("rescore-*.json")):
+        d = json.loads(path.read_text())
+        task, shift, seed = d["task"], d["shift"], d["seed"]
+        report = args.inputs / "rank" / task / shift / f"run{seed}" / "ranking.json"
+        bank = json.loads(report.read_text())
+        assert bank["complete"] and d["training_episodes"] == 500
+        assert [x["seed"] for x in bank["states"]] == [x["seed"] for x in d["rows"]]
+        for state, source in zip(d["rows"], bank["states"]):
+            y = np.asarray(source["actual"], np.float64)
+            i, j = np.triu_indices(len(y), k=1)
+            eligible = np.abs(y[i] - y[j]) > 1e-6
+            for method, stats in state["scores"].items():
+                pred = np.asarray(stats["predicted"])
+                if method == "frozen":
+                    np.testing.assert_allclose(
+                        pred, source["methods"]["frozen"]["predicted"], atol=1e-5, rtol=0
+                    )
+                assert len(pred) == len(y) == 16 and np.isfinite(pred).all()
+                assert int(np.argmax(pred)) == stats["chosen"]
+                np.testing.assert_allclose(y[stats["chosen"]], stats["selected_return"])
+                np.testing.assert_allclose(y.max() - y[stats["chosen"]], stats["regret"])
+                if eligible.any():
+                    ok = (y[i] - y[j]) * (pred[i] - pred[j]) > 0
+                    np.testing.assert_allclose(ok[eligible].mean(), stats["accuracy"])
+        for mode in d["summary"]:
+            if mode == "dense-replay":
+                continue
+            for metric in ("accuracy", "selected_return"):
+                paired = []
+                for item in d["rows"]:
+                    a = item["scores"]["dense-replay"][metric]
+                    b = item["scores"][mode][metric]
+                    if a is not None and b is not None:
+                        paired.append(a - b)
+                samples[(task, shift, "matched500-vs-" + mode, metric)].append(paired)
     # Compare two changes from each condition's own frozen initialization.
     # The same normalized commands need not be executed after replanning.
     for path in sorted(
