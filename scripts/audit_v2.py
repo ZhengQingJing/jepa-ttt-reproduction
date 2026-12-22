@@ -352,7 +352,7 @@ def check_budget(key, data, inputs):
             assert source["steps"] >= 10000000 or source["steps"] - selected["steps"] >= 1100000
         return
     c = data["config"]
-    if key in ("formal", "formal-fowm"):
+    if key in ("formal", "formal-fowm", "bounded500"):
         assert [c[x] for x in ("samples", "elites", "iterations")] == [256, 32, 6]
         assert (c["episodes"], c["period"], c["eval_n"]) == (500, 50, 100)
         if key == "formal-fowm":
@@ -371,11 +371,14 @@ def check_budget(key, data, inputs):
         assert [c[x] for x in ("samples", "elites", "iterations")] == [32, 4, 3]
         assert (c["episodes"], c["period"], c["eval_n"]) == (100, 25, 32)
     assert (c["shift"] == "original") == (key == "no-shift")
-    assert bool(c.get("bound_rotated_target")) == (key == "pusht-paired/bounded")
+    assert bool(c.get("bound_rotated_target")) == (key in ("pusht-paired/bounded", "bounded500"))
+    if key == "bounded500":
+        assert c["task"] == "pusht" and c["shift"] == "action" and c["mode"] == "dense-replay"
 
 
 def main(args):
-    export("archive", original(), args.output)
+    reference = original()
+    export("archive", reference, args.output)
     if args.inputs is None:
         return
     for key in args.suites:
@@ -393,6 +396,21 @@ def main(args):
                 rows.append(new_trial(d))
             except Exception as exc:
                 raise ValueError(f"Check {f}") from exc
+        if key == "bounded500" and rows:
+            # Compare only with archived raw runs that use the matching seeds.
+            seeds = {r["seed"] for r in rows}
+            for r in rows:
+                r["method"] = "bounded"
+            matched = [
+                {**r, "method": "raw"}
+                for r in reference
+                if r["task"] == "pusht"
+                and r["shift"] == "action"
+                and r["method"] == "dense-replay"
+                and r["seed"] in seeds
+            ]
+            assert len(rows) == len(matched)
+            rows.extend(matched)
         export(key.replace("/", "-"), rows, args.output)
 
 
@@ -414,6 +432,7 @@ if __name__ == "__main__":
             "ppo-fixed",
             "pusht-paired/bounded",
             "pusht-paired/raw",
+            "bounded500",
         ],
     )
     main(ap.parse_args())

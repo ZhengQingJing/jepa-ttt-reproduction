@@ -208,6 +208,27 @@ def main(args):
         diff = pair[0] - pair[1]
         samples[("pusht", "action", "bounded-vs-raw", "endpoint")].append(diff[1])
         samples[("pusht", "action", "bounded-vs-raw", "net_change")].append(diff[1] - diff[0])
+    for path in sorted(
+        (args.inputs / "bounded500/pusht/action/dense-replay").glob("run*/result.json")
+    ):
+        trial = json.loads(path.read_text())
+        if not trial["complete"]:
+            continue
+        c = trial["config"]
+        assert c["bound_rotated_target"] and c["eval_n"] == 100 and c["episodes"] == 500
+        ref = Path(__file__).resolve().parents[1] / "results/additional/pusht/action"
+        record = json.loads((ref / ("run" + str(c["seed"])) / "ttt.json").read_text())
+        endpoints = []
+        for run in (trial, record):
+            pts = run["checkpoints"]
+            assert pts[-1]["updates"] == 2203
+            rows = [p["eval"]["episodes"] for p in (pts[0], pts[-1])]
+            for r in rows:
+                assert [v["seed"] for v in r] == list(range(1000000, 1000100))
+            endpoints.append(np.array([[v["score"] for v in r] for r in rows]))
+        gap = endpoints[0] - endpoints[1]
+        samples[("pusht", "action", "bounded-vs-raw-500", "endpoint")].append(gap[1])
+        samples[("pusht", "action", "bounded-vs-raw-500", "net_change")].append(gap[1] - gap[0])
     paired_controllers(args.inputs, samples)
     import hashlib
 

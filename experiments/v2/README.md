@@ -189,6 +189,13 @@ for variant in raw bounded; do
 done
 ```
 
+For a longer sensitivity check, retain the full 256-sample CEM, 500 deployment episodes, and 100 evaluation starts. Pair the intervention only with the corresponding seed of the original raw-rotation benchmark. This variant remains outside the main table.
+
+```bash
+python experiments/v2/run_jepa.py pusht --shifts action --modes dense-replay \
+  --seeds 0 --bound-rotated-target --out runs/v2/bounded500 --save-period 10
+```
+
 We also replay the original action-rotation ranking pools under the bounded convention. This measures whether the same commands produce distinguishable outcomes. The two resulting prefix states can differ. Each environment must reproduce the same context pixels on every reset within its own branch.
 
 ```bash
