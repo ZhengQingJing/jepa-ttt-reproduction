@@ -1,0 +1,2 @@
+task,shift,method,n,seeds,episodes,updates_mean,initial,best,best_sd,best_episode,auc,auc_sd,final,hit_final,peak_hit,peak_hit_episode
+pusht,action,dense-replay,3,"0,1,2",100,440,0.07261995393370213,0.08720567792591129,0.01179350537685536,100,0.0822909721080865,0.0011112793181653768,0.08720567792591129,0.0,0.0,0

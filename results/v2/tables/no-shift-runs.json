@@ -1,0 +1,230 @@
+[
+  {
+    "task": "cube",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.6382616628134277,
+      0.6395829310523002
+    ],
+    "hits": [
+      1.0,
+      1.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.6382616628134277,
+      0.6477123600081464
+    ],
+    "hits": [
+      1.0,
+      1.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.6382616628134277,
+      0.6625851322485476
+    ],
+    "hits": [
+      1.0,
+      1.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "pusht",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.30936479107382325,
+      0.23035748547037208
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.30936479107382325,
+      0.341708902965116
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.30936479107382325,
+      0.262256337315843
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "reacher",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.9995739180760355,
+      0.998443527030686
+    ],
+    "hits": [
+      1.0,
+      0.875
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.9995739180760355,
+      0.9998458622402473
+    ],
+    "hits": [
+      1.0,
+      1.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.9995739180760355,
+      0.998429201640694
+    ],
+    "hits": [
+      1.0,
+      0.875
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.49228743463278424,
+      0.42189847757560817
+    ],
+    "hits": [
+      0.375,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.49228743463278424,
+      0.5731717755700672
+    ],
+    "hits": [
+      0.375,
+      0.375
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "original",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.49228743463278424,
+      0.4661580059432262
+    ],
+    "hits": [
+      0.375,
+      0.375
+    ],
+    "updates": 8
+  }
+]

@@ -82,7 +82,7 @@
 
 ## 实验结果
 
-[基线与消融实验运行方法](experiments/v2/) · [归档实验对照表](results/additional-measurements.md) · [PushT 异常诊断](results/pusht-diagnostics/)
+[基线成绩与原始数据](results/v2/README.zh-CN.md) · [复现方法](experiments/v2/) · [论文对照表](results/additional-measurements.md) · [PushT 异常诊断](results/pusht-diagnostics/)
 
 每种扰动都从同一份离线权重出发，**独立部署三次，每次 500 轮**。每隔 50 轮，用相同的 100 个留出起点评测一次。曲线阴影表示三次部署之间的一个样本标准差。
 
@@ -99,9 +99,21 @@
 | [Cube · 二次串扰](results/additional/cube/quadratic/) | 0.206 | **0.641 ± 0.012** | 0.628 | 26.0% → 98.3% |
 | [Cube · 循环延迟](results/additional/cube/delayed/) | 0.057 | **0.645 ± 0.003** | 0.643 | 0.0% → 100.0% |
 
+### Two-Room · PPO-TTT 与 JEPA-TTT
+
+![Two-Room 的留出起点评测。空间波动下 PPO-TTT 一度领先，JEPA-TTT 在两种扰动下的最终得分均较高。](docs/media/v2-two-room-zh.svg)
+
+**空间波动**下，PPO-TTT 的最高均分较高（0.756 对 0.736）。到第 500 轮，JEPA-TTT 的命中率为 **73%**，PPO-TTT 为 **30%**。PPO-TTT 适应时能获得真实任务奖励，JEPA-TTT 依靠图像和动作产生的预测误差学习。[查看逐轮成绩、权重选择和配对比较](results/v2/README.zh-CN.md)。
+
 ### PushT · 推杆为什么消失了？
 
 PushT 统计整段执行中 T 形物块与目标的最高重叠率，和上方六组终点得分分开列出。接触旋转从 **0.135 提高到 0.577**。动作旋转从 **0.075 提高到 0.084**，低于论文的 **0.490**。在我们使用的模拟器版本中，推杆很快就飞出了画面。此后观察几乎静止，直接复制最后一次看到的表征，预测误差甚至低于适应后的模型。[查看回放、100 条轨迹核验和单独的边界对照](results/pusht-diagnostics/)。
+
+<p align="center">
+  <a href="results/pusht-diagnostics/"><img src="docs/media/pusht-cem.webp" width="590" alt="同一起点下的冻结模型。左边推杆离场，右边对旋转后的目标限幅，推杆保持可见。"></a>
+</p>
+
+在**单独的 100 轮诊断实验**中，旋转后限制目标范围，最终平均峰值覆盖率从 0.087 提高到 0.390。两组都没有达到 95% 的命中阈值。[查看配对实验与适用范围](results/v2/README.zh-CN.md#pusht-边界对照)
 
 ### 哪些起点有提升？
 

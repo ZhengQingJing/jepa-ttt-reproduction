@@ -82,7 +82,7 @@ We replayed the released arm commands in MuJoCo. The Cube display camera uses a 
 
 ## Results
 
-[Baseline and ablation protocols](experiments/v2/) · [All archived comparisons](results/additional-measurements.md) · [PushT diagnosis](results/pusht-diagnostics/)
+[Baseline results and raw data](results/v2/) · [Reproduction protocols](experiments/v2/) · [Paper comparisons](results/additional-measurements.md) · [PushT diagnosis](results/pusht-diagnostics/)
 
 For each shift we ran **three 500-episode deployments** from one offline checkpoint. Every 50 episodes we evaluated on the same 100 held-out starts. The shaded regions show one sample standard deviation across deployment runs.
 
@@ -99,9 +99,21 @@ For each shift we ran **three 500-episode deployments** from one offline checkpo
 | [Cube · Quadratic](results/additional/cube/quadratic/) | 0.206 | **0.641 ± 0.012** | 0.628 | 26.0% → 98.3% |
 | [Cube · Delayed](results/additional/cube/delayed/) | 0.057 | **0.645 ± 0.003** | 0.643 | 0.0% → 100.0% |
 
+### Two-Room · PPO-TTT vs JEPA-TTT
+
+![Two-Room held-out scores. PPO-TTT briefly leads on spatial wave, while JEPA-TTT finishes higher on both shifts.](docs/media/v2-two-room-en.svg)
+
+On **spatial wave**, PPO-TTT reached the higher peak (0.756 vs 0.736). By episode 500, JEPA-TTT reached the goal on **73%** of trials and PPO-TTT on **30%**. PPO-TTT receives the true task reward during adaptation. JEPA-TTT learns from prediction error using images and commands. [Compare the curves, checkpoint selection and paired scores](results/v2/).
+
 ### PushT · A failure worth checking
 
 PushT scores peak block coverage. We report it separately from the six terminal-score tasks above. On contact rotation, peak coverage improved from **0.135 to 0.577**. On action rotation it improved from **0.075 to 0.084**, far below the paper’s **0.490**. In our pinned simulator the pusher can leave the camera almost immediately. Copying the last latent beats the adapted model on the resulting nearly static diagnostic trajectories. [See both replays, the 100-trajectory audit and the separate clipping test](results/pusht-diagnostics/).
+
+<p align="center">
+  <a href="results/pusht-diagnostics/"><img src="docs/media/pusht-cem.webp" width="590" alt="The frozen pusher leaves the camera on the left. Bounding the rotated target keeps it in view on the right."></a>
+</p>
+
+In a **separate 100-episode experiment**, bounding the rotated target raised final mean peak coverage from 0.087 to 0.390. Neither variant achieved the 95% goal threshold. [Paired design and limitations](results/v2/#pusht-boundary-test)
 
 ### Which starts improved?
 

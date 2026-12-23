@@ -1,6 +1,71 @@
-# Verification of the extended baselines
+# JEPA-TTT · Baselines and controlled comparisons
 
-See the [protocol and commands](../../experiments/v2/README.md) and [archived results](../additional-measurements.md). This page documents numerical and methodological checks. It makes no claim that every method has completed all three seeds.
+**English** · [简体中文](README.zh-CN.md) · [Run the experiments](../../experiments/v2/) · [Data](records/) · [Tables](tables/)
+
+We report three training or deployment seeds per measured condition. This page compares our independent runs. The [original results](https://arxiv.org/html/2610.00722v2#S10) and [earlier reproduction tables](../additional-measurements.md) give separate references. The protocol code also covers methods whose full measurements are still outstanding.
+
+## Two-Room
+
+![Three-run means and standard deviations for both Two-Room shifts](../../docs/media/v2-two-room-en.svg)
+
+| Shift | Controller | Best score ± SD | AUC | Final score | Final hits |
+|---|---|---:|---:|---:|---:|
+| Grid | [Frozen JEPA](../two-room-grid/frozen/) | 0.170 | 0.170 | 0.170 | 1.0% |
+| Grid | [PPO-TTT](records/formal-ppo/two/grid/) | 0.238 ± 0.094 | 0.198 | 0.194 | 0.0% |
+| Grid | [JEPA-TTT](../two-room-grid/) | **0.737 ± 0.007** | **0.648** | **0.718** | **70.7%** |
+| Wave | [Frozen JEPA](../two-room-wave/frozen/) | 0.444 | 0.444 | 0.444 | 5.0% |
+| Wave | [PPO-TTT](records/formal-ppo/two/wave/) | **0.756 ± 0.015** | 0.561 | 0.510 | 30.0% |
+| Wave | [JEPA-TTT](../two-room-wave/) | 0.736 ± 0.006 | **0.596** | **0.736** | **73.0%** |
+
+For each method we select the highest mean score at episodes 50, 100, …, 500 and report sample SD at that checkpoint. AUC integrates the mean curve from episode zero and divides by 500. Final scores and goal hits use episode 500. The frozen controller is evaluated once. The same 100 starts are held out for each comparison.
+
+On spatial wave, PPO-TTT peaked at episode 300. Its final hit rates were 10%, 80% and 0%. Across runs the endpoint favored JEPA-TTT by 43 percentage points. The [paired interval](tables/paired-deltas.csv) is 36.0 to 49.7 points, resampling the 100 starts after averaging each start over the three deployments. The interval conditions on the fitted models. It does not capture training-seed variability.
+
+PPO-TTT learns a policy from environment rewards. JEPA-TTT updates its predictor using observation and command histories, with a fixed reward head. The [episode-local AdaJEPA comparison](../additional/episodic-baseline/) separately averages 100 trials per seed. It scored 0.212 on grid and 0.426 on wave. Each trial begins with the original weights.
+
+## Does replay help?
+
+| Training rule | Updates | Grid AUC | Wave AUC |
+|---|---:|---:|---:|
+| Sparse stream | 62 | 0.558 | 0.446 |
+| Compute-matched sparse stream | 250 | 0.635 | 0.599 |
+| Dense stream | 250 | 0.599 | **0.659** |
+| Dense replay | 250 | **0.648** | 0.596 |
+
+Matching the update budget improved both sparse-stream results. Switching from a dense stream to random replay improved grid AUC in all three runs and reduced wave AUC in all three. The separate [matched persistence study](../persistence/) found gains on both shifts when carrying weights and optimizer state across episodes. That study uses 2,000 updates in both arms. [Streaming records](../additional/stream-controls/) · [Per-run curves](tables/archive-runs.json)
+
+## PushT boundary test
+
+![The same action sequence drives the two boundary conventions](../../docs/media/pusht-common.webp)
+
+Under action rotation the archived JEPA-TTT peaked at **0.084**. [PPO-TTT](records/formal-ppo/pusht/action/) peaked at **0.082**. The [simulator audit](../pusht-diagnostics/) found that the kinematic pusher can leave the arena. In all 100 saved diagnostic trajectories, its latent observation stayed constant after step 50.
+
+We ran a separate sensitivity test with 100 deployment episodes, 32 fixed starts, 32 CEM candidates, four elites, three iterations, and 440 updates in each run. The simulator either passed the rotated target to the position controller or clipped it to the arena bounds first. The table gives the mean peak coverage within an attempt at each checkpoint.
+
+| Convention | Frozen | 25 | 50 | 75 | 100 ± SD | Final hits |
+|---|---:|---:|---:|---:|---:|---:|
+| [Original](records/pusht-paired/raw/pusht/action/dense-replay/) | 0.073 | 0.083 | 0.086 | 0.080 | 0.087 ± 0.012 | 0% |
+| [Bounded target](records/pusht-paired/bounded/pusht/action/dense-replay/) | 0.128 | 0.135 | 0.249 | 0.299 | 0.390 ± 0.042 | 0% |
+
+Subtracting each arm’s own frozen score leaves a difference in gains of **+0.247**. It was positive on 30 of the 32 starts after averaging over seeds. The paired 95% interval over starts was [0.195, 0.297]. Both groups missed the 95% coverage threshold. The authors’ boundary handling remains unknown. We keep this intervention separate from the original benchmark.
+
+## Checkpoint and no-shift controls
+
+We chose the main PPO policy using an independent validation suite. For the [fixed-step control](tables/ppo-fixed.csv) we used the checkpoint closest to the training step reported by the authors. The same online seeds were used. On grid, AUC changed from 0.198 to 0.269 with the fixed-step policy. On wave, it changed from 0.561 to 0.350. [Validation summaries](records/source/ppo/) · [Fixed-step trials](records/ppo-fixed/)
+
+In a [short no-shift test](tables/no-shift.csv), dense replay continued for 16 episodes with the original dynamics and eight evaluation starts. The mean score changed from 0.492 to 0.487 on Two-Room, 1.000 to 0.999 on Reacher, 0.638 to 0.650 on Cube, and 0.309 to 0.278 on PushT. These endpoint checks have a smaller interaction and planning budget.
+
+## Recompute the tables
+
+From the checkout root, use Python 3.11. The first two commands use the standard library. The interval analysis also needs NumPy.
+
+```bash
+python scripts/audit_v2.py --inputs results/v2/records --output runs/tables
+python scripts/plot_v2.py --tables runs/tables --output runs/figures
+python scripts/paired_intervals.py --inputs results/v2/records --out runs/tables/paired-deltas.csv
+```
+
+[Formal PPO-TTT](tables/formal-ppo.csv) · [Frozen and JEPA comparisons](tables/archive.csv) · [Paired differences](tables/paired-deltas.csv) · [Run protocols](../../experiments/v2/)
 
 ## Numerical checks
 
