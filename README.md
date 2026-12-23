@@ -186,6 +186,10 @@ for condition in reacher/joint-phase reacher/harmonic cube/quadratic cube/delaye
 done
 ```
 
+### Start with a trained baseline
+
+[Optional source checkpoints](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.3.0) let you start PPO-TTT and FOWM at deployment. Download one pack at a time with `python scripts/baseline_assets.py ppo` or `python scripts/baseline_assets.py fowm-two`. [Sizes, simulator setup and short verification runs](experiments/v2/#start-from-the-released-baselines).
+
 ### Run Two-Room on a GPU
 
 Use Linux, Git, Python 3.11 and a CUDA GPU with bfloat16 support. We used one RTX A6000. From the repository root, install the dependencies and pin the upstream code.

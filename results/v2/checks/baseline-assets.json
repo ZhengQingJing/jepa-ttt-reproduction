@@ -1,0 +1,82 @@
+[
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ppo-ttt",
+    "eval_starts": 8,
+    "episodes": 10,
+    "updates": 10,
+    "matches": 8,
+    "max_error": 0
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "fowm",
+    "eval_starts": 10,
+    "episodes": 2,
+    "updates": 1,
+    "matches": 10,
+    "max_error": 0
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ppo-ttt",
+    "eval_starts": 8,
+    "episodes": 10,
+    "updates": 10,
+    "matches": 8,
+    "max_error": 0
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "fowm",
+    "eval_starts": 5,
+    "episodes": 2,
+    "updates": 1,
+    "matches": 5,
+    "max_error": 0
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ppo-ttt",
+    "eval_starts": 8,
+    "episodes": 10,
+    "updates": 10,
+    "matches": 8,
+    "max_error": 0
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "fowm",
+    "eval_starts": 8,
+    "episodes": 2,
+    "updates": 1,
+    "matches": 8,
+    "max_error": 0
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ppo-ttt",
+    "eval_starts": 8,
+    "episodes": 10,
+    "updates": 60,
+    "matches": 8,
+    "max_error": 0
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "fowm",
+    "eval_starts": 10,
+    "episodes": 2,
+    "updates": 8,
+    "matches": 10,
+    "max_error": 0
+  }
+]

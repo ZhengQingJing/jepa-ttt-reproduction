@@ -88,6 +88,41 @@ python experiments/v2/run_jepa.py two --shifts original --modes dense-replay \
   --out runs/v2/no-shift
 ```
 
+## Start from the released baselines
+
+The [v1.3.0 input packs](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.3.0) let you run the deployment stage directly. These are source weights before any deployment. All archives are optional and separate from the Git checkout.
+
+| Pack | Download | Installed | Contents |
+|---|---:|---:|---|
+| `ppo` | 26 MB | 28 MB | Source-validation and fixed-step checkpoints for all four tasks |
+| `fowm-two` | 62 MB | 832 MB | Two-Room offline model and replay |
+| `fowm-cube` | 160 MB | 681 MB | Cube offline model and replay |
+| `fowm-reacher` | 152 MB | 2.59 GB | Reacher offline model and replay |
+| `fowm-pusht` | 169 MB | 3.93 GB | PushT offline model and replay |
+
+The [installer](../../scripts/baseline_assets.py) needs only Python 3.11. It verifies the archive and each extracted file using the [repository manifest](../../scripts/baseline_assets.json). It refuses to mix different versions of an installed file. Use `--archives DIRECTORY` to supply downloaded ZIP files or `--check` to verify the installed contents offline.
+
+```bash
+python scripts/baseline_assets.py ppo fowm-two
+python scripts/baseline_assets.py ppo fowm-two --check
+```
+
+With the Two-Room simulator and dependencies installed, try a short run. For FOWM, first check out the [pinned upstream implementation](#fowm) at `upstream/fowm`. Choose a fresh output directory for a full experiment. The two short checks below verify initialization and parameter updates.
+
+```bash
+python experiments/v2/ppo.py online two --shift grid --seed 0 \
+  --base runs/baselines/ppo/two/source/best.pt \
+  --out runs/check-ppo --episodes 10 --eval-n 8
+python experiments/v2/fowm_online.py two --shifts grid --seeds 0 \
+  --base runs/baselines/fowm-models/two/offline-25000.pt \
+  --data runs/baselines/fowm-data --fowm upstream/fowm --out runs/check-fowm \
+  --fast --chunk 10 --episodes 2 --period 2 --eval-n 10
+```
+
+For the full comparison omit the short episode, period and evaluation-count overrides. Run both shifts and seeds 0, 1 and 2. The FOWM evaluation batch sizes in this reproduction are 10 for Two-Room and PushT, 8 for Reacher and 5 for Cube. The offline checkpoints retain the target model, both optimizer states and replay priorities. Keep the replay in the same pack with its matching checkpoint. It contains the simulator's 84 × 84 RGB frames, five-command blocks, scores and episode offsets in the original sampling order.
+
+[Release verification](../../results/v2/checks/baseline-assets.json) used the first shift of each task and deployment seed 0. All 65 initial evaluation results matched the corresponding benchmark runs, including the terminal score, peak score, hit flag and episode length. The eight short checks each performed at least one online update. This validates the supplied initial states. Longer online trajectories may differ across software versions and hardware.
+
 ## PPO-TTT
 
 ```bash

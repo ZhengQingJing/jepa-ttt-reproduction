@@ -186,6 +186,10 @@ for condition in reacher/joint-phase reacher/harmonic cube/quadratic cube/delaye
 done
 ```
 
+### 直接从已训练的基线开始
+
+[可选的预训练包](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.3.0)可以省去 PPO-TTT 和 FOWM 的离线训练。运行 `python scripts/baseline_assets.py ppo` 下载四项任务的 PPO 权重，或用 `python scripts/baseline_assets.py fowm-two` 下载 Two-Room 的 FOWM 权重和回放数据。[各包大小、模拟器配置和短测命令](experiments/v2/#start-from-the-released-baselines)。
+
 ### 在 GPU 上运行 Two-Room
 
 使用 Linux、Git、Python 3.11 和支持 bfloat16 的 CUDA 显卡。本次复现使用单张 RTX A6000。在仓库根目录安装依赖并获取指定版本的上游代码。
