@@ -1,0 +1,5786 @@
+[
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "action-only",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06237853781811154
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "action-only",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.0687992898101015
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "action-only",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.05863692560205278
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.06094015142804926
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.040129517025647654
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.03515821009487459
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-retained",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.21670293963872883
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 160
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-retained",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.4017022688022401
+    ],
+    "hits": [
+      0.0,
+      0.375
+    ],
+    "updates": 160
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-retained",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.2937910339488967
+    ],
+    "hits": [
+      0.0,
+      0.25
+    ],
+    "updates": 160
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.05936066869813837
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.038923934146661086
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.04048025535879455
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "correction",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06651250150752991
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "correction",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06255687165298589
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "correction",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06478216451477811
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "dense",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.0729639753496945
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "dense",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.0629013477632931
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "dense",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.07323642908683145
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06692402079516639
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.05768585678129502
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.07482962852665917
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "full",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.04523643573563447
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "full",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.07502809642867772
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "full",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.07054398279410798
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "matched-sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06300372845935875
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "matched-sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.05649527327135262
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "matched-sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.07744817329606352
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "persistent",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.1552851561379689
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "persistent",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.10825073221592346
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "persistent",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.05236568466247054
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "reset",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.0650286697426109
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "reset",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.0554444787900395
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "reset",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.09323555054250215
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06499085633696859
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06657601890864584
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.07153714086553037
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "sparse-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.060376844183840594
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "sparse-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.05664483000842852
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "sparse-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.06499984485440824,
+      0.06670317725067532
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "action-only",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.5097377093865427
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "action-only",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.5126067262194032
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "action-only",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.5200502595424249
+    ],
+    "hits": [
+      0.625,
+      0.75
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.4353752724220054
+    ],
+    "hits": [
+      0.5
+    ],
+    "updates": 59
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.6556047315535587
+    ],
+    "hits": [
+      0.875
+    ],
+    "updates": 49
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.5154418214091943
+    ],
+    "hits": [
+      0.625
+    ],
+    "updates": 58
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-retained",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.5427845558735975
+    ],
+    "hits": [
+      0.625,
+      0.75
+    ],
+    "updates": 160
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-retained",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.49633634491989015
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 160
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-retained",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.530477610631569
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 160
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.45929291684760665
+    ],
+    "hits": [
+      0.5
+    ],
+    "updates": 62
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.6665574964194205
+    ],
+    "hits": [
+      1.0
+    ],
+    "updates": 41
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.45042447057391627
+    ],
+    "hits": [
+      0.5
+    ],
+    "updates": 63
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "correction",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.4861969084523865
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "correction",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.4914505177890773
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "correction",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.46577939972237997
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "dense",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.3221089593217739
+    ],
+    "hits": [
+      0.625,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "dense",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.40748879717392933
+    ],
+    "hits": [
+      0.625,
+      0.5
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "dense",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.27708041753645546
+    ],
+    "hits": [
+      0.625,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.38944138916219173
+    ],
+    "hits": [
+      0.625,
+      0.5
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.3587854953691496
+    ],
+    "hits": [
+      0.625,
+      0.375
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.26723627115025056
+    ],
+    "hits": [
+      0.625,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "full",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.17604993891062576
+    ],
+    "hits": [
+      0.625,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "full",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.38568708328565554
+    ],
+    "hits": [
+      0.625,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "full",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.08588793400251085
+    ],
+    "hits": [
+      0.625,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "matched-sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.28963074824180457
+    ],
+    "hits": [
+      0.625,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "matched-sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.37584690312312763
+    ],
+    "hits": [
+      0.625,
+      0.375
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "matched-sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.29329937975059694
+    ],
+    "hits": [
+      0.625,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "persistent",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.5303300372463384
+    ],
+    "hits": [
+      0.625,
+      0.75
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "persistent",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.36254668829049513
+    ],
+    "hits": [
+      0.625,
+      0.375
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "persistent",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.592713619485032
+    ],
+    "hits": [
+      0.625,
+      0.75
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "reset",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.45711521489514756
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "reset",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.4950265894878931
+    ],
+    "hits": [
+      0.625,
+      0.5
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "reset",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.48425206240618596
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 64
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.49419098477835227
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 2
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.45148059523379397
+    ],
+    "hits": [
+      0.625,
+      0.5
+    ],
+    "updates": 2
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.4679035680065749
+    ],
+    "hits": [
+      0.625,
+      0.625
+    ],
+    "updates": 2
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "sparse-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.3134436575897377
+    ],
+    "hits": [
+      0.625,
+      0.375
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "sparse-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.4070803607890129
+    ],
+    "hits": [
+      0.625,
+      0.5
+    ],
+    "updates": 8
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "sparse-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.4704953442031822,
+      0.27588841529641134
+    ],
+    "hits": [
+      0.625,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "action-only",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12932670338937205
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "action-only",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.14054814175430566
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "action-only",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.1262623822937416
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.13619879297094306
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.09710683869593527
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.04856804073085671
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-retained",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.1427435451628633
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 960
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-retained",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 960
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-retained",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.11648749624741778
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 960
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.13619879297094306
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.09710683869593527
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.04856804073085671
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "correction",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12707145861184446
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "correction",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.13619879297094306
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "correction",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12587981764095435
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "dense",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "dense",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "dense",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.1193221165119123
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.11584207157798279
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12280203255790972
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "full",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12749037466843569
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "full",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "full",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "matched-sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "matched-sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.1353237386174946
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "matched-sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "persistent",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "persistent",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "persistent",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.15388736012500515
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "reset",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "reset",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "reset",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 14
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 14
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12428022808904332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 14
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "sparse-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.12861670990585172
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "sparse-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.11534774742635015
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "action",
+    "method": "sparse-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13619879539297278,
+      0.13039762471125735
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "action-only",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.23456396674588442
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "action-only",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.18747597530596039
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "action-only",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.15750078499511866
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.2489293773105082
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.2364857416506495
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.22455028249662337
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-retained",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.18550390653700466
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 960
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-retained",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.13208393102509217
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 960
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-retained",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.34167488366576804
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 960
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.2542641058585948
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.2673338446635605
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.2987324114490144
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 480
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "correction",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.24830892831804754
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "correction",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.24035830445961648
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "correction",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.2513595658446728
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "dense",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.4024633489877014
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "dense",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.5775847364573974
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "dense",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.20923768772583967
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.6612900640164834
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.5183555674627565
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.4946679450868103
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "full",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.35218785458673024
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "full",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.3789847563864982
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "full",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.3868675378826748
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "matched-sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.2800333392361537
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "matched-sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.19003401580573326
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "matched-sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.42975192037562865
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "persistent",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.25061593177831565
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "persistent",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.5004830447829813
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "persistent",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.45980871493544406
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "reset",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.24342521777510817
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "reset",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.15624971296222745
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "reset",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.16172876715691478
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 560
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.20310565583778623
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 14
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.2213780392392262
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 14
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.282540954424589
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 14
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "sparse-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.5638032305041001
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "sparse-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.35468843622575186
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "sparse-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24260640326350974,
+      0.24418524662673224
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 70
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "action-only",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.04017869293592416
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "action-only",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.042462955805001285
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "action-only",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.05716904008375616
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.05444022038177332
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.12757827948508182
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.4516429491530578
+    ],
+    "hits": [
+      0.375
+    ],
+    "updates": 63
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-retained",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.3446889126966925
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-retained",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.44495895945590835
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-retained",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.5778539239051811
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.0404023934611529
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.12668700306139105
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.4498552135615006
+    ],
+    "hits": [
+      0.375
+    ],
+    "updates": 63
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "correction",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.05452755022021379
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "correction",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.05938346905961022
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "correction",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.06004674841763637
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "dense",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.04080361475306073
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "dense",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.044065175518957854
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "dense",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.033578312955409126
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.04540245056259627
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.05400274019635137
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.0635910911365055
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "full",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.15400367109496751
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "full",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.10688212187012941
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "full",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.08400385327963286
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "matched-sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.043750620191167836
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "matched-sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.055245950436898936
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "matched-sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.04993628433083513
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "persistent",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.2188249971823829
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "persistent",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.2803809006051964
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "persistent",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.045402344473819335
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "reset",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.053093931032756
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "reset",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.06706147451392729
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "reset",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.05074573819248761
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.055220934990132337
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.054351100507874284
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.053594006809829106
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "sparse-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.0648146085085251
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "sparse-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.04959229396684157
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "sparse-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.059389721114164025,
+      0.05247316937167508
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "action-only",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.2604435933760898
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "action-only",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.26128512038784896
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "action-only",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.26084198417397836
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.1480779331553626
+    ],
+    "hits": [
+      0.125
+    ],
+    "updates": 75
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.15652717053499926
+    ],
+    "hits": [
+      0.125
+    ],
+    "updates": 76
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.39704231864250344
+    ],
+    "hits": [
+      0.375
+    ],
+    "updates": 65
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-retained",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.382881174469483
+    ],
+    "hits": [
+      0.125,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-retained",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.20096745317785417
+    ],
+    "hits": [
+      0.125,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-retained",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.5037990202442753
+    ],
+    "hits": [
+      0.125,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.14547695480385583
+    ],
+    "hits": [
+      0.125
+    ],
+    "updates": 75
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.15267662171325388
+    ],
+    "hits": [
+      0.125
+    ],
+    "updates": 76
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.39585268644834376
+    ],
+    "hits": [
+      0.25
+    ],
+    "updates": 65
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "correction",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.24542539775715383
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "correction",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.20945935320128944
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "correction",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.2453474604517378
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "dense",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.25575238142690027
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "dense",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.258379679827789
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "dense",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.1430973142051641
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.2586199585496528
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.2353220606804855
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.14352578394950294
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "full",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.23625766003106674
+    ],
+    "hits": [
+      0.125,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "full",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.17419579427881068
+    ],
+    "hits": [
+      0.125,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "full",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.07485362966649514
+    ],
+    "hits": [
+      0.125,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "matched-sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.26456851620976635
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "matched-sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.26057506627349947
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "matched-sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.25714653843796975
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "persistent",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.28119351251385377
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "persistent",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.22632959918536
+    ],
+    "hits": [
+      0.125,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "persistent",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.17755607990864467
+    ],
+    "hits": [
+      0.125,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "reset",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.260627584794174
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "reset",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.259678376118048
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "reset",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.2573797880399052
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 64
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.2592185656797118
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 2
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.26156600034149563
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 2
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.25895569080778524
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 2
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "sparse-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.2572105270408692
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "sparse-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.14637317737049904
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "sparse-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.24474323382700922,
+      0.1459594021303755
+    ],
+    "hits": [
+      0.125,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "action-only",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.13976374632843816
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "action-only",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.1404927326694099
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "action-only",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.140208069231203
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.2284311503904136
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.23037725289490601
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.17075783995504923
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-retained",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.07339241570709523
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-retained",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.2838039829602403
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-retained",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.31140196900451617
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 160
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.2193614100623294
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.18337222497731093
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.17701960461566724
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "correction",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.13643942815179697
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "correction",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.13590131406987535
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "correction",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.1362860542746128
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "dense",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.28136162687066213
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "dense",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.28124445566463696
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "dense",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.30407959080309827
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.30954749160263006
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.34656763442130434
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.31999033675333344
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "full",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.09406924456326886
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "full",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.07474693186188594
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "full",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.10531404318029035
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "matched-sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.331908533857528
+    ],
+    "hits": [
+      0.0,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "matched-sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.36168277550357475
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "matched-sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.27558212533650456
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "persistent",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.27840946368091213
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "persistent",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.42912516467004436
+    ],
+    "hits": [
+      0.0,
+      0.25
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "persistent",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.383068686689922
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "reset",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.13482018416608027
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "reset",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.22506363402499693
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "reset",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.13919907398452827
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.14858600008889186
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.17028218318034338
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.16832580732327224
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "sparse-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.32533329374050957
+    ],
+    "hits": [
+      0.0,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "sparse-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.36451085180638965
+    ],
+    "hits": [
+      0.0,
+      0.25
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "grid",
+    "method": "sparse-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.13704707729181162,
+      0.31587789514705367
+    ],
+    "hits": [
+      0.0,
+      0.125
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "action-only",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.18820177198783716
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "action-only",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.2262057978185486
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "action-only",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.22022734837795832
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.16048495305062743
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.20933455515903404
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.16716797669717753
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-retained",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.18065545484536255
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-retained",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.23051746059867234
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-retained",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.28352493973934373
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 160
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.24803823168507255
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.23293818206310696
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      8
+    ],
+    "scores": [
+      0.18278948390825978
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 80
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "correction",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.22191929409778055
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "correction",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.2229346245295328
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "correction",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.22177442463928504
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "dense",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.20580307864332664
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "dense",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.2542205018218027
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "dense",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.22388770903513566
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "dense-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.1864173291144695
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "dense-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.22332174702686147
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "dense-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.176290226987166
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "full",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.06428930772516257
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "full",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.10645928528731402
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "full",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.045621093271994304
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "matched-sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.2206718667440874
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "matched-sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.21832077527031868
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "matched-sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.22758834222507818
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "persistent",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.15802305673685096
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "persistent",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.18743566947258083
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "persistent",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.3121002007741175
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "reset",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.2677068633890535
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "reset",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.22642907667780332
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "reset",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.2175362461415658
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 64
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "sparse",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.22853992689567162
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "sparse",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.2258572534447622
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "sparse",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.2675812286845849
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 2
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "sparse-replay",
+    "seed": 0,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.20990929716959983
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "sparse-replay",
+    "seed": 1,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.17926494217534267
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  },
+  {
+    "task": "two",
+    "shift": "wave",
+    "method": "sparse-replay",
+    "seed": 2,
+    "times": [
+      0,
+      16
+    ],
+    "scores": [
+      0.2270687326866772,
+      0.16365356441978807
+    ],
+    "hits": [
+      0.0,
+      0.0
+    ],
+    "updates": 8
+  }
+]

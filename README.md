@@ -105,6 +105,22 @@ For each shift we ran **three 500-episode deployments** from one offline checkpo
 
 After 500 episodes, **JEPA-TTT** had the highest goal-hit rate on grid rotation (70.7%). **FOWM** led on spatial wave (86.3%). PPO-TTT peaked at a score of 0.756 on wave but ended at 0.510. PPO-TTT and FOWM both receive true task rewards during adaptation. JEPA-TTT learns from prediction errors using images and commands. [Compare all controllers and inspect the paired results](results/v2/).
 
+### Cube · Can a larger search make a worse choice?
+
+[![Same Cube start, two model checkpoints and two search budgets. Orange shows forecast return, teal shows realized return.](docs/media/v2-cube-search.webp)](results/v2/search.md)
+
+We replayed each initial 25-step plan without replanning. On **92 follow-up starts**, expanding CEM from 32 candidates × 3 iterations to 256 × 6 raised the frozen model’s predicted return by 1.046. Its actual return **fell by 0.303**. With one independently repeated 500-episode checkpoint, actual return **rose by 0.560**. The animation shows the example closest to the group averages. [Inspect the recorded plans and the reward-head check](results/v2/search.md).
+
+<details>
+<summary><strong>Explore the 312 short runs and the fixed-candidate experiment</strong></summary>
+
+![Score changes under the short deployment protocol](docs/media/v2-short-en.svg)
+
+- [13 adaptation variants × 8 shifts × 3 runs](results/v2/short.md). Compare early adaptation under a reduced planning budget. Persistent methods train for 16 episodes. Episodic methods restart from source weights on each of eight trials.
+- [768 states and 12,288 simulator replays](results/v2/plans.md). Seven controllers rank the same 16 plans at each state. The main pool uses short-run checkpoints. Selected longer-trained models also rescore these plans.
+
+</details>
+
 ### PushT · A failure worth checking
 
 PushT scores peak block coverage. We report it separately from the six terminal-score tasks above. On contact rotation, peak coverage improved from **0.135 to 0.577**. On action rotation it improved from **0.075 to 0.084**, far below the paper’s **0.490**. In our pinned simulator the pusher can leave the camera almost immediately. Copying the last latent beats the adapted model on the resulting nearly static diagnostic trajectories. [See both replays, the 100-trajectory audit and the separate clipping test](results/pusht-diagnostics/).

@@ -126,6 +126,10 @@ def index(tables, zh):
         ),
         "",
     ]
+    lines += [
+        "![Held-out scores](../../docs/media/v2-overview-" + ("zh" if zh else "en") + ".svg)",
+        "",
+    ]
     for field, title in [
         ("best", tr("Best mean score after deployment", "部署后的最高平均分")),
         ("auc", tr("Normalized score AUC", "归一化得分 AUC")),

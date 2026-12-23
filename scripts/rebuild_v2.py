@@ -29,6 +29,7 @@ def build(records, out):
     run("benchmark_index", "--tables", tables, "--output", v)
     if (records / "paired").exists():
         run("short_controls", "--inputs", records, "--out", out)
+        run("ablation_index", "--tables", tables, "--inputs", records, "--out", v)
     if (records / "rank").exists():
         run("audit_rankings", "--root", records / "rank", "--out", tables / "ranking.csv")
         run("plan_panel", "--inputs", records, "--out", v)

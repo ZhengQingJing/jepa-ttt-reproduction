@@ -4,6 +4,18 @@
 
 We report three training or deployment seeds per measured condition. This page compares our independent runs. The [original results](https://arxiv.org/html/2610.00722v2#S10) and [earlier reproduction tables](../additional-measurements.md) give separate references. The protocol code also covers methods whose full measurements are still outstanding.
 
+[Compare 500-episode update rules, AdaJEPA projection choices and PPO source checkpoint selection](controls.md).
+
+### Three complementary checks
+
+| Question | Comparison | Outcome |
+|---|---|---|
+| [What changes first?](short.md) | 312 short runs over eight shifts | End score after early adaptation |
+| [Who ranks the same plans better?](plans.md) | 768 common states, 16 plans each | Return of each selector’s preferred plan |
+| [Does a larger search help?](search.md) | CEM budgets with parameters held fixed | Predicted and realized returns |
+
+These tests separate early learning, plan selection and planner budget. The [main score table](benchmarks.md) uses the full deployment protocol. The [Two-Room predictors](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.2.0) allow evaluation of all six final models without retraining.
+
 ## Two-Room
 
 ![Three-run means and standard deviations for both Two-Room shifts](../../docs/media/v2-two-room-en.svg)

@@ -1,5 +1,149 @@
 [
   {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.043072057826716525
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 1000
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.0509669233774178
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 1000
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.04177077060650478
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 1000
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.31518021417355346
+    ],
+    "hits": [
+      0.28
+    ],
+    "updates": 834
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.32666415102964164
+    ],
+    "hits": [
+      0.31
+    ],
+    "updates": 802
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.2930409894062979
+    ],
+    "hits": [
+      0.27
+    ],
+    "updates": 801
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.1944894459116775
+    ],
+    "hits": [
+      0.15
+    ],
+    "updates": 914
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.1302513991766826
+    ],
+    "hits": [
+      0.08
+    ],
+    "updates": 952
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.17690097293536514
+    ],
+    "hits": [
+      0.12
+    ],
+    "updates": 928
+  },
+  {
     "task": "reacher",
     "shift": "joint-phase",
     "method": "ada-trainable",

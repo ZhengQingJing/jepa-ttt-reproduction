@@ -1,0 +1,188 @@
+"""Generate the CEM budget analysis from the two independently audited protocols."""
+
+from argparse import ArgumentParser
+from pathlib import Path
+import csv
+
+ROOT = Path(__file__).resolve().parents[1]
+LABELS = {
+    "frozen": ("Frozen JEPA", "冻结 JEPA"),
+    "action-only": ("Action encoder · 16", "动作编码器 · 16 轮"),
+    "correction": ("Action correction · 16", "动作补偿 · 16 轮"),
+    "dense-replay": ("JEPA-TTT · 16", "JEPA-TTT · 16 轮"),
+    "repeat-500": ("JEPA-TTT · 500¹", "JEPA-TTT · 500 轮¹"),
+    "archive-500": ("JEPA-TTT · 500", "JEPA-TTT · 500 轮"),
+}
+
+
+def read(p):
+    with p.open(encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def note(inputs, zh):
+    tr = lambda en, cn: cn if zh else en
+    label = lambda m: LABELS[m][int(zh)]
+    op = [r for r in read(inputs / "open-plans.csv") if r["split"] == "additional"]
+    assert len(op) == 5 and all(int(r["starts"]) == 92 for r in op)
+    op = {r["method"]: r for r in op}
+
+    def delta(r, metric):
+        return f"{float(r[metric + '_delta']):+.3f}"
+
+    def ci(r, m):
+        return f"[{float(r[m + '_lo']):+.3f}, {float(r[m + '_hi']):+.3f}]"
+
+    def comparison(r, m):
+        return f"{float(r[m + '_small']):.3f} → {float(r[m + '_large']):.3f}"
+
+    lines = [
+        tr("# When does more search help?", "# 搜索得更充分，动作就更好吗？"),
+        "",
+        tr(
+            "[简体中文](search.zh-CN.md) · [Simulator replays](records/search-open/) · [Audit](tables/open-plans.csv) · [Benchmark](benchmarks.md)",
+            "[English](search.md) · [模拟器逐条记录](records/search-open/) · [复算表](tables/open-plans.csv) · [主基线](benchmarks.zh-CN.md)",
+        ),
+        "",
+        tr(
+            "We change only the search settings at evaluation. The larger planner draws 256 candidates, retains 32 and runs six iterations. The smaller planner draws 32, retains four and runs three iterations. Both use the same checkpoint, start, random seed and 25-step horizon. Their candidate sets can differ.",
+            "固定权重、起点、随机种子和 25 步规划时域，只在评测时改变搜索配置。小规模 CEM 每轮采样 32 个候选，保留 4 个，迭代 3 轮。大规模 CEM 采样 256 个，保留 32 个，迭代 6 轮。两组会产生不同的候选。",
+        ),
+        "",
+        tr(
+            "The first eight starts suggested an effect. The tables below use the other 92 of the standard 100 starts. These separate the follow-up from the pilot. They belong to the same evaluation suite and have appeared in earlier benchmark results.",
+            "最初 8 个起点提示可能有差异。下表只统计标准评测集剩余的 92 个起点。这 92 个起点未用于这次小样本筛查，之前的主实验已经用过它们。",
+        ),
+        "",
+        tr(
+            "## Cube · replay the first plan without replanning",
+            "## Cube 二次串扰 · 一次走完第一段计划",
+        ),
+        "",
+        "![Cube · same initial image, two planners, two checkpoints](../../docs/media/v2-cube-search.webp)",
+        "",
+        tr(
+            "The orange curve shows forecast return. Teal shows the accumulating simulator return. The four panels start with the same image. To choose a representative example, we minimize the sum of absolute standardized distances from the 92-start means for the eight return values and four changes. Start 1,000,077 is closest. We apply no success filter.",
+            "橙线是预测回报，绿线是模拟器执行时累计的回报。四幅图的初始画面一致。把八个回报值和四个变化量分别标准化，选取与 92 个起点平均表现的绝对距离之和最小的样例，得到起点 1000077。选取过程不要求成功。",
+        ),
+        "",
+        tr(
+            "The task is to hover above the cube. We execute each selected sequence without feedback for up to 25 steps. At each five-step boundary, the simulator provides the true task score. After success, the terminal score is held. The metric is the sum of these scores weighted by 0.99¹ through 0.99⁵.",
+            "任务是将机械臂末端移到方块上方。把选定的指令序列连续执行最多 25 步，每 5 步记录一次真实任务分数。提前成功后保持终点分数。五次分数分别乘 0.99¹ 至 0.99⁵，再求和。",
+        ),
+        "",
+        tr(
+            "| Checkpoint | Predicted, small → large | Realized, small → large | Realized Δ | 95% interval |",
+            "| 模型 | 预测回报，小 → 大 | 实测回报，小 → 大 | 实测变化 | 95% 区间 |",
+        ),
+        "|---|---:|---:|---:|---:|",
+    ]
+    for k in LABELS:
+        if k not in op:
+            continue
+        r = op[k]
+        lines.append(
+            f"| [{label(k)}](records/search-open/{k}/) | {comparison(r, 'predicted')} | {comparison(r, 'observed')} | {delta(r, 'observed')} | {ci(r, 'observed')} |"
+        )
+    a = op["frozen"]
+    b = op["repeat-500"]
+    lines.extend(
+        [
+            "",
+            tr(
+                f"For frozen JEPA, the larger search raised predicted return by {delta(a, 'predicted')} and changed realized return by {delta(a, 'observed')}. The 500-episode repeat changed realized return by {delta(b, 'observed')}. The effect depends on the model being searched.",
+                f"冻结模型扩大搜索后，预测回报变化 {delta(a, 'predicted')}，实测回报变化 {delta(a, 'observed')}。在部署 500 轮的独立复跑权重上，实测回报变化为 {delta(b, 'observed')}。加大搜索的效果随预测器而变。",
+            ),
+            "",
+            tr(
+                "¹ The 500-episode Cube row uses one separately repeated run with a verified predictor digest. Each 16-episode row averages three deployment seeds. Frozen JEPA has one checkpoint. Intervals resample the 92 paired starts 10,000 times after averaging across available checkpoints. They describe start variation conditional on these weights.",
+                "¹ Cube 的 500 轮模型来自一次独立复跑，已核对预测器参数摘要。16 轮的每行有三次部署，冻结模型只有一份权重。先逐起点对已有权重的结果取平均，再对 92 个起点做 10,000 次有放回配对重采样。区间只反映给定权重下起点的变化。",
+            ),
+            "",
+            tr("## Where does the prediction error increase?", "## 预测误差主要增加在哪一步？"),
+            "",
+            tr(
+                "Call the predicted return P, the same reward head’s return on actual simulator images H, and the true simulator return R. The identity P − R = (P − H) + (H − R) splits the mismatch at the input of the frozen reward head. Each entry below is the large-search value minus the small-search value.",
+                "P 是模型预测回报，H 是把模拟器真实画面交给同一奖励头得到的回报，R 是模拟器真实回报。用 P − R = (P − H) + (H − R) 在奖励头输入处拆开误差。下表每一列都是扩大搜索后的变化量。",
+            ),
+            "",
+            tr(
+                "| Checkpoint | Δ(P − R) | Δ(P − H) | Δ(H − R) | Both plans ran 25 steps | Δ(P − R) on those pairs |",
+                "| 模型 | 总偏差变化 | 换成真实画面消除的差值变化 | 真实画面评分偏差变化 | 两边都执行满 25 步的配对数 | 这些配对的总偏差变化 |",
+            ),
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for k in LABELS:
+        if k not in op:
+            continue
+        r = op[k]
+        other = f"{float(r['optimism_delta_both_25']):+.3f}" if r["optimism_delta_both_25"] else "—"
+        lines.append(
+            f"| {label(k)} | {delta(r, 'optimism')} | {delta(r, 'prediction_gap')} | {delta(r, 'head_gap')} | {r['both_25']}/{int(r['starts']) * int(r['models'])} | {other} |"
+        )
+    lines.extend(
+        [
+            "",
+            tr(
+                "Most of the increase for frozen JEPA disappears when the head sees actual images. This is a score decomposition. It cannot isolate a causal contribution from the dynamics network alone, since the reward head can also behave differently on predicted latents. The full-length subset is a sensitivity check conditioned on the outcomes.",
+                "冻结模型新增的偏差，大部分在改用真实画面时消失。这是分数层面的分解。奖励头在预测表征上的响应也可能变化，无法把全部差值归因于动力学网络。两边都走满 25 步的子集按执行结果筛选，只作为敏感性检查。",
+            ),
+            "",
+        ]
+    )
+    path = inputs / "search.csv"
+    if path.exists():
+        rows = read(path)
+        primary = [r for r in rows if r["split"] == "additional"]
+        assert len(primary) == 10 and all(int(r["n_starts"]) == 92 for r in primary)
+        lines.extend(
+            [
+                tr("## Closed loop · replan every five steps", "## 闭环 · 每 5 步重新规划"),
+                "",
+                tr(
+                    "Run a full episode of up to 50 steps, replan after every action block and keep model weights fixed. Here the outcome is the final task score in [0, 1]. This metric can move differently from the first plan’s discounted return.",
+                    "模型权重固定，每执行一个动作块就重新规划，最多执行 50 步。这里统计取值在 [0, 1] 的终点任务得分。它与上面的首段折扣回报可能呈现不同的变化。",
+                ),
+                "",
+                tr(
+                    "| Shift | Checkpoint | Small | Large | Change | 95% interval | Hit rate, small → large |",
+                    "| 扰动 | 模型 | 小搜索 | 大搜索 | 得分变化 | 95% 区间 | 命中率，小 → 大 |",
+                ),
+                "|---|---|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for r in primary:
+            name = "Cube" if r["task"] == "cube" else "Two-Room"
+            lines.append(
+                f"| {name} | {label(r['method'])} | {float(r['score_32_3']):.3f} | {float(r['score_256_6']):.3f} | {float(r['score_change']):+.3f} | {ci(r, 'score')} | {float(r['hit_32_3']):.1%} → {float(r['hit_256_6']):.1%} |"
+            )
+        lines.extend(
+            [
+                "",
+                tr(
+                    "Two-Room uses grid rotation and three archived 500-episode predictors. Cube uses quadratic coupling and the single repeat above. The [full table](tables/search.csv) also separates the first eight starts and all 100. The pilot includes 32 × 6 and 256 × 3 settings. The 92-start follow-up varies population size and iterations jointly, keeping the elite fraction at 1/8.",
+                    "Two-Room 使用网格旋转和三份原始 500 轮权重。Cube 使用二次串扰和上面的一份独立复跑权重。[完整表](tables/search.csv)还分别列出最初 8 个和全部 100 个起点。最初 8 个起点另测了 32 × 6 和 256 × 3 两种配置。其余 92 个起点同时改变候选数与迭代轮数，精英比例固定为 1/8。",
+                ),
+                "",
+            ]
+        )
+    lines.append(
+        tr(
+            "[Commands and interpretation](../../experiments/v2/#search-budget-diagnostics) · [Recompute from records](../../scripts/rebuild_v2.py)",
+            "[实验命令和口径](../../experiments/v2/#search-budget-diagnostics) · [从记录重新统计](../../scripts/rebuild_v2.py)",
+        )
+    )
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    ap = ArgumentParser(description=__doc__)
+    ap.add_argument("--tables", type=Path, default=ROOT / "results/v2/tables")
+    ap.add_argument("--out", type=Path, default=ROOT / "results/v2")
+    args = ap.parse_args()
+    args.out.mkdir(exist_ok=True, parents=True)
+    for zh in [True, False]:
+        (args.out / ("search.zh-CN.md" if zh else "search.md")).write_text(
+            note(args.tables, zh), encoding="utf8"
+        )

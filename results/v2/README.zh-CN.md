@@ -4,6 +4,18 @@
 
 这里按三次独立部署汇总。文中的数值来自本仓库实际运行的实验。[论文表 4](https://arxiv.org/html/2610.00722v2#S10)和[复现对照表](../additional-measurements.md)提供参考。部分方法已有运行代码，完整结果仍在补充。
 
+[完整预算的消融表](controls.zh-CN.md)比较了允许更新的模型模块、AdaJEPA 视觉投影层的训练方式，以及 PPO 初始权重的选择。
+
+### 三个补充问题
+
+| 问题 | 对照 | 指标 |
+|---|---|---|
+| [刚开始学时，哪些更新有效？](short.zh-CN.md) | 八种扰动下的 312 次短预算实验 | 早期适应后的任务得分 |
+| [给同样的方案，谁能选得更好？](plans.zh-CN.md) | 768 个相同状态，每个状态 16 个方案 | 选中方案的实际回报 |
+| [搜索得更充分，动作就更好吗？](search.zh-CN.md) | 固定权重，改变 CEM 预算 | 预测回报和实际回报 |
+
+这三项分别看早期学习、动作排序和搜索预算。完整部署结果见[五种方法总表](benchmarks.zh-CN.md)。[下载 Two-Room 适应后的六份预测器](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.2.0)即可直接评测。
+
 ## Two-Room
 
 ![两种扰动下的三次部署平均分及样本标准差](../../docs/media/v2-two-room-zh.svg)

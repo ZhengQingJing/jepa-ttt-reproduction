@@ -1,0 +1,58 @@
+# What changes the result?
+
+[简体中文](controls.zh-CN.md) · [Main benchmark](benchmarks.md) · [Short tests](short.md) · [Training protocols](../../experiments/v2/)
+
+Each value below requires deployment seeds 0, 1 and 2. A dash indicates missing three-run coverage. This page keeps the interaction horizon fixed within each comparison.
+
+## Which parts of the model change?
+
+Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per checkpoint. AUC measures the average score throughout adaptation. JEPA-TTT, action-encoder adaptation, action correction, full-model adaptation and sparse replay match optimizer steps and batch sizes within a shift. Other controls use different budgets or retention rules.
+
+| Shift | Update rule | Updates | Best ± SD | AUC | Final | Final hits |
+|---|---|---:|---:|---:|---:|---:|
+| Two-Room · Grid rotation | JEPA-TTT | 250 | 0.737 ± 0.007 | 0.648 | 0.718 | 70.7% |
+| Two-Room · Grid rotation | Sparse stream | 62 | 0.671 ± 0.005 | 0.558 | 0.651 | 55.0% |
+| Two-Room · Grid rotation | Matched sparse stream | 250 | 0.737 ± 0.005 | 0.635 | 0.723 | 74.0% |
+| Two-Room · Grid rotation | Dense stream | 250 | 0.739 ± 0.010 | 0.599 | 0.733 | 75.3% |
+| Two-Room · Grid rotation | Keep state | 2,000 | 0.731 ± 0.012 | 0.651 | 0.713 | 74.3% |
+| Two-Room · Grid rotation | Reset state | 2,000 | 0.176 ± 0.004 | 0.171 | 0.167 | 1.0% |
+| Two-Room · Spatial wave | JEPA-TTT | 250 | 0.736 ± 0.006 | 0.596 | 0.736 | 73.0% |
+| Two-Room · Spatial wave | Sparse stream | 62 | 0.656 ± 0.021 | 0.446 | 0.656 | 47.3% |
+| Two-Room · Spatial wave | Matched sparse stream | 250 | 0.732 ± 0.004 | 0.599 | 0.732 | 73.0% |
+| Two-Room · Spatial wave | Dense stream | 250 | 0.753 ± 0.006 | 0.659 | 0.753 | 77.3% |
+| Two-Room · Spatial wave | Keep state | 2,000 | 0.730 ± 0.019 | 0.657 | 0.730 | 71.3% |
+| Two-Room · Spatial wave | Reset state | 2,000 | 0.464 ± 0.026 | 0.450 | 0.464 | 7.7% |
+
+Only shifts with at least one completed control are listed. The persistence pair uses within-episode batches of eight. The retained AdaJEPA variant updates after each completed action block. The [archived controls](tables/archive.csv) and [new runs](tables/formal.csv) provide the individual protocols.
+
+## Should AdaJEPA update the visual projection?
+
+Both variants update the last prediction block and normalization. The trainable variant also changes the visual projection. Each of the three runs averages 100 trials, resetting the model at the start of each trial. The difference is trainable minus fixed.
+
+| Shift | Trainable ± SD | Fixed ± SD | Difference |
+|---|---:|---:|---:|
+| Two-Room · Grid rotation | 0.212 ± 0.005 | 0.201 ± 0.001 | +0.010 |
+| Two-Room · Spatial wave | 0.426 ± 0.003 | 0.417 ± 0.005 | +0.009 |
+| Reacher · Joint phase | 0.216 ± 0.028 | — | — |
+| Reacher · Harmonic | 0.167 ± 0.033 | — | — |
+| Cube · Quadratic | 0.312 ± 0.017 | — | — |
+| Cube · Delayed | 0.045 ± 0.005 | — | — |
+| PushT · Action rotation | — | — | — |
+| PushT · Contact rotation | — | — | — |
+
+## Does PPO checkpoint selection matter?
+
+The primary comparison uses the highest source validation score. The sensitivity check uses the closest available checkpoint to the training step reported in the paper. We average each curve across the same three deployment seeds. The rightmost column is the fixed-step AUC minus validation-selected AUC.
+
+| Shift | Validation step | Fixed step | Validation AUC | Fixed AUC | Change |
+|---|---:|---:|---:|---:|---:|
+| Two-Room · Grid rotation | 400,000 | 1,500,000 | 0.198 | 0.269 | +0.071 |
+| Two-Room · Spatial wave | 400,000 | 1,500,000 | 0.561 | 0.350 | -0.211 |
+| Reacher · Joint phase | — | 1,200,000 | — | 0.447 | — |
+| Reacher · Harmonic | — | 1,200,000 | — | 0.277 | — |
+| Cube · Quadratic | 1,800,000 | 1,700,000 | 0.279 | 0.241 | -0.038 |
+| Cube · Delayed | 1,800,000 | 1,700,000 | 0.307 | 0.265 | -0.042 |
+| PushT · Action rotation | 1,098,900 | 1,298,700 | 0.079 | 0.076 | -0.003 |
+| PushT · Contact rotation | 1,098,900 | 1,298,700 | 0.081 | 0.080 | -0.001 |
+
+[Validation traces](records/source/ppo/) · [Selected PPO](tables/formal-ppo.csv) · [Fixed PPO](tables/ppo-fixed.csv) · [Paired uncertainty](tables/paired-deltas.csv)

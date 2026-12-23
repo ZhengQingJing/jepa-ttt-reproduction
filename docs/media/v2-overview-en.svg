@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1116" width="1180" height="1116" role="img" aria-labelledby="title">
+<title id="title">Held-out scores across eight shifts</title>
+<rect width="1180" height="1116" fill="#f2f6f7" rx="16"/>
+<g font-family="Arial, DejaVu Sans, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="28" y="42" font-size="29" fill="#183243" font-weight="700" text-anchor="start">Held-out scores across eight shifts</text>
+<text x="1152" y="41" font-size="18" fill="#335066" font-weight="600" text-anchor="end">0 – 500 episodes   /   100 evaluation starts</text>
+<rect x="18" y="66" width="564" height="231" rx="13" fill="#ffffff"/>
+<text x="36" y="100" font-size="21" fill="#183243" font-weight="700" text-anchor="start">Two-Room · Grid rotation</text>
+<text x="562" y="99" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>
+<text x="59" y="262" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.0</text>
+<line x1="69" x2="366" y1="256" y2="256" stroke="#d7e2e5" stroke-width="1" />
+<text x="59" y="197.0" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.5</text>
+<line x1="69" x2="366" y1="191.0" y2="191.0" stroke="#d7e2e5" stroke-width="1" />
+<text x="59" y="132" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">1.0</text>
+<line x1="69" x2="366" y1="126" y2="126" stroke="#d7e2e5" stroke-width="1" />
+<text x="69.0" y="282" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">0</text>
+<text x="217.5" y="282" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">250</text>
+<text x="366.0" y="282" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">500</text>
+<text x="396" y="231" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">Frozen</text>
+<text x="562" y="231" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.170</text>
+<line x1="69" x2="366" y1="233.92460784046654" y2="233.92460784046654" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="396" y="198" font-size="16" fill="#7755ba" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="562" y="198" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.198</text>
+<polyline points="69.00,217.28 98.70,227.21 128.40,229.55 158.10,232.39 187.80,232.57 217.50,235.52 247.20,233.04 276.90,231.71 306.60,231.79 336.30,225.10 366.00,230.79" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="230.78606312860828" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
+<text x="396" y="165" font-size="16" fill="#1b6caa" font-weight="650" text-anchor="start">FOWM</text>
+<text x="562" y="165" font-size="17" fill="#1b6caa" font-weight="700" text-anchor="end">0.397</text>
+<polyline points="69.00,232.56 98.70,214.37 128.40,209.37 158.10,201.94 187.80,211.48 217.50,188.09 247.20,202.41 276.90,205.87 306.60,206.33 336.30,198.19 366.00,178.21" fill="none" stroke="#1b6caa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="178.20602471340857" r="4.0" fill="#1b6caa" stroke="white" stroke-width="1"/>
+<text x="396" y="132" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
+<text x="562" y="132" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.648</text>
+<polyline points="69.00,233.92 98.70,187.91 128.40,185.46 158.10,166.51 187.80,163.15 217.50,160.17 247.20,161.54 276.90,166.53 306.60,164.63 336.30,163.10 366.00,162.71" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="162.71253074176337" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
+<text x="396" y="264" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="562" y="264" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.212</text>
+<rect x="598" y="66" width="564" height="231" rx="13" fill="#ffffff"/>
+<text x="616" y="100" font-size="21" fill="#183243" font-weight="700" text-anchor="start">Two-Room · Spatial wave</text>
+<text x="1142" y="99" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>
+<text x="639" y="262" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.0</text>
+<line x1="649" x2="946" y1="256" y2="256" stroke="#d7e2e5" stroke-width="1" />
+<text x="639" y="197.0" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.5</text>
+<line x1="649" x2="946" y1="191.0" y2="191.0" stroke="#d7e2e5" stroke-width="1" />
+<text x="639" y="132" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">1.0</text>
+<line x1="649" x2="946" y1="126" y2="126" stroke="#d7e2e5" stroke-width="1" />
+<text x="649.0" y="282" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">0</text>
+<text x="797.5" y="282" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">250</text>
+<text x="946.0" y="282" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">500</text>
+<text x="976" y="231" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">Frozen</text>
+<text x="1142" y="231" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.444</text>
+<line x1="649" x2="946" y1="198.2157697168573" y2="198.2157697168573" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="976" y="198" font-size="16" fill="#7755ba" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="1142" y="198" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.561</text>
+<polyline points="649.00,231.92 678.70,231.08 708.40,185.66 738.10,162.62 767.80,164.99 797.50,160.67 827.20,157.70 856.90,203.29 886.60,179.05 916.30,174.94 946.00,189.68" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="189.6845650361983" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
+<text x="976" y="165" font-size="16" fill="#1b6caa" font-weight="650" text-anchor="start">FOWM</text>
+<text x="1142" y="165" font-size="17" fill="#1b6caa" font-weight="700" text-anchor="end">0.688</text>
+<polyline points="649.00,207.92 678.70,194.85 708.40,167.12 738.10,164.42 767.80,169.80 797.50,158.35 827.20,157.90 856.90,158.05 886.60,157.16 916.30,155.73 946.00,155.69" fill="none" stroke="#1b6caa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="155.69067720458497" r="4.0" fill="#1b6caa" stroke="white" stroke-width="1"/>
+<text x="976" y="132" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
+<text x="1142" y="132" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.596</text>
+<polyline points="649.00,198.22 678.70,213.08 708.40,184.93 738.10,188.89 767.80,175.22 797.50,176.65 827.20,174.53 856.90,166.13 886.60,163.73 916.30,162.21 946.00,160.30" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="160.30419279221593" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
+<text x="976" y="264" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="1142" y="264" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.426</text>
+<rect x="18" y="312" width="564" height="231" rx="13" fill="#ffffff"/>
+<text x="36" y="346" font-size="21" fill="#183243" font-weight="700" text-anchor="start">Reacher · Joint phase</text>
+<text x="562" y="345" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>
+<text x="59" y="508" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.0</text>
+<line x1="69" x2="366" y1="502" y2="502" stroke="#d7e2e5" stroke-width="1" />
+<text x="59" y="443.0" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.5</text>
+<line x1="69" x2="366" y1="437.0" y2="437.0" stroke="#d7e2e5" stroke-width="1" />
+<text x="59" y="378" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">1.0</text>
+<line x1="69" x2="366" y1="372" y2="372" stroke="#d7e2e5" stroke-width="1" />
+<text x="69.0" y="528" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">0</text>
+<text x="217.5" y="528" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">250</text>
+<text x="366.0" y="528" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">500</text>
+<text x="396" y="477" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">Frozen</text>
+<text x="562" y="477" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.235</text>
+<line x1="69" x2="366" y1="471.44397422484127" y2="471.44397422484127" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="396" y="444" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="562" y="444" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="396" y="411" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
+<text x="562" y="411" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="396" y="378" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
+<text x="562" y="378" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.379</text>
+<polyline points="69.00,471.44 98.70,468.37 128.40,467.00 158.10,460.72 187.80,460.98 217.50,460.71 247.20,457.99 276.90,446.83 306.60,433.80 336.30,425.87 366.00,419.43" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="419.4326600505675" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
+<text x="396" y="510" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="562" y="510" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.216</text>
+<rect x="598" y="312" width="564" height="231" rx="13" fill="#ffffff"/>
+<text x="616" y="346" font-size="21" fill="#183243" font-weight="700" text-anchor="start">Reacher · Harmonic</text>
+<text x="1142" y="345" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>
+<text x="639" y="508" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.0</text>
+<line x1="649" x2="946" y1="502" y2="502" stroke="#d7e2e5" stroke-width="1" />
+<text x="639" y="443.0" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.5</text>
+<line x1="649" x2="946" y1="437.0" y2="437.0" stroke="#d7e2e5" stroke-width="1" />
+<text x="639" y="378" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">1.0</text>
+<line x1="649" x2="946" y1="372" y2="372" stroke="#d7e2e5" stroke-width="1" />
+<text x="649.0" y="528" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">0</text>
+<text x="797.5" y="528" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">250</text>
+<text x="946.0" y="528" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">500</text>
+<text x="976" y="477" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">Frozen</text>
+<text x="1142" y="477" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.190</text>
+<line x1="649" x2="946" y1="477.33233958770705" y2="477.33233958770705" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="976" y="444" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="1142" y="444" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="411" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
+<text x="1142" y="411" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="378" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
+<text x="1142" y="378" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.431</text>
+<polyline points="649.00,477.33 678.70,473.38 708.40,474.34 738.10,464.63 767.80,452.24 797.50,448.61 827.20,447.04 856.90,427.17 886.60,418.82 916.30,411.42 946.00,405.72" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="405.7208071527611" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
+<text x="976" y="510" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="1142" y="510" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.167</text>
+<rect x="18" y="558" width="564" height="231" rx="13" fill="#ffffff"/>
+<text x="36" y="592" font-size="21" fill="#183243" font-weight="700" text-anchor="start">Cube · Quadratic</text>
+<text x="562" y="591" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>
+<text x="59" y="754" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.0</text>
+<line x1="69" x2="366" y1="748" y2="748" stroke="#d7e2e5" stroke-width="1" />
+<text x="59" y="689.0" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.5</text>
+<line x1="69" x2="366" y1="683.0" y2="683.0" stroke="#d7e2e5" stroke-width="1" />
+<text x="59" y="624" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">1.0</text>
+<line x1="69" x2="366" y1="618" y2="618" stroke="#d7e2e5" stroke-width="1" />
+<text x="69.0" y="774" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">0</text>
+<text x="217.5" y="774" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">250</text>
+<text x="366.0" y="774" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">500</text>
+<text x="396" y="723" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">Frozen</text>
+<text x="562" y="723" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.206</text>
+<line x1="69" x2="366" y1="721.1776226855052" y2="721.1776226855052" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="396" y="690" font-size="16" fill="#7755ba" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="562" y="690" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.279</text>
+<polyline points="69.00,739.30 98.70,735.37 128.40,729.02 158.10,713.69 187.80,697.00 217.50,694.96 247.20,701.93 276.90,702.60 306.60,706.06 336.30,713.32 366.00,708.41" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="708.4101024539115" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
+<text x="396" y="657" font-size="16" fill="#1b6caa" font-weight="650" text-anchor="start">FOWM</text>
+<text x="562" y="657" font-size="17" fill="#1b6caa" font-weight="700" text-anchor="end">0.491</text>
+<polyline points="69.00,726.91 98.70,690.25 128.40,692.34 158.10,681.97 187.80,688.11 217.50,682.81 247.20,683.33 276.90,682.03 306.60,670.72 336.30,671.26 366.00,672.08" fill="none" stroke="#1b6caa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="672.077672634663" r="4.0" fill="#1b6caa" stroke="white" stroke-width="1"/>
+<text x="396" y="624" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
+<text x="562" y="624" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.522</text>
+<polyline points="69.00,721.18 98.70,711.20 128.40,692.73 158.10,688.00 187.80,679.64 217.50,673.58 247.20,666.76 276.90,665.66 306.60,664.73 336.30,666.02 366.00,664.86" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="664.8618328604658" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
+<text x="396" y="756" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="562" y="756" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.312</text>
+<rect x="598" y="558" width="564" height="231" rx="13" fill="#ffffff"/>
+<text x="616" y="592" font-size="21" fill="#183243" font-weight="700" text-anchor="start">Cube · Delayed</text>
+<text x="1142" y="591" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>
+<text x="639" y="754" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.0</text>
+<line x1="649" x2="946" y1="748" y2="748" stroke="#d7e2e5" stroke-width="1" />
+<text x="639" y="689.0" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.5</text>
+<line x1="649" x2="946" y1="683.0" y2="683.0" stroke="#d7e2e5" stroke-width="1" />
+<text x="639" y="624" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">1.0</text>
+<line x1="649" x2="946" y1="618" y2="618" stroke="#d7e2e5" stroke-width="1" />
+<text x="649.0" y="774" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">0</text>
+<text x="797.5" y="774" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">250</text>
+<text x="946.0" y="774" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">500</text>
+<text x="976" y="723" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">Frozen</text>
+<text x="1142" y="723" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.057</text>
+<line x1="649" x2="946" y1="740.5816901929761" y2="740.5816901929761" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="976" y="690" font-size="16" fill="#7755ba" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="1142" y="690" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.307</text>
+<polyline points="649.00,739.63 678.70,737.76 708.40,733.47 738.10,720.88 767.80,719.13 797.50,710.92 827.20,687.87 856.90,693.64 886.60,687.60 916.30,681.86 946.00,675.69" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="675.6861365980188" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
+<text x="976" y="657" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
+<text x="1142" y="657" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="624" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
+<text x="1142" y="624" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.468</text>
+<polyline points="649.00,740.58 678.70,742.72 708.40,725.87 738.10,693.68 767.80,676.64 797.50,668.19 827.20,666.46 856.90,665.69 886.60,665.32 916.30,664.89 946.00,664.13" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="664.1257141997418" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
+<text x="976" y="756" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="1142" y="756" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.045</text>
+<rect x="18" y="804" width="564" height="231" rx="13" fill="#ffffff"/>
+<text x="36" y="838" font-size="21" fill="#183243" font-weight="700" text-anchor="start">PushT · Action rotation</text>
+<text x="562" y="837" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>
+<text x="59" y="1000" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.0</text>
+<line x1="69" x2="366" y1="994" y2="994" stroke="#d7e2e5" stroke-width="1" />
+<text x="59" y="935.0" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.5</text>
+<line x1="69" x2="366" y1="929.0" y2="929.0" stroke="#d7e2e5" stroke-width="1" />
+<text x="59" y="870" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">1.0</text>
+<line x1="69" x2="366" y1="864" y2="864" stroke="#d7e2e5" stroke-width="1" />
+<text x="69.0" y="1020" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">0</text>
+<text x="217.5" y="1020" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">250</text>
+<text x="366.0" y="1020" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">500</text>
+<text x="396" y="969" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">Frozen</text>
+<text x="562" y="969" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.075</text>
+<line x1="69" x2="366" y1="984.2671997614199" y2="984.2671997614199" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="396" y="936" font-size="16" fill="#7755ba" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="562" y="936" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.079</text>
+<polyline points="69.00,983.25 98.70,984.04 128.40,983.77 158.10,983.74 187.80,983.74 217.50,984.05 247.20,983.68 276.90,983.70 306.60,983.32 336.30,983.44 366.00,983.88" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="983.8814926164281" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
+<text x="396" y="903" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
+<text x="562" y="903" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="396" y="870" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
+<text x="562" y="870" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.080</text>
+<polyline points="69.00,984.27 98.70,983.92 128.40,983.79 158.10,983.79 187.80,983.81 217.50,983.71 247.20,983.54 276.90,983.47 306.60,983.61 336.30,983.07 366.00,983.32" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="983.3174488898535" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
+<text x="396" y="1002" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="562" y="1002" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<rect x="598" y="804" width="564" height="231" rx="13" fill="#ffffff"/>
+<text x="616" y="838" font-size="21" fill="#183243" font-weight="700" text-anchor="start">PushT · Contact rotation</text>
+<text x="1142" y="837" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>
+<text x="639" y="1000" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.0</text>
+<line x1="649" x2="946" y1="994" y2="994" stroke="#d7e2e5" stroke-width="1" />
+<text x="639" y="935.0" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">0.5</text>
+<line x1="649" x2="946" y1="929.0" y2="929.0" stroke="#d7e2e5" stroke-width="1" />
+<text x="639" y="870" font-size="16" fill="#425b70" font-weight="500" text-anchor="end">1.0</text>
+<line x1="649" x2="946" y1="864" y2="864" stroke="#d7e2e5" stroke-width="1" />
+<text x="649.0" y="1020" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">0</text>
+<text x="797.5" y="1020" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">250</text>
+<text x="946.0" y="1020" font-size="16" fill="#425b70" font-weight="500" text-anchor="middle">500</text>
+<text x="976" y="969" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">Frozen</text>
+<text x="1142" y="969" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.135</text>
+<line x1="649" x2="946" y1="976.4763063567018" y2="976.4763063567018" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
+<text x="976" y="936" font-size="16" fill="#7755ba" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="1142" y="936" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.081</text>
+<polyline points="649.00,983.55 678.70,983.55 708.40,983.66 738.10,983.32 767.80,983.58 797.50,983.19 827.20,983.98 856.90,983.32 886.60,983.26 916.30,983.57 946.00,983.07" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="983.0659551492339" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
+<text x="976" y="903" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
+<text x="1142" y="903" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="870" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
+<text x="1142" y="870" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.538</text>
+<polyline points="649.00,976.48 678.70,928.94 708.40,920.71 738.10,919.99 767.80,919.02 797.50,922.63 827.20,919.17 856.90,920.92 886.60,921.46 916.30,920.14 946.00,919.76" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="919.7641157922286" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
+<text x="976" y="1002" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="1142" y="1002" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="29" y="1068" font-size="17" fill="#314e63" font-weight="600" text-anchor="start">Solid lines show three-run means. Dashes mark the frozen score. The right columns give normalized AUC.</text>
+<text x="29" y="1095" font-size="17" fill="#314e63" font-weight="500" text-anchor="start">AdaJEPA restarts each trial. Its mean appears only in the AUC column. A dash in the table means a three-run group is pending.</text>
+</g>
+</svg>

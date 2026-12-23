@@ -135,10 +135,21 @@ A transition needs a starting image, five commands and the image after those com
 
 ## Common-state ranking
 
+The [fixed-candidate comparison](../../results/v2/plans.md) uses the [16-episode models](../../results/v2/short.md) as proposal generators. The paper uses 500-episode generators for the full comparison. This shorter experiment tests early learning, with separate 500-episode rescoring where weights are available.
+
+Verify the recorded returns, rankings and action arrays on CPU with NumPy 1.26.4. The optional export recreates the small numerical input files used by the simulator checks. The command below uses the public records and leaves them unchanged.
+
+```bash
+python scripts/plan_panel.py --inputs results/v2/records \
+  --out runs/recomputed --export-pools runs/v2/rank
+```
+
+To generate **new** plans from your own short-run weights, use an empty output directory for the following commands.
+
 ```bash
 python experiments/v2/rank.py two grid --models runs/v2/paired \
-  --seed 0 --states 32 --out runs/v2/rank
-python scripts/audit_rankings.py --root runs/v2/rank --out runs/v2/summary/rank.csv
+  --seed 0 --states 32 --out runs/v2/new-rank
+python scripts/audit_rankings.py --root runs/v2/new-rank --out runs/v2/summary/rank.csv
 ```
 
 Two frozen-planner blocks set up each state. Seven models each propose a plan, and nine uniform plans complete the set. Every model scores the same 16 plans. We reset the simulator and replay the observed prefix before each plan. The three context frames must match exactly. We record true discounted returns, chosen actions, rank accuracy and regret relative to the best of the 16. Pairs with true-return differences at most 0.000001 are excluded. States with no valid pairs are counted separately. We measure reward-head MSE on common realized observations, undoing the PushT scale factor of ten.
@@ -174,6 +185,50 @@ python experiments/v2/rank.py two grid --seed 0 --states 32 \
 ```
 
 The first command accepts a subset of completed long-run variants. The second requires dense replay, action-only, full-model, sparse replay, action correction and retained AdaJEPA for the same seed. It rejects a mixture of training horizons.
+
+## Search budget diagnostics
+
+The [search report](../../results/v2/search.md) isolates the planner by changing search settings after learning. The two main budgets are 32 candidates with 3 CEM iterations and 256 candidates with 6. Both retain one eighth of the proposals. The same initial images and seeds are used. The random draws and proposed plans can differ.
+
+### Replay a recorded choice
+
+In the [Cube environment](../cube/), the following command loads recorded commands, resets MuJoCo four times, checks the starting frame hashes and reproduces all 20 block scores. It renders a WebP with Pillow 11 and the DejaVu Sans fonts. This path needs the simulator and the saved JSON, with no training step.
+
+```bash
+python experiments/v2/render_search.py --out runs/cube-search.webp
+```
+
+### Repeat the search on learned models
+
+First train the short comparisons on Cube and Two-Room with the command under [Run the JEPA controls](#run-the-jepa-controls). Use the task key `cube` in the Cube environment. The checkpoint from the longer Cube experiment is an independent repeat of seed 0. Extract `arm-checkpoints.tar.gz` and `arm-replays.zip` from [v1.1.0](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.1.0) at the repository root, after verifying the release checksums.
+
+```bash
+ckpt=experiments/cube/models/replay/quadratic-run0-ep500.pt
+meta=arm-replays/cube/quadratic/e500-median/replay.json
+python experiments/v2/search_rollout.py --models runs/v2/paired \
+  --output runs/v2/search-open --reference "$ckpt" --replay "$meta" --n 100
+python scripts/audit_open_plans.py --inputs runs/v2/search-open \
+  --out runs/v2/summary/open-plans.csv
+```
+
+This experiment executes the first 25-step plan in full, holding terminal scores after a hit. The standard closed-loop controller instead executes five steps at a time and plans again, for up to 50 steps. Run the commands for each environment in its own Python environment.
+
+```bash
+# Cube
+python experiments/v2/search_budget.py cube --models runs/v2/paired \
+  --output runs/v2/search-budget --extend
+python experiments/v2/search_budget.py cube --models runs/v2/paired \
+  --output runs/v2/search-budget --reference "$ckpt" --replay "$meta" --extend
+# Two-Room
+python scripts/two_predictors.py
+python experiments/v2/search_budget.py two --models runs/v2/paired \
+  --output runs/v2/search-budget --extend
+python experiments/v2/search_budget.py two --models runs/v2/paired \
+  --output runs/v2/search-budget --reference runs/reference/two/grid --extend
+python scripts/audit_search.py --inputs runs/v2 --out runs/v2/summary/search.csv
+```
+
+Omit `--extend` to run only the first eight starts at all four combinations of candidate count and iteration count. The larger evaluation keeps just the two main budgets for the remaining 92. The check validates the frozen scores against the original benchmark and compares each policy fingerprint with the matching training record.
 
 ## PushT action-boundary sensitivity
 
