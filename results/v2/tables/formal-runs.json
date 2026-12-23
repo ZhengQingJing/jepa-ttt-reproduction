@@ -1,0 +1,50 @@
+[
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.24495567993461959
+    ],
+    "hits": [
+      0.17
+    ],
+    "updates": 896
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.21183729872836113
+    ],
+    "hits": [
+      0.15
+    ],
+    "updates": 922
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.19022068724588134
+    ],
+    "hits": [
+      0.14
+    ],
+    "updates": 920
+  }
+]

@@ -61,7 +61,13 @@ PPO 主实验按独立验证集选择预训练权重。[固定步数实验](tabl
 
 ## 重新计算
 
-从仓库根目录运行。前三条只需 Python 3.11 标准库，配对区间计算另需 NumPy。
+在仓库根目录使用 Python 3.11 和 NumPy 1.26.4 运行[复核脚本](../../scripts/rebuild_v2.py)。它会在临时目录里重新生成表格、中英对照页和 SVG 图，再与仓库中的文件逐项比较。全程只需 CPU，无需仿真器、模型权重或训练数据。
+
+```bash
+python scripts/rebuild_v2.py --verify
+```
+
+也可以逐步检查，下面前三条命令只使用标准库。
 
 ```bash
 python scripts/audit_v2.py --inputs results/v2/records --output runs/tables

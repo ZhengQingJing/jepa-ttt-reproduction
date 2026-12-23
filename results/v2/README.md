@@ -61,7 +61,13 @@ In a [short no-shift test](tables/no-shift.csv), dense replay continued for 16 e
 
 ## Recompute the tables
 
-From the checkout root, use Python 3.11. The first three commands use the standard library. The interval analysis also needs NumPy.
+For a CPU-only check, use Python 3.11 with NumPy 1.26.4 from the repository root. The [verification script](../../scripts/rebuild_v2.py) regenerates the tables, bilingual indexes and SVG figures in a temporary directory and compares them with the committed files. No simulator, weights or training data are required.
+
+```bash
+python scripts/rebuild_v2.py --verify
+```
+
+To inspect the individual stages, run the commands below. The first three use the standard library.
 
 ```bash
 python scripts/audit_v2.py --inputs results/v2/records --output runs/tables

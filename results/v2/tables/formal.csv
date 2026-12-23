@@ -1,0 +1,2 @@
+task,shift,method,n,seeds,episodes,updates_mean,initial,best,best_sd,best_episode,auc,auc_sd,final,hit_final,peak_hit,peak_hit_episode
+reacher,joint-phase,ada-trainable,3,"0,1,2",100,912.6666666666666,,0.21567122196962069,0.027568171533925857,,0.21567122196962069,0.027568171533925857,0.21567122196962069,0.15333333333333335,0.15333333333333335,

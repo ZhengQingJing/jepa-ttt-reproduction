@@ -24,6 +24,62 @@ POLICIES = [
 ]
 
 
+# Numerical means only. JEPA-TTT v2 Appendix Tables 4 and 12 (FOWM).
+# Values follow POLICIES order, first the best score, then AUC.
+PAPER = {
+    "grid": ((0.211, 0.456, 0.203, 0.753, 0.799), (0.211, 0.426, 0.203, 0.552, 0.725)),
+    "wave": ((0.557, 0.554, 0.579, 0.797, 0.799), (0.557, 0.421, 0.579, 0.717, 0.728)),
+    "joint-phase": ((0.367, 0.336, 0.426, 0.438, 0.758), (0.367, 0.332, 0.426, 0.417, 0.619)),
+    "harmonic": ((0.369, 0.379, 0.418, 0.433, 0.688), (0.369, 0.377, 0.418, 0.413, 0.518)),
+    "quadratic": ((0.257, 0.212, 0.271, 0.610, 0.628), (0.257, 0.199, 0.271, 0.551, 0.530)),
+    "delayed": ((0.172, 0.162, 0.173, 0.349, 0.643), (0.172, 0.151, 0.173, 0.273, 0.513)),
+    "action": ((0.080, 0.119, 0.121, 0.324, 0.490), (0.080, 0.110, 0.121, 0.221, 0.378)),
+    "contact": ((0.127, 0.237, 0.186, 0.215, 0.619), (0.127, 0.219, 0.186, 0.180, 0.555)),
+}
+
+
+def comparison(cells, zh):
+    def tr(en, cn):
+        return cn if zh else en
+
+    lines = [
+        tr("## How close are the results to the paper?", "## 复现和论文相差多少？"),
+        "",
+        tr(
+            "The averages use only shifts with a complete result in this checkout, weighted equally. Read each row against its own paper reference. MAE averages the absolute differences per shift. It can remain large when differences of opposite signs cancel.",
+            "每种方法只取已完成的扰动，对本仓库数据和论文数据按相同的扰动等权平均。可用扰动数不同的行不宜直接排名。MAE 先求各扰动的绝对差，再取平均，避免正负偏差相互抵消。",
+        ),
+        "",
+        tr(
+            "| Method | Shifts | Best, ours | Best, paper | Best MAE | AUC, ours | AUC, paper | AUC MAE |",
+            "| 方法 | 扰动数 | 最高分均值 | 论文均值 | 最高分 MAE | AUC 均值 | 论文均值 | AUC MAE |",
+        ),
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for i, (method, label) in enumerate(POLICIES):
+        keys = [(t, h, method) for t, h, *_ in SHIFTS if (t, h, method) in cells]
+        if not keys:
+            continue
+        row = [label, f"{len(keys)}/8"]
+        for j, field in enumerate(("best", "auc")):
+            ours = [float(cells[k][0][field]) for k in keys]
+            reference = [PAPER[k[1]][j][i] for k in keys]
+            gap = [abs(a - b) for a, b in zip(ours, reference)]
+            row.extend(f"{sum(x) / len(x):.3f}" for x in [ours, reference, gap])
+        lines.append("| " + " | ".join(row) + " |")
+    lines.extend(
+        [
+            "",
+            tr(
+                "The references use rounded per-shift means from [Table 4](https://arxiv.org/html/2610.00722v2#S10) and [Table 12](https://arxiv.org/html/2610.00722v2#S14.SS2) for FOWM. Table 12 also reports a separate JEPA-TTT run series. The JEPA-TTT row above uses Table 4 consistently. The [PushT audit](../pusht-diagnostics/) examines the largest JEPA-TTT discrepancy.",
+                "这里使用[论文表 4](https://arxiv.org/html/2610.00722v2#S10)各项公开均值，FOWM 使用[表 12](https://arxiv.org/html/2610.00722v2#S14.SS2)。表 12 还有另一组 JEPA-TTT 数值，本页的 JEPA-TTT 始终与表 4 对照。JEPA-TTT 最大的差距见 [PushT 诊断](../pusht-diagnostics/)。",
+            ),
+            "",
+        ]
+    )
+    return lines
+
+
 def read(path):
     if not path.is_file():
         return []
@@ -128,6 +184,7 @@ def index(tables, zh):
                 row.append(f"[{val}]({link})")
             lines.append("| " + " | ".join(row) + " |")
         lines.append("")
+    lines.extend(comparison(cells, zh))
     lines.append(
         tr(
             "The [tables](tables/) give sample standard deviations and selected checkpoints. The fixed-step PPO sensitivity study and the bounded-target intervention are reported separately in [the companion notes](README.md).",
