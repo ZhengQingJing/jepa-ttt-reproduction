@@ -87,6 +87,63 @@ def read(path):
         return list(csv.DictReader(f))
 
 
+def gain_table(cells, tables, zh):
+    """Separate a pre-existing advantage from change during deployment."""
+    tr = lambda a, b: b if zh else a
+    pairs = {
+        (r["task"], r["shift"], r["contrast"], r["metric"]): r
+        for r in read(tables / "paired-deltas.csv")
+    }
+    if not pairs:
+        return []
+    lines = [
+        tr(
+            "## How much of the final difference was already present?",
+            "## 终点分差中，多少在部署前就已存在？",
+        ),
+        "",
+        tr(
+            "Each difference is JEPA-TTT minus the named baseline. Subtracting the initial gap from the final gap compares the amount gained during 500 episodes. Positive values mean JEPA-TTT gained more. This is a descriptive change score. Offline training, reward access and action selection still differ.",
+            "每个分差都用 JEPA-TTT 减去表中的对照方法。用第 500 轮分差减去第 0 轮分差，就得到两者在部署期间的提升量之差。正值表示 JEPA-TTT 得分提高得更多。离线训练、奖励权限和动作选择仍有差别，因此这项差值只用于描述变化。",
+        ),
+        "",
+        tr(
+            "| Shift | Baseline | Initial gap | Final gap | Difference in gains | 95% interval for gains |",
+            "| 扰动 | 对照方法 | 第 0 轮分差 | 第 500 轮分差 | 提升量之差 | 提升量差的 95% 区间 |",
+        ),
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for t, h, en, cn in SHIFTS:
+        for key, label, match in [
+            ("ppo-ttt", "PPO-TTT", "ttt-vs-ppo"),
+            ("fowm", "FOWM", "ttt-vs-fowm"),
+        ]:
+            if (t, h, key) not in cells:
+                continue
+            a = cells[t, h, "dense-replay"][0]
+            b = cells[t, h, key][0]
+            first, last = [float(a[k]) - float(b[k]) for k in ["initial", "final"]]
+            for k, v in [("initial", first), ("score", last), ("gain", last - first)]:
+                row = pairs[t, h, match, k]
+                assert int(row["eligible_states"]) == 100 and int(row["state_groups"]) == 3
+                assert abs(float(row["mean_delta"]) - v) < 1e-7
+            lo, hi = float(row["conditional_lo"]), float(row["conditional_hi"])
+            lines.append(
+                f"| {tr(en, cn)} | {label} | {first:+.3f} | {last:+.3f} | {last - first:+.3f} | [{lo:+.3f}, {hi:+.3f}] |"
+            )
+    lines.extend(
+        [
+            "",
+            tr(
+                "The intervals resample the 100 paired starts 10,000 times after averaging across three deployments. They condition on the fitted models. Gaps use unrounded scores. Episodic AdaJEPA has no 500-episode change. [Paired estimates](tables/paired-deltas.csv)",
+                "每个起点先跨三次部署取平均，再对 100 个配对起点做 10,000 次重采样。区间只反映给定权重下的起点波动。分差在四舍五入之前计算。逐轮 AdaJEPA 没有 500 轮的连续变化量。[逐项配对统计](tables/paired-deltas.csv)",
+            ),
+            "",
+        ]
+    )
+    return lines
+
+
 def index(tables, zh):
     def tr(a, b):
         return b if zh else a
@@ -188,6 +245,7 @@ def index(tables, zh):
                 row.append(f"[{val}]({link})")
             lines.append("| " + " | ".join(row) + " |")
         lines.append("")
+    lines.extend(gain_table(cells, tables, zh))
     lines.extend(comparison(cells, zh))
     lines.append(
         tr(

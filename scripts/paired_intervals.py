@@ -49,6 +49,9 @@ def read_curve(path, task):
     scores = np.asarray(scores, np.float64)
     return {
         "score": scores[-1],
+        "initial": scores[0],
+        # Paired change within the task: evaluation i always has the same start.
+        "gain": scores[-1] - scores[0],
         "goal_hit": np.asarray(hits[-1], np.float64),
         "auc": ((scores[1:] + scores[:-1]) * 0.05).sum(axis=0),
     }
@@ -97,7 +100,7 @@ def paired_controllers(inputs, samples):
                     continue
                 label = "ppo-vs-fixed" if name == "fixed" else "ttt-vs-" + name
                 left = runs["ppo"] if name == "fixed" else jepa
-                for metric in ("score", "goal_hit", "auc"):
+                for metric in ("score", "goal_hit", "auc", "initial", "gain"):
                     samples[(task, shift, label, metric)] = [
                         a[metric] - b[metric] for a, b in zip(left, rows)
                     ]

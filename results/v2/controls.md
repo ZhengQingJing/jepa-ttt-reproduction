@@ -37,7 +37,7 @@ Both variants update the last prediction block and normalization. The trainable 
 | Reacher · Harmonic | 0.167 ± 0.033 | — | — |
 | Cube · Quadratic | 0.312 ± 0.017 | — | — |
 | Cube · Delayed | 0.045 ± 0.005 | — | — |
-| PushT · Action rotation | — | — | — |
+| PushT · Action rotation | 0.077 ± 0.002 | — | — |
 | PushT · Contact rotation | — | — | — |
 
 ## Does PPO checkpoint selection matter?

@@ -160,8 +160,10 @@
 <text x="1142" y="690" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.307</text>
 <polyline points="649.00,739.63 678.70,737.76 708.40,733.47 738.10,720.88 767.80,719.13 797.50,710.92 827.20,687.87 856.90,693.64 886.60,687.60 916.30,681.86 946.00,675.69" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="946.0" cy="675.6861365980188" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
-<text x="976" y="657" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
-<text x="1142" y="657" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="657" font-size="16" fill="#1b6caa" font-weight="650" text-anchor="start">FOWM</text>
+<text x="1142" y="657" font-size="17" fill="#1b6caa" font-weight="700" text-anchor="end">0.241</text>
+<polyline points="649.00,739.95 678.70,736.25 708.40,720.05 738.10,728.77 767.80,719.22 797.50,706.84 827.20,719.86 856.90,710.51 886.60,707.76 916.30,694.69 946.00,704.57" fill="none" stroke="#1b6caa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="704.5654804782868" r="4.0" fill="#1b6caa" stroke="white" stroke-width="1"/>
 <text x="976" y="624" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
 <text x="1142" y="624" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.468</text>
 <polyline points="649.00,740.58 678.70,742.72 708.40,725.87 738.10,693.68 767.80,676.64 797.50,668.19 827.20,666.46 856.90,665.69 886.60,665.32 916.30,664.89 946.00,664.13" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -193,8 +195,8 @@
 <text x="562" y="870" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.080</text>
 <polyline points="69.00,984.27 98.70,983.92 128.40,983.79 158.10,983.79 187.80,983.81 217.50,983.71 247.20,983.54 276.90,983.47 306.60,983.61 336.30,983.07 366.00,983.32" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="366.0" cy="983.3174488898535" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
-<text x="396" y="1002" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">AdaJEPA</text>
-<text x="562" y="1002" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="396" y="1002" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="562" y="1002" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.077</text>
 <rect x="598" y="804" width="564" height="231" rx="13" fill="#ffffff"/>
 <text x="616" y="838" font-size="21" fill="#183243" font-weight="700" text-anchor="start">PushT · 接触旋转</text>
 <text x="1142" y="837" font-size="16" fill="#456074" font-weight="700" text-anchor="end">AUC</text>

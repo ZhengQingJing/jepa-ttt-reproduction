@@ -19,8 +19,8 @@ For each adaptive method, take the maximum of the mean curve at episodes 50–50
 | Reacher · Joint phase | [0.235](../additional/reacher/joint-phase/) | — | [0.216](records/formal/reacher/joint-phase/ada-trainable/) | — | [0.635](../additional/reacher/joint-phase/) |
 | Reacher · Harmonic | [0.190](../additional/reacher/harmonic/) | — | [0.167](records/formal/reacher/harmonic/ada-trainable/) | — | [0.741](../additional/reacher/harmonic/) |
 | Cube · Quadratic | [0.206](../additional/cube/quadratic/) | [0.408](records/formal-ppo/cube/quadratic/) | [0.312](records/formal/cube/quadratic/ada-trainable/) | [0.594](records/formal-fowm/cube/quadratic/fowm/) | [0.641](../additional/cube/quadratic/) |
-| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.556](records/formal-ppo/cube/delayed/) | [0.045](records/formal/cube/delayed/ada-trainable/) | — | [0.645](../additional/cube/delayed/) |
-| PushT · Action rotation | [0.075](../additional/pusht/action/) | [0.082](records/formal-ppo/pusht/action/) | — | — | [0.084](../additional/pusht/action/) |
+| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.556](records/formal-ppo/cube/delayed/) | [0.045](records/formal/cube/delayed/ada-trainable/) | [0.410](records/formal-fowm/cube/delayed/fowm/) | [0.645](../additional/cube/delayed/) |
+| PushT · Action rotation | [0.075](../additional/pusht/action/) | [0.082](records/formal-ppo/pusht/action/) | [0.077](records/formal/pusht/action/ada-trainable/) | — | [0.084](../additional/pusht/action/) |
 | PushT · Contact rotation | [0.135](../additional/pusht/contact/) | [0.084](records/formal-ppo/pusht/contact/) | — | — | [0.577](../additional/pusht/contact/) |
 
 ## Normalized score AUC
@@ -32,8 +32,8 @@ For each adaptive method, take the maximum of the mean curve at episodes 50–50
 | Reacher · Joint phase | [0.235](../additional/reacher/joint-phase/) | — | [0.216](records/formal/reacher/joint-phase/ada-trainable/) | — | [0.379](../additional/reacher/joint-phase/) |
 | Reacher · Harmonic | [0.190](../additional/reacher/harmonic/) | — | [0.167](records/formal/reacher/harmonic/ada-trainable/) | — | [0.431](../additional/reacher/harmonic/) |
 | Cube · Quadratic | [0.206](../additional/cube/quadratic/) | [0.279](records/formal-ppo/cube/quadratic/) | [0.312](records/formal/cube/quadratic/ada-trainable/) | [0.491](records/formal-fowm/cube/quadratic/fowm/) | [0.522](../additional/cube/quadratic/) |
-| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.307](records/formal-ppo/cube/delayed/) | [0.045](records/formal/cube/delayed/ada-trainable/) | — | [0.468](../additional/cube/delayed/) |
-| PushT · Action rotation | [0.075](../additional/pusht/action/) | [0.079](records/formal-ppo/pusht/action/) | — | — | [0.080](../additional/pusht/action/) |
+| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.307](records/formal-ppo/cube/delayed/) | [0.045](records/formal/cube/delayed/ada-trainable/) | [0.241](records/formal-fowm/cube/delayed/fowm/) | [0.468](../additional/cube/delayed/) |
+| PushT · Action rotation | [0.075](../additional/pusht/action/) | [0.079](records/formal-ppo/pusht/action/) | [0.077](records/formal/pusht/action/ada-trainable/) | — | [0.080](../additional/pusht/action/) |
 | PushT · Contact rotation | [0.135](../additional/pusht/contact/) | [0.081](records/formal-ppo/pusht/contact/) | — | — | [0.538](../additional/pusht/contact/) |
 
 ## Score at episode 500
@@ -47,7 +47,7 @@ The two endpoint tables exclude episodic AdaJEPA, which has no episode-500 check
 | Reacher · Joint phase | [0.235](../additional/reacher/joint-phase/) | — | — | [0.635](../additional/reacher/joint-phase/) |
 | Reacher · Harmonic | [0.190](../additional/reacher/harmonic/) | — | — | [0.741](../additional/reacher/harmonic/) |
 | Cube · Quadratic | [0.206](../additional/cube/quadratic/) | [0.305](records/formal-ppo/cube/quadratic/) | [0.584](records/formal-fowm/cube/quadratic/fowm/) | [0.640](../additional/cube/quadratic/) |
-| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.556](records/formal-ppo/cube/delayed/) | — | [0.645](../additional/cube/delayed/) |
+| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.556](records/formal-ppo/cube/delayed/) | [0.334](records/formal-fowm/cube/delayed/fowm/) | [0.645](../additional/cube/delayed/) |
 | PushT · Action rotation | [0.075](../additional/pusht/action/) | [0.078](records/formal-ppo/pusht/action/) | — | [0.082](../additional/pusht/action/) |
 | PushT · Contact rotation | [0.135](../additional/pusht/contact/) | [0.084](records/formal-ppo/pusht/contact/) | — | [0.571](../additional/pusht/contact/) |
 
@@ -60,9 +60,28 @@ The two endpoint tables exclude episodic AdaJEPA, which has no episode-500 check
 | Reacher · Joint phase | [21.0%](../additional/reacher/joint-phase/) | — | — | [25.0%](../additional/reacher/joint-phase/) |
 | Reacher · Harmonic | [15.0%](../additional/reacher/harmonic/) | — | — | [30.7%](../additional/reacher/harmonic/) |
 | Cube · Quadratic | [26.0%](../additional/cube/quadratic/) | [34.0%](records/formal-ppo/cube/quadratic/) | [84.0%](records/formal-fowm/cube/quadratic/fowm/) | [98.3%](../additional/cube/quadratic/) |
-| Cube · Delayed | [0.0%](../additional/cube/delayed/) | [70.3%](records/formal-ppo/cube/delayed/) | — | [100.0%](../additional/cube/delayed/) |
+| Cube · Delayed | [0.0%](../additional/cube/delayed/) | [70.3%](records/formal-ppo/cube/delayed/) | [21.7%](records/formal-fowm/cube/delayed/fowm/) | [100.0%](../additional/cube/delayed/) |
 | PushT · Action rotation | [0.0%](../additional/pusht/action/) | [0.0%](records/formal-ppo/pusht/action/) | — | [0.0%](../additional/pusht/action/) |
 | PushT · Contact rotation | [0.0%](../additional/pusht/contact/) | [0.0%](records/formal-ppo/pusht/contact/) | — | [0.7%](../additional/pusht/contact/) |
+
+## How much of the final difference was already present?
+
+Each difference is JEPA-TTT minus the named baseline. Subtracting the initial gap from the final gap compares the amount gained during 500 episodes. Positive values mean JEPA-TTT gained more. This is a descriptive change score. Offline training, reward access and action selection still differ.
+
+| Shift | Baseline | Initial gap | Final gap | Difference in gains | 95% interval for gains |
+|---|---|---:|---:|---:|---:|
+| Two-Room · Grid rotation | PPO-TTT | -0.128 | +0.524 | +0.652 | [+0.582, +0.723] |
+| Two-Room · Grid rotation | FOWM | -0.011 | +0.119 | +0.130 | [+0.100, +0.160] |
+| Two-Room · Spatial wave | PPO-TTT | +0.259 | +0.226 | -0.033 | [-0.066, +0.002] |
+| Two-Room · Spatial wave | FOWM | +0.075 | -0.035 | -0.110 | [-0.136, -0.084] |
+| Cube · Quadratic | PPO-TTT | +0.139 | +0.335 | +0.196 | [+0.135, +0.254] |
+| Cube · Quadratic | FOWM | +0.044 | +0.056 | +0.011 | [-0.031, +0.052] |
+| Cube · Delayed | PPO-TTT | -0.007 | +0.089 | +0.096 | [+0.079, +0.113] |
+| Cube · Delayed | FOWM | -0.005 | +0.311 | +0.316 | [+0.290, +0.341] |
+| PushT · Action rotation | PPO-TTT | -0.008 | +0.004 | +0.012 | [+0.003, +0.024] |
+| PushT · Contact rotation | PPO-TTT | +0.054 | +0.487 | +0.433 | [+0.391, +0.473] |
+
+The intervals resample the 100 paired starts 10,000 times after averaging across three deployments. They condition on the fitted models. Gaps use unrounded scores. Episodic AdaJEPA has no 500-episode change. [Paired estimates](tables/paired-deltas.csv)
 
 ## How close are the results to the paper?
 
@@ -72,8 +91,8 @@ The averages use only shifts with a complete result in this checkout, weighted e
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Frozen JEPA | 8/8 | 0.189 | 0.267 | 0.080 | 0.189 | 0.267 | 0.080 |
 | PPO-TTT | 6/8 | 0.354 | 0.290 | 0.200 | 0.251 | 0.254 | 0.129 |
-| AdaJEPA | 6/8 | 0.230 | 0.345 | 0.132 | 0.230 | 0.345 | 0.132 |
-| FOWM | 3/8 | 0.655 | 0.720 | 0.065 | 0.525 | 0.607 | 0.081 |
+| AdaJEPA | 7/8 | 0.208 | 0.313 | 0.119 | 0.208 | 0.313 | 0.119 |
+| FOWM | 4/8 | 0.594 | 0.627 | 0.064 | 0.454 | 0.523 | 0.069 |
 | JEPA-TTT | 8/8 | 0.599 | 0.678 | 0.095 | 0.458 | 0.571 | 0.113 |
 
 The references use rounded per-shift means from [Table 4](https://arxiv.org/html/2610.00722v2#S10) and [Table 12](https://arxiv.org/html/2610.00722v2#S14.SS2) for FOWM. Table 12 also reports a separate JEPA-TTT run series. The JEPA-TTT row above uses Table 4 consistently. The [PushT audit](../pusht-diagnostics/) examines the largest JEPA-TTT discrepancy.

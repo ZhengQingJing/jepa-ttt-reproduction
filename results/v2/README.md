@@ -39,6 +39,10 @@ PPO-TTT learns a policy from environment rewards. JEPA-TTT updates its predictor
 
 [FOWM](tables/formal-fowm.csv) also learns from true rewards. FOWM and JEPA-TTT each made 250 world-model updates per deployment, with batches of 64. FOWM also trained its policy and value functions. On grid rotation, JEPA-TTT led by 0.119 in final score, with a paired 95% interval of [0.092, 0.147] over starts. On spatial wave, FOWM led by 0.035, with a paired interval of [0.020, 0.052].
 
+## How much of the difference is learned during deployment?
+
+At episode 500 on Cube quadratic coupling, JEPA-TTT scored **0.056 higher than FOWM**. It already held a 0.044 advantage at episode zero. The difference in improvement was only **0.011**, with a 95% paired interval of [−0.031, +0.052]. For delayed cyclic actuation the difference in improvement was **0.316** [0.290, 0.341]. The second shift gives clearer evidence of a difference in learning over the 500 episodes. The intervals condition on these checkpoints. [Compare changes on every available shift](benchmarks.md#how-much-of-the-final-difference-was-already-present).
+
 ## Does replay help?
 
 | Training rule | Updates | Grid AUC | Wave AUC |
@@ -79,13 +83,13 @@ For a CPU-only check, use Python 3.11 with NumPy 1.26.4 from the repository root
 python scripts/rebuild_v2.py --verify
 ```
 
-To inspect the individual stages, run the commands below. The first three use the standard library.
+To inspect the individual stages, run the commands below. The paired intervals require NumPy.
 
 ```bash
 python scripts/audit_v2.py --inputs results/v2/records --output runs/tables
 python scripts/plot_v2.py --tables runs/tables --output runs/figures
-python scripts/benchmark_index.py --tables runs/tables --output runs/index
 python scripts/paired_intervals.py --inputs results/v2/records --out runs/tables/paired-deltas.csv
+python scripts/benchmark_index.py --tables runs/tables --output runs/index
 ```
 
 [Formal PPO-TTT](tables/formal-ppo.csv) · [Frozen and JEPA comparisons](tables/archive.csv) · [Paired differences](tables/paired-deltas.csv) · [Run protocols](../../experiments/v2/)

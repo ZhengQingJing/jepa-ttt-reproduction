@@ -39,6 +39,10 @@ PPO-TTT 使用真实环境奖励学习策略。JEPA-TTT 用图像和动作的预
 
 [FOWM](tables/formal-fowm.csv) 也使用真实奖励。FOWM 与 JEPA-TTT 每次部署都更新世界模型 250 次，每批样本 64 条。FOWM 还会训练策略和价值函数。网格旋转下，JEPA-TTT 最终得分平均高出 0.119，按起点配对的 95% 区间为 [0.092, 0.147]。空间波动下，FOWM 高出 0.035，区间为 [0.020, 0.052]。
 
+## 最后的领先有多少来自部署期间的学习？
+
+Cube 二次串扰下，JEPA-TTT 第 500 轮比 FOWM 高 **0.056**，但第 0 轮已经领先 0.044。用未舍入分数计算，部署期间的提升量只多了 **0.011**，配对 95% 区间为 [−0.031, +0.052]，包含零。换成循环延迟，JEPA-TTT 的提升量多了 **0.316**，区间为 [0.290, 0.341]。在这批固定权重和起点上，循环延迟更能看出两种方法在部署期间的学习差异。[查看各扰动的对照](benchmarks.zh-CN.md)。
+
 ## 经验回放是否总有帮助？
 
 | 训练方式 | 更新次数 | 网格旋转 AUC | 空间波动 AUC |
@@ -79,13 +83,13 @@ PPO 主实验按独立验证集选择预训练权重。[固定步数实验](tabl
 python scripts/rebuild_v2.py --verify
 ```
 
-也可以逐步检查，下面前三条命令只使用标准库。
+也可以用下面的命令逐步检查。其中配对区间的计算需要 NumPy。
 
 ```bash
 python scripts/audit_v2.py --inputs results/v2/records --output runs/tables
 python scripts/plot_v2.py --tables runs/tables --output runs/figures
-python scripts/benchmark_index.py --tables runs/tables --output runs/index
 python scripts/paired_intervals.py --inputs results/v2/records --out runs/tables/paired-deltas.csv
+python scripts/benchmark_index.py --tables runs/tables --output runs/index
 ```
 
 [正式 PPO 结果](tables/formal-ppo.csv) · [冻结与 JEPA 对照](tables/archive.csv) · [逐起点配对差值](tables/paired-deltas.csv) · [数值一致性检查](README.md#numerical-checks)
