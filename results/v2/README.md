@@ -15,8 +15,9 @@ We report three training or deployment seeds per measured condition. This page c
 | Grid | [FOWM](records/formal-fowm/two/grid/fowm/) | 0.598 ± 0.057 | 0.397 | 0.598 | 42.0% |
 | Grid | [JEPA-TTT](../two-room-grid/) | **0.737 ± 0.007** | **0.648** | **0.718** | **70.7%** |
 | Wave | [Frozen JEPA](../two-room-wave/frozen/) | 0.444 | 0.444 | 0.444 | 5.0% |
-| Wave | [PPO-TTT](records/formal-ppo/two/wave/) | **0.756 ± 0.015** | 0.561 | 0.510 | 30.0% |
-| Wave | [JEPA-TTT](../two-room-wave/) | 0.736 ± 0.006 | **0.596** | **0.736** | **73.0%** |
+| Wave | [PPO-TTT](records/formal-ppo/two/wave/) | 0.756 ± 0.015 | 0.561 | 0.510 | 30.0% |
+| Wave | [FOWM](records/formal-fowm/two/wave/fowm/) | **0.772 ± 0.011** | **0.688** | **0.772** | **86.3%** |
+| Wave | [JEPA-TTT](../two-room-wave/) | 0.736 ± 0.006 | 0.596 | 0.736 | 73.0% |
 
 For each method we select the highest mean score at episodes 50, 100, …, 500 and report sample SD at that checkpoint. AUC integrates the mean curve from episode zero and divides by 500. Final scores and goal hits use episode 500. The frozen controller is evaluated once. The same 100 starts are held out for each comparison.
 
@@ -24,7 +25,7 @@ On spatial wave, PPO-TTT peaked at episode 300. Its final hit rates were 10%, 80
 
 PPO-TTT learns a policy from environment rewards. JEPA-TTT updates its predictor using observation and command histories, with a fixed reward head. The [episode-local AdaJEPA comparison](../additional/episodic-baseline/) separately averages 100 trials per seed. It scored 0.212 on grid and 0.426 on wave. Each trial begins with the original weights.
 
-[FOWM](tables/formal-fowm.csv) also learns from true rewards. On grid rotation, each method in the FOWM vs JEPA-TTT comparison made 250 world-model updates per deployment, with batches of 64. FOWM also trained its policy and value functions. JEPA-TTT’s mean advantage in final score was 0.119, with a paired interval of [0.092, 0.147] over starts.
+[FOWM](tables/formal-fowm.csv) also learns from true rewards. FOWM and JEPA-TTT each made 250 world-model updates per deployment, with batches of 64. FOWM also trained its policy and value functions. On grid rotation, JEPA-TTT led by 0.119 in final score, with a paired 95% interval of [0.092, 0.147] over starts. On spatial wave, FOWM led by 0.035, with a paired interval of [0.020, 0.052].
 
 ## Does replay help?
 

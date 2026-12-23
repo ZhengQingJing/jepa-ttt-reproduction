@@ -13,7 +13,7 @@
 | 任务 | Frozen JEPA | PPO-TTT | AdaJEPA | FOWM | JEPA-TTT |
 |---|---:|---:|---:|---:|---:|
 | Two-Room · 网格旋转 | [0.170](../two-room-grid/) | [0.238](records/formal-ppo/two/grid/) | [0.212](../additional/episodic-baseline/grid/trainable/) | [0.598](records/formal-fowm/two/grid/fowm/) | [0.737](../two-room-grid/) |
-| Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.756](records/formal-ppo/two/wave/) | [0.426](../additional/episodic-baseline/wave/trainable/) | — | [0.736](../two-room-wave/) |
+| Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.756](records/formal-ppo/two/wave/) | [0.426](../additional/episodic-baseline/wave/trainable/) | [0.772](records/formal-fowm/two/wave/fowm/) | [0.736](../two-room-wave/) |
 | Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | — | — | — | [0.635](../additional/reacher/joint-phase/) |
 | Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | — | — | — | [0.741](../additional/reacher/harmonic/) |
 | Cube · 二次串扰 | [0.206](../additional/cube/quadratic/) | [0.408](records/formal-ppo/cube/quadratic/) | — | — | [0.641](../additional/cube/quadratic/) |
@@ -26,7 +26,7 @@
 | 任务 | Frozen JEPA | PPO-TTT | AdaJEPA | FOWM | JEPA-TTT |
 |---|---:|---:|---:|---:|---:|
 | Two-Room · 网格旋转 | [0.170](../two-room-grid/) | [0.198](records/formal-ppo/two/grid/) | [0.212](../additional/episodic-baseline/grid/trainable/) | [0.397](records/formal-fowm/two/grid/fowm/) | [0.648](../two-room-grid/) |
-| Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.561](records/formal-ppo/two/wave/) | [0.426](../additional/episodic-baseline/wave/trainable/) | — | [0.596](../two-room-wave/) |
+| Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.561](records/formal-ppo/two/wave/) | [0.426](../additional/episodic-baseline/wave/trainable/) | [0.688](records/formal-fowm/two/wave/fowm/) | [0.596](../two-room-wave/) |
 | Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | — | — | — | [0.379](../additional/reacher/joint-phase/) |
 | Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | — | — | — | [0.431](../additional/reacher/harmonic/) |
 | Cube · 二次串扰 | [0.206](../additional/cube/quadratic/) | [0.279](records/formal-ppo/cube/quadratic/) | — | — | [0.522](../additional/cube/quadratic/) |
@@ -41,7 +41,7 @@
 | 任务 | Frozen JEPA | PPO-TTT | FOWM | JEPA-TTT |
 |---|---:|---:|---:|---:|
 | Two-Room · 网格旋转 | [0.170](../two-room-grid/) | [0.194](records/formal-ppo/two/grid/) | [0.598](records/formal-fowm/two/grid/fowm/) | [0.718](../two-room-grid/) |
-| Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.510](records/formal-ppo/two/wave/) | — | [0.736](../two-room-wave/) |
+| Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.510](records/formal-ppo/two/wave/) | [0.772](records/formal-fowm/two/wave/fowm/) | [0.736](../two-room-wave/) |
 | Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | — | — | [0.635](../additional/reacher/joint-phase/) |
 | Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | — | — | [0.741](../additional/reacher/harmonic/) |
 | Cube · 二次串扰 | [0.206](../additional/cube/quadratic/) | [0.305](records/formal-ppo/cube/quadratic/) | — | [0.640](../additional/cube/quadratic/) |
@@ -54,7 +54,7 @@
 | 任务 | Frozen JEPA | PPO-TTT | FOWM | JEPA-TTT |
 |---|---:|---:|---:|---:|
 | Two-Room · 网格旋转 | [1.0%](../two-room-grid/) | [0.0%](records/formal-ppo/two/grid/) | [42.0%](records/formal-fowm/two/grid/fowm/) | [70.7%](../two-room-grid/) |
-| Two-Room · 空间波动 | [5.0%](../two-room-wave/) | [30.0%](records/formal-ppo/two/wave/) | — | [73.0%](../two-room-wave/) |
+| Two-Room · 空间波动 | [5.0%](../two-room-wave/) | [30.0%](records/formal-ppo/two/wave/) | [86.3%](records/formal-fowm/two/wave/fowm/) | [73.0%](../two-room-wave/) |
 | Reacher · 关节相位 | [21.0%](../additional/reacher/joint-phase/) | — | — | [25.0%](../additional/reacher/joint-phase/) |
 | Reacher · 谐波扰动 | [15.0%](../additional/reacher/harmonic/) | — | — | [30.7%](../additional/reacher/harmonic/) |
 | Cube · 二次串扰 | [26.0%](../additional/cube/quadratic/) | [34.0%](records/formal-ppo/cube/quadratic/) | — | [98.3%](../additional/cube/quadratic/) |

@@ -99,11 +99,11 @@ For each shift we ran **three 500-episode deployments** from one offline checkpo
 | [Cube · Quadratic](results/additional/cube/quadratic/) | 0.206 | **0.641 ± 0.012** | 0.628 | 26.0% → 98.3% |
 | [Cube · Delayed](results/additional/cube/delayed/) | 0.057 | **0.645 ± 0.003** | 0.643 | 0.0% → 100.0% |
 
-### Two-Room · PPO-TTT vs JEPA-TTT
+### Two-Room · Which controller adapts best?
 
-![Two-Room held-out scores. PPO-TTT briefly leads on spatial wave, while JEPA-TTT finishes higher on both shifts.](docs/media/v2-two-room-en.svg)
+![JEPA-TTT leads on grid rotation. FOWM leads on spatial wave. Shading shows sample SD across three runs.](docs/media/v2-two-room-en.svg)
 
-On **spatial wave**, PPO-TTT reached the higher peak (0.756 vs 0.736). By episode 500, JEPA-TTT reached the goal on **73%** of trials and PPO-TTT on **30%**. PPO-TTT receives the true task reward during adaptation. JEPA-TTT learns from prediction error using images and commands. [Compare the curves, checkpoint selection and paired scores](results/v2/).
+After 500 episodes, **JEPA-TTT** had the highest goal-hit rate on grid rotation (70.7%). **FOWM** led on spatial wave (86.3%). PPO-TTT peaked at a score of 0.756 on wave but ended at 0.510. PPO-TTT and FOWM both receive true task rewards during adaptation. JEPA-TTT learns from prediction errors using images and commands. [Compare all controllers and inspect the paired results](results/v2/).
 
 ### PushT · A failure worth checking
 

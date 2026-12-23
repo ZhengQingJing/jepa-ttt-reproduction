@@ -99,11 +99,11 @@
 | [Cube · 二次串扰](results/additional/cube/quadratic/) | 0.206 | **0.641 ± 0.012** | 0.628 | 26.0% → 98.3% |
 | [Cube · 循环延迟](results/additional/cube/delayed/) | 0.057 | **0.645 ± 0.003** | 0.643 | 0.0% → 100.0% |
 
-### Two-Room · PPO-TTT 与 JEPA-TTT
+### Two-Room · 哪种控制器适应得更好？
 
-![Two-Room 的留出起点评测。空间波动下 PPO-TTT 一度领先，JEPA-TTT 在两种扰动下的最终得分均较高。](docs/media/v2-two-room-zh.svg)
+![网格旋转下 JEPA-TTT 领先，空间波动下 FOWM 领先。阴影表示三次部署之间的样本标准差。](docs/media/v2-two-room-zh.svg)
 
-**空间波动**下，PPO-TTT 的最高均分较高（0.756 对 0.736）。到第 500 轮，JEPA-TTT 的命中率为 **73%**，PPO-TTT 为 **30%**。PPO-TTT 适应时能获得真实任务奖励，JEPA-TTT 依靠图像和动作产生的预测误差学习。[查看逐轮成绩、权重选择和配对比较](results/v2/README.zh-CN.md)。
+第 500 轮，网格旋转下 **JEPA-TTT** 命中率最高（70.7%），空间波动下 **FOWM** 命中率最高（86.3%）。PPO-TTT 在空间波动下一度拿到 0.756，最终降至 0.510。PPO-TTT 和 FOWM 在线学习时能获得真实任务奖励，JEPA-TTT 依靠图像和动作产生的预测误差学习。[查看各方法的详细成绩和配对比较](results/v2/README.zh-CN.md)。
 
 ### PushT · 推杆为什么消失了？
 

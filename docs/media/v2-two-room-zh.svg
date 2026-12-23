@@ -3,12 +3,14 @@
 <rect width="1120" height="474" fill="#f8fbfc" rx="18"/>
 <g font-family="Arial, DejaVu Sans, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#162e41">
 <text x="34" y="47" text-anchor="start" font-weight="700" font-size="26" fill="#173046">Two-Room · 留出起点得分</text>
-<polyline points="574.00,40.00 608.00,40.00" fill="none" stroke="#007c68" stroke-width="4" stroke-linejoin="round" />
-<text x="617" y="47" text-anchor="start" font-weight="700" font-size="18" fill="#007c68">JEPA-TTT</text>
-<polyline points="753.00,40.00 787.00,40.00" fill="none" stroke="#7755ba" stroke-width="4" stroke-linejoin="round" />
-<text x="796" y="47" text-anchor="start" font-weight="700" font-size="18" fill="#7755ba">PPO-TTT</text>
-<polyline points="927.00,40.00 961.00,40.00" fill="none" stroke="#b85420" stroke-width="4" stroke-linejoin="round" stroke-dasharray="7 4"/>
-<text x="970" y="47" text-anchor="start" font-weight="700" font-size="18" fill="#b85420">冻结 JEPA</text>
+<polyline points="462.00,40.00 496.00,40.00" fill="none" stroke="#007c68" stroke-width="4" stroke-linejoin="round" />
+<text x="505" y="47" text-anchor="start" font-weight="700" font-size="18" fill="#007c68">JEPA-TTT</text>
+<polyline points="625.00,40.00 659.00,40.00" fill="none" stroke="#7755ba" stroke-width="4" stroke-linejoin="round" />
+<text x="668" y="47" text-anchor="start" font-weight="700" font-size="18" fill="#7755ba">PPO-TTT</text>
+<polyline points="921.00,40.00 955.00,40.00" fill="none" stroke="#b85420" stroke-width="4" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="964" y="47" text-anchor="start" font-weight="700" font-size="18" fill="#b85420">冻结 JEPA</text>
+<polyline points="785.00,40.00 819.00,40.00" fill="none" stroke="#1b6caa" stroke-width="4" stroke-linejoin="round" />
+<text x="828" y="47" text-anchor="start" font-weight="700" font-size="18" fill="#1b6caa">FOWM</text>
 <text x="79" y="106" text-anchor="start" font-weight="700" font-size="24" fill="#173046">网格旋转</text>
 <polyline points="79.00,366.00 529.00,366.00" fill="none" stroke="#d5e2e8" stroke-width="1.5" stroke-linejoin="round" />
 <text x="66" y="372.0" text-anchor="end" font-weight="500" font-size="16" fill="#405b70">0</text>
@@ -29,6 +31,7 @@
 <polygon points="79.00,326.94 124.00,206.18 169.00,212.03 214.00,204.19 259.00,196.24 304.00,194.82 349.00,194.32 394.00,191.73 439.00,195.87 484.00,194.53 529.00,194.36 529.00,207.55 484.00,208.73 439.00,212.83 394.00,223.67 349.00,203.44 304.00,198.09 259.00,207.23 214.00,211.17 169.00,270.36 124.00,284.87 79.00,326.94" fill="#007c68" fill-opacity=".13"/>
 <polygon points="79.00,297.49 124.00,302.04 169.00,298.44 214.00,314.58 259.00,313.61 304.00,325.46 349.00,319.65 394.00,315.87 439.00,314.70 484.00,289.65 529.00,316.60 529.00,326.18 484.00,333.02 439.00,331.64 394.00,330.18 349.00,331.12 304.00,334.05 259.00,335.50 214.00,333.90 169.00,339.96 124.00,328.10 79.00,297.49" fill="#7755ba" fill-opacity=".13"/>
 <polyline points="79.00,326.94 529.00,326.94" fill="none" stroke="#b85420" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="79.00,324.52 124.00,258.18 169.00,273.58 214.00,241.44 259.00,232.52 304.00,219.63 349.00,222.25 394.00,246.27 439.00,232.98 484.00,213.51 529.00,215.15 529.00,241.58 484.00,313.92 439.00,323.25 394.00,308.34 349.00,320.12 304.00,272.09 259.00,341.95 214.00,299.27 169.00,293.42 124.00,326.52 79.00,324.52" fill="#1b6caa" fill-opacity=".13"/>
 <polyline points="79.00,326.94 124.00,245.53 169.00,241.20 214.00,207.68 259.00,201.74 304.00,196.46 349.00,198.88 394.00,207.70 439.00,204.35 484.00,201.63 529.00,200.95" fill="none" stroke="#007c68" stroke-width="4" stroke-linejoin="round" />
 <circle cx="79.00" cy="326.94" r="4.1" fill="#007c68" stroke="white" stroke-width="1.4"/>
 <circle cx="124.00" cy="245.53" r="4.1" fill="#007c68" stroke="white" stroke-width="1.4"/>
@@ -53,6 +56,18 @@
 <circle cx="439.00" cy="323.17" r="4.1" fill="#7755ba" stroke="white" stroke-width="1.4"/>
 <circle cx="484.00" cy="311.34" r="4.1" fill="#7755ba" stroke="white" stroke-width="1.4"/>
 <circle cx="529.00" cy="321.39" r="4.1" fill="#7755ba" stroke="white" stroke-width="1.4"/>
+<polyline points="79.00,324.52 124.00,292.35 169.00,283.50 214.00,270.35 259.00,287.24 304.00,245.86 349.00,271.18 394.00,277.31 439.00,278.12 484.00,263.72 529.00,228.36" fill="none" stroke="#1b6caa" stroke-width="4" stroke-linejoin="round" />
+<circle cx="79.00" cy="324.52" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="124.00" cy="292.35" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="169.00" cy="283.50" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="214.00" cy="270.35" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="259.00" cy="287.24" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="304.00" cy="245.86" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="349.00" cy="271.18" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="394.00" cy="277.31" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="439.00" cy="278.12" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="484.00" cy="263.72" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="529.00" cy="228.36" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
 <text x="621" y="106" text-anchor="start" font-weight="700" font-size="24" fill="#173046">空间波动</text>
 <polyline points="621.00,366.00 1071.00,366.00" fill="none" stroke="#d5e2e8" stroke-width="1.5" stroke-linejoin="round" />
 <text x="608" y="372.0" text-anchor="end" font-weight="500" font-size="16" fill="#405b70">0</text>
@@ -73,6 +88,7 @@
 <polygon points="621.00,263.77 666.00,284.34 711.00,234.87 756.00,221.81 801.00,220.92 846.00,219.69 891.00,210.96 936.00,201.24 981.00,198.67 1026.00,193.19 1071.00,195.31 1071.00,198.08 1026.00,206.95 981.00,206.83 936.00,212.77 891.00,232.75 846.00,231.53 801.00,225.26 756.00,272.72 711.00,245.66 666.00,295.77 621.00,263.77" fill="#007c68" fill-opacity=".13"/>
 <polygon points="621.00,323.40 666.00,320.38 711.00,168.99 756.00,191.41 801.00,191.82 846.00,191.68 891.00,188.71 936.00,239.86 981.00,176.15 1026.00,194.79 1071.00,193.93 1071.00,303.41 1026.00,250.38 981.00,283.58 936.00,305.61 891.00,195.46 846.00,203.00 801.00,218.13 756.00,210.15 711.00,314.11 666.00,323.43 621.00,323.40" fill="#7755ba" fill-opacity=".13"/>
 <polyline points="621.00,263.77 1071.00,263.77" fill="none" stroke="#b85420" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="621.00,280.94 666.00,233.98 711.00,196.27 756.00,194.72 801.00,179.60 846.00,191.69 891.00,188.82 936.00,191.62 981.00,190.25 1026.00,188.15 1071.00,186.09 1071.00,190.97 1026.00,189.04 981.00,191.99 936.00,193.80 891.00,196.07 846.00,194.77 801.00,247.38 756.00,213.22 711.00,221.25 666.00,281.63 621.00,280.94" fill="#1b6caa" fill-opacity=".13"/>
 <polyline points="621.00,263.77 666.00,290.06 711.00,240.27 756.00,247.26 801.00,223.09 846.00,225.61 891.00,221.86 936.00,207.01 981.00,202.75 1026.00,200.07 1071.00,196.69" fill="none" stroke="#007c68" stroke-width="4" stroke-linejoin="round" />
 <circle cx="621.00" cy="263.77" r="4.1" fill="#007c68" stroke="white" stroke-width="1.4"/>
 <circle cx="666.00" cy="290.06" r="4.1" fill="#007c68" stroke="white" stroke-width="1.4"/>
@@ -97,6 +113,18 @@
 <circle cx="981.00" cy="229.86" r="4.1" fill="#7755ba" stroke="white" stroke-width="1.4"/>
 <circle cx="1026.00" cy="222.58" r="4.1" fill="#7755ba" stroke="white" stroke-width="1.4"/>
 <circle cx="1071.00" cy="248.67" r="4.1" fill="#7755ba" stroke="white" stroke-width="1.4"/>
+<polyline points="621.00,280.94 666.00,257.81 711.00,208.76 756.00,203.97 801.00,213.49 846.00,193.23 891.00,192.45 936.00,192.71 981.00,191.12 1026.00,188.59 1071.00,188.53" fill="none" stroke="#1b6caa" stroke-width="4" stroke-linejoin="round" />
+<circle cx="621.00" cy="280.94" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="666.00" cy="257.81" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="711.00" cy="208.76" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="756.00" cy="203.97" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="801.00" cy="213.49" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="846.00" cy="193.23" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="891.00" cy="192.45" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="936.00" cy="192.71" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="981.00" cy="191.12" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="1026.00" cy="188.59" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
+<circle cx="1071.00" cy="188.53" r="4.1" fill="#1b6caa" stroke="white" stroke-width="1.4"/>
 <text x="560" y="446" text-anchor="middle" font-weight="500" font-size="18" fill="#405b70">横轴为部署轮次   ·   三次部署均值 ± 1 个样本标准差   ·   100 个固定起点</text>
 </g>
 </svg>
