@@ -1,6 +1,6 @@
 # Planning under eight dynamics shifts
 
-[简体中文](benchmarks.zh-CN.md) · [Method notes](README.md) · [Raw records](records/)
+[简体中文](benchmarks.zh-CN.md) · [Method notes](README.md) · [Ablations](controls.md) · [Paired starts](starts.md) · [Raw records](records/)
 
 All values are measured in this reproduction. A dash means the public records do not yet contain three completed runs for that comparison. The frozen reference is evaluated once. The [paper](https://arxiv.org/html/2610.00722v2#S10) reports a separate set of experiments.
 

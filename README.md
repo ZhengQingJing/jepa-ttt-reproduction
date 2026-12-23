@@ -133,11 +133,20 @@ In a **separate 100-episode experiment**, bounding the rotated target raised fin
 
 ### Which starts improved?
 
+[![Endpoint score changes on 100 evaluation starts for each of the eight shifts](docs/media/v2-starts-en.svg)](results/v2/starts.md)
+
+Under **PushT contact rotation**, mean coverage rose on 95 of 100 starts. Only 2 of 300 evaluations reached 95% coverage. On **Cube delayed actuation**, all three deployments improved the score at every start. [See all 800 paired starts, newly reached goals and lost hits](results/v2/starts.md).
+
+<details>
+<summary><strong>Compare frozen and adapted scores on Two-Room, Reacher and Cube</strong></summary>
+
 One dot represents one held-out start. Its horizontal position gives the frozen score. Its vertical position gives the mean score after 500 episodes across three runs. **Above the diagonal means improvement.** Identical or close scores can overlap.
 
 ![Scores increased on 99 and 98 Two-Room starts, 86 and 89 Reacher starts, and 95 and 100 Cube starts, respectively.](docs/media/pairs-en.png)
 
 In Reacher’s joint-phase task, **86 of 100 starts** improved on average. Only **25%** of evaluations met the strict goal condition. An arm can move much closer while still missing the required angle on one joint. [Inspect all 600 paired starts](docs/media/paired-scores.csv)
+
+</details>
 
 <details>
 <summary><strong>Paper comparison, adaptation speed and prediction error</strong></summary>

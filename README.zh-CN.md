@@ -133,11 +133,20 @@ PushT 统计整段执行中 T 形物块与目标的最高重叠率，和上方�
 
 ### 哪些起点有提升？
 
+[![八种扰动下，100 个相同编号起点的得分变化](docs/media/v2-starts-zh.svg)](results/v2/starts.zh-CN.md)
+
+**PushT 接触旋转**有 95 个起点的平均覆盖率提高，但 300 次评测中只有 2 次达到 95% 的覆盖率要求。**Cube 循环延迟**的 100 个起点在三次独立部署中全都提高了得分。[查看 800 组配对数据，以及哪些尝试从失败转为达标、哪些出现退步](results/v2/starts.zh-CN.md)。
+
+<details>
+<summary><strong>展开查看 Two-Room、Reacher 和 Cube 适应前后的逐起点散点图</strong></summary>
+
 每个点代表一个留出起点。横轴是冻结模型的终点得分，纵轴是三次部署到第 500 轮时该起点的平均终点得分。**点在对角线上方，表示这个起点的得分提高了。** 得分相近的点可能重合。
 
 ![Two-Room 两种扰动分别有 99 和 98 个起点得分提高，Reacher 有 86 和 89 个，Cube 有 95 和 100 个。](docs/media/pairs-zh.png)
 
 Reacher 关节相位实验中，**100 个起点有 86 个的平均分提高了**，严格命中率只有 **25%**。即使机械臂更接近目标，只要还有一个关节的角度误差过大，这次尝试就无法达标。[查看六组实验的 600 行配对数据](docs/media/paired-scores.csv)
+
+</details>
 
 <details>
 <summary><strong>与原论文对比、适应速度和预测误差</strong></summary>

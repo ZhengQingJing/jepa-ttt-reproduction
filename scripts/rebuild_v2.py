@@ -27,6 +27,7 @@ def build(records, out):
     run("paired_intervals", "--inputs", records, "--out", tables / "paired-deltas.csv")
     run("plot_v2", "--tables", tables, "--output", figures)
     run("benchmark_index", "--tables", tables, "--output", v)
+    run("compare_starts", "--out", out)
     if (records / "paired").exists():
         run("short_controls", "--inputs", records, "--out", out)
         run("ablation_index", "--tables", tables, "--inputs", records, "--out", v)

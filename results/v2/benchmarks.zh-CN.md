@@ -1,6 +1,6 @@
 # 八种动力学变化下的规划表现
 
-[English](benchmarks.md) · [实验说明](README.zh-CN.md) · [原始记录](records/)
+[English](benchmarks.md) · [实验说明](README.zh-CN.md) · [消融表](controls.zh-CN.md) · [起点配对](starts.zh-CN.md) · [原始记录](records/)
 
 下列均为本仓库的实测值。破折号表示公开数据中尚未收齐对应实验的三个种子，冻结基线只评估一次。[原论文](https://arxiv.org/html/2610.00722v2#S10)的结果另列。
 

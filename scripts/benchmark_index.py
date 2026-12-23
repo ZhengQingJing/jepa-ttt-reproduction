@@ -111,8 +111,8 @@ def index(tables, zh):
         tr("# Planning under eight dynamics shifts", "# 八种动力学变化下的规划表现"),
         "",
         tr(
-            "[简体中文](benchmarks.zh-CN.md) · [Method notes](README.md) · [Raw records](records/)",
-            "[English](benchmarks.md) · [实验说明](README.zh-CN.md) · [原始记录](records/)",
+            "[简体中文](benchmarks.zh-CN.md) · [Method notes](README.md) · [Ablations](controls.md) · [Paired starts](starts.md) · [Raw records](records/)",
+            "[English](benchmarks.md) · [实验说明](README.zh-CN.md) · [消融表](controls.zh-CN.md) · [起点配对](starts.zh-CN.md) · [原始记录](records/)",
         ),
         "",
         tr(
