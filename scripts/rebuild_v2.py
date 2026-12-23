@@ -28,6 +28,14 @@ def build(records, out):
     run("plot_v2", "--tables", tables, "--output", figures)
     run("benchmark_index", "--tables", tables, "--output", v)
     run("compare_starts", "--out", out)
+    if (records / "formal-rank").exists():
+        run(
+            "audit_rankings",
+            "--root",
+            records / "formal-rank",
+            "--out",
+            tables / "formal-ranking.csv",
+        )
     if (records / "paired").exists():
         run("short_controls", "--inputs", records, "--out", out)
         run("ablation_index", "--tables", tables, "--inputs", records, "--out", v)

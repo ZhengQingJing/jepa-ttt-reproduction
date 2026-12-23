@@ -41,6 +41,14 @@ PPO-TTT learns a policy from environment rewards. JEPA-TTT updates its predictor
 
 [FOWM](tables/formal-fowm.csv) also learns from true rewards. FOWM and JEPA-TTT each made 250 world-model updates per deployment, with batches of 64. FOWM also trained its policy and value functions. On grid rotation, JEPA-TTT led by 0.119 in final score, with a paired 95% interval of [0.092, 0.147] over starts. On spatial wave, FOWM led by 0.035, with a paired interval of [0.020, 0.052].
 
+## Two-Room · Is it enough to relearn the action encoder?
+
+Under grid rotation, both controllers started from the same offline checkpoint and received **250 AdamW updates over 500 episodes**. The [restricted controller](records/formal/two/grid/action-only/) changed only its action encoder. JEPA-TTT also changed its predictor and prediction projection. Their final hit rates were **9.7% and 70.7%**, respectively. The paired difference was 61.0 percentage points, with a 95% interval of [53.7, 68.0] over evaluation starts.
+
+Both used the same planner settings, replay schedule and evaluation starts, but each collected its own experience. This comparison measures the benefit of allowing the two additional modules to change together. It cannot assign separate effects to them. The [fixed-candidate test](controls.md) also asks whether these checkpoints rank an identical set of plans differently.
+
+At each of 96 common states, we gave the two trained selectors the same 16 proposals. With only the action encoder adapted, pairwise ordering accuracy was **68.5%** and mean realized return of the selected plan was **0.751**. With JEPA-TTT these rose to **86.8%** and **0.940**. Since both selectors could choose from exactly the same plans, the gain in this test comes from ranking. These proposals were generated before loading the 500-episode selectors.
+
 ## Reacher · Does the result depend on when we stop?
 
 On joint phase, PPO-TTT led JEPA-TTT at every scheduled checkpoint through episode 300. At episode 350, JEPA-TTT moved ahead, **0.424 to 0.361**. It finished at **0.635 to 0.397**, with goal-hit rates of 25.0% and 0.7%. Over the whole 500 episodes, PPO-TTT still had the higher normalized AUC, **0.427 to 0.379**. The paired 95% interval for JEPA-TTT minus PPO-TTT AUC was [−0.092, −0.005] over the 100 fixed starts.

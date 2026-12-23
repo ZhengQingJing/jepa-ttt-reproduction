@@ -53,6 +53,224 @@ def ppo_identity(folder, task, shift):
     return steps.pop(), records[0]["initial_sha"]
 
 
+def old_pool(inputs, seed):
+    """Check a long selector against every return on the exact older plan bank."""
+    from plan_panel import metrics
+    import numpy as np
+
+    folder = inputs / "rank/two/grid" / f"run{seed}"
+    b = json.loads((folder / "ranking.json").read_text())
+    d = json.loads((inputs / f"diagnostics/rescore-grid-{seed}.json").read_text())
+    assert b["complete"] and d["training_episodes"] == 500
+    assert d["proposal_source"] == b["config"] and b["config"]["trained_episodes"] == 16
+    assert (d["task"], d["shift"], d["seed"]) == ("two", "grid", seed)
+    assert len(b["states"]) == len(d["rows"]) == 32
+    rows = []
+    for state, item in zip(b["states"], d["rows"]):
+        assert item["seed"] == state["seed"] and set(item["scores"]) == set(d["summary"])
+        np.testing.assert_allclose(
+            item["scores"]["frozen"]["predicted"],
+            state["methods"]["frozen"]["predicted"],
+            rtol=0,
+            atol=1e-5,
+        )
+        rows.append(
+            {k: metrics(r["predicted"], state["actual"], r) for k, r in item["scores"].items()}
+        )
+    for k, v in d["summary"].items():
+        for name, target in [
+            ("selected_return", "selected"),
+            ("accuracy", "accuracy"),
+            ("regret", "regret"),
+        ]:
+            sample = [row[k][target] for row in rows if row[k][target] is not None]
+            np.testing.assert_allclose(v[name], np.mean(sample), rtol=0, atol=1e-7)
+    return rows
+
+
+def new_pool(inputs, seed):
+    """Regeneration changes the proposals but must preserve states and the random subset."""
+    from plan_panel import ORDER, check_block
+    from audit_rankings import audit
+    import numpy as np
+
+    folder = inputs / "formal-rank/two/grid" / f"run{seed}"
+    older = inputs / "rank/two/grid" / f"run{seed}"
+    r = json.loads((folder / "ranking.json").read_text())
+    a = json.loads((older / "ranking.json").read_text())
+    assert r["complete"] and a["complete"] and r["config"]["order"] == ORDER
+    assert r["config"] == dict(a["config"], trained_episodes=500)
+    summaries = audit(folder / "ranking.json")
+    assert len(summaries) == 7
+    for old, new in zip(a["states"], r["states"]):
+        assert old["seed"] == new["seed"] and old["context_sha"] == new["context_sha"]
+        assert old["prefix"] == new["prefix"]
+        check_block(folder, new, "two", None)
+        if "commands" in old and "commands" in new:
+            assert old["commands"][7:] == new["commands"][7:]
+        np.testing.assert_allclose(new["actual"][7:], old["actual"][7:], rtol=0, atol=1e-7)
+    return {item["model"]: item for item in summaries}
+
+
+def long_table(args, zh):
+    if not all((args.inputs / f"diagnostics/rescore-grid-{n}.json").is_file() for n in range(3)):
+        return []
+    from statistics import mean
+    from plan_panel import ORDER
+
+    tr = lambda en, cn: cn if zh else en
+    groups = [old_pool(args.inputs, n) for n in range(3)]
+    common = set.intersection(*(set(group[0]) for group in groups))
+    assert {"dense-replay", "frozen"} <= common
+    labels = {"frozen": tr("Frozen JEPA", "冻结 JEPA"), **{k: tr(en, cn) for k, en, cn in CONTROLS}}
+    intervals = {
+        r["contrast"]: r
+        for r in read(args.tables / "paired-deltas.csv")
+        if r["task"] == "two" and r["shift"] == "grid" and r["metric"] == "selected_return"
+    }
+    rows = [
+        tr(
+            "## Grid rotation · judge the same plans after 500 episodes",
+            "## 网格旋转 · 学习 500 轮后，谁更会挑选方案？",
+        ),
+        "",
+        tr(
+            "Each model scores the same 16 candidates at each of 96 states. We reuse the [short-run proposals](plans.md) and compare the frozen selector against 500-episode checkpoints. The final column subtracts the selected return of each row from that of JEPA-TTT. Its interval resamples states within each of three fixed runs. Only the models with three complete rescoring runs appear.",
+            "对 96 个相同状态，每种模型都给同一组 16 个方案打分。候选来自[早期模型](plans.zh-CN.md)，评分用冻结模型以及适应 500 轮的模型。最后一列为 JEPA-TTT 选中方案的实测回报减去该行模型的值，区间在三组固定权重内按状态重采样。只展示已完成三组重评的模型。",
+        ),
+        "",
+        tr(
+            "| Selector | Correct pairs | Selected return | Regret | JEPA-TTT advantage · 95% interval |",
+            "| 评分模型 | 方案对排序正确率 | 选中回报 | 遗憾值 | JEPA-TTT 回报差及 95% 区间 |",
+        ),
+        "|---|---:|---:|---:|---:|",
+    ]
+
+    def avg(k, metric):
+        return mean(
+            mean(row[k][metric] for row in group if row[k][metric] is not None) for group in groups
+        )
+
+    for mode in ORDER:
+        if mode not in common:
+            continue
+        gap = "—"
+        if mode != "dense-replay":
+            iv = intervals["matched500-vs-" + mode]
+            d = avg("dense-replay", "selected") - avg(mode, "selected")
+            assert abs(d - float(iv["mean_delta"])) < 1e-7 and int(iv["eligible_states"]) == 96
+            gap = (
+                f"{d:+.3f} [{float(iv['conditional_lo']):+.3f}, {float(iv['conditional_hi']):+.3f}]"
+            )
+        rows.append(
+            f"| {labels[mode]} | {avg(mode, 'accuracy'):.1%} | {avg(mode, 'selected'):.3f} | {avg(mode, 'regret'):.3f} | {gap} |"
+        )
+    rows += [
+        "",
+        tr(
+            "[Rescoring records](records/diagnostics/) · [Paired estimates](tables/paired-deltas.csv)",
+            "[逐状态记录](records/diagnostics/) · [配对估计](tables/paired-deltas.csv)",
+        ),
+        "",
+    ]
+    if all((args.inputs / f"formal-rank/two/grid/run{n}/ranking.json").is_file() for n in range(3)):
+        pools = [new_pool(args.inputs, n) for n in range(3)]
+        rows += [
+            tr(
+                "### Regenerate the plans with 500-episode checkpoints",
+                "### 改用 500 轮权重重新生成候选",
+            ),
+            "",
+            tr(
+                "We also rerun the full candidate protocol on grid rotation. Six adapted models and frozen JEPA generate one proposal each. The nine random sequences and the RGB context are identical to the earlier experiment. Own measures each planner’s proposal, and selected measures the choice from all 16. Changing the proposal pool also changes the best attainable return. Compare models within a table.",
+                "这一组仅测网格旋转。六个已适应的模型和冻结 JEPA 各生成一个候选，另九个随机方案和三帧图像上下文与上表相同。自身提案是该模型提出的方案，选中回报是它从全部 16 个候选中选出的方案的实际表现。候选集合变化会改变可取得的最高回报，适合做表内比较。",
+            ),
+            "",
+            tr(
+                "| Model | Correct pairs | Own | Selected | Regret | Reward MSE on observations |",
+                "| 模型 | 排序正确率 | 自身提案回报 | 选中回报 | 遗憾值 | 真实画面评分 MSE |",
+            ),
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+        for m in ORDER:
+            vals = [
+                mean(p[m][field] for p in pools)
+                for field in ["accuracy", "own", "chosen", "regret", "head_mse"]
+            ]
+            rows.append(
+                f"| [{labels[m]}](records/formal-rank/two/grid/) | {vals[0]:.1%} | {vals[1]:.3f} | {vals[2]:.3f} | {vals[3]:.3f} | {vals[4]:.6f} |"
+            )
+        rows += [
+            "",
+            tr(
+                "[Per-seed table](tables/formal-ranking.csv). This comparison covers one of the paper’s eight shifts.",
+                "[分种子统计](tables/formal-ranking.csv)。本表覆盖论文八种扰动中的一种。",
+            ),
+            "",
+        ]
+    return rows
+
+
+def boundary_test(args, zh):
+    """Compare the one predeclared long intervention only with the matching raw seed."""
+    path = args.tables / "bounded500-runs.json"
+    if not path.exists():
+        return []
+    tr = lambda en, cn: cn if zh else en
+    values = json.loads(path.read_text())
+    assert len(values) == 2 and all(
+        x["seed"] == 0 and x["task"] == "pusht" and x["shift"] == "action" and x["updates"] == 2203
+        for x in values
+    )
+    data = {r["method"]: r for r in values}
+    a, b = data["raw"], data["bounded"]
+    assert a["times"] == b["times"] == list(range(0, 501, 50))
+    paired = {
+        r["metric"]: r
+        for r in read(args.tables / "paired-deltas.csv")
+        if r["contrast"] == "bounded-vs-raw-500"
+    }
+    change = paired["net_change"]
+    initial = b["scores"][0] - a["scores"][0]
+    final = b["scores"][-1] - a["scores"][-1]
+    assert abs(final - float(paired["endpoint"]["mean_delta"])) < 1e-7
+    assert abs(final - initial - float(change["mean_delta"])) < 1e-7
+    assert int(change["eligible_states"]) == 100 and int(change["state_groups"]) == 1
+    bounds = f"[{float(change['conditional_lo']):+.3f}, {float(change['conditional_hi']):+.3f}]"
+    result = [
+        tr("## PushT · single-run action boundary diagnostic", "## PushT 动作边界诊断 · 单次部署"),
+        "",
+        tr(
+            "Both trials run 500 episodes and 2,203 updates with the same source weights, seed 0, 100 evaluation starts and full CEM. Only one branch clips the rotated target to the arena. This changes the actual simulator dynamics. The original benchmark retains raw rotation. The separate three-run sensitivity study uses 100 episodes and smaller search.",
+            "两组都使用种子 0、相同的离线权重、100 个固定评测起点和完整 CEM。各部署 500 轮，更新 2,203 次。限幅组将旋转后的目标限制在场地内，会改变真实的模拟器动力学。主结果保留原始旋转。另有三次独立运行的 100 轮短对照，使用较小的搜索预算。",
+        ),
+        "",
+        tr(
+            "| Episode | Raw coverage | Bounded coverage | Raw hits | Bounded hits |",
+            "| 部署轮次 | 原始覆盖率 | 限幅覆盖率 | 原始达标率 | 限幅达标率 |",
+        ),
+        "|---:|---:|---:|---:|---:|",
+    ]
+    for i, n in enumerate(a["times"]):
+        result.append(
+            f"| {n} | {a['scores'][i]:.3f} | {b['scores'][i]:.3f} | {a['hits'][i]:.1%} | {b['hits'][i]:.1%} |"
+        )
+    result += [
+        "",
+        tr(
+            f"The difference in coverage change from episode zero, bounded minus raw, was {final - initial:+.3f}. The paired 95% interval over starts was {bounds}. This estimate comes from one training seed and cannot identify the authors’ simulator settings.",
+            f"从第 0 轮到第 500 轮，限幅组覆盖率的提升量减去原始组的提升量，得到 {final - initial:+.3f}。按起点配对的 95% 区间为 {bounds}。这是一对训练结果，无法由此判断论文作者实际采用的模拟器设置。",
+        ),
+        "",
+        tr(
+            "[Raw rotation](../additional/pusht/action/run0/ttt.json) · [Bounded targets](records/bounded500/pusht/action/dense-replay/run0/result.json) · [Motion audit](../pusht-diagnostics/)",
+            "[原始旋转](../additional/pusht/action/run0/ttt.json) · [目标限幅](records/bounded500/pusht/action/dense-replay/run0/result.json) · [运动诊断](../pusht-diagnostics/)",
+        ),
+        "",
+    ]
+    return result
+
+
 def make(args, zh):
     cells = collect(args.tables)
 
@@ -77,8 +295,8 @@ def make(args, zh):
         ),
         "",
         tr(
-            "Each value below requires deployment seeds 0, 1 and 2. A dash indicates missing three-run coverage. This page keeps the interaction horizon fixed within each comparison.",
-            "下表只列已完成种子 0、1、2 的结果。横线表示尚未收齐。每个对照内部保持相同的交互时长。",
+            "Unless explicitly marked as a single-run diagnostic, each comparison uses seeds 0, 1 and 2. A dash indicates missing three-run coverage. We keep the interaction horizon fixed within each comparison.",
+            "除单独标注的单次诊断外，下表只列已完成种子 0、1、2 的结果。横线表示尚未收齐。每个对照内部保持相同的交互时长。",
         ),
         "",
         tr("## Which parts of the model change?", "## 允许哪些模块学习？"),
@@ -114,6 +332,8 @@ def make(args, zh):
             "只列出至少有一种完整对照的扰动。保留与重置这组实验每批使用轮内的 8 个样本。跨轮保留的 AdaJEPA 每执行一个完整动作块就更新一次。数据见[原有实验](tables/archive.csv)及[新增记录](tables/formal.csv)。",
         ),
         "",
+        *long_table(args, zh),
+        *boundary_test(args, zh),
         tr("## Should AdaJEPA update the visual projection?", "## AdaJEPA 要不要更新视觉投影层？"),
         "",
         tr(

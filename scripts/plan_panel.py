@@ -11,13 +11,12 @@ from itertools import combinations
 import json
 from pathlib import Path
 from statistics import mean
-import hashlib
 
 import numpy as np
 
 from audit_rankings import audit
 from benchmark_index import SHIFTS
-from paired_intervals import mean_interval
+from paired_intervals import interval_rng, mean_interval
 
 ROOT = Path(__file__).resolve().parents[1]
 ORDER = [
@@ -175,8 +174,7 @@ def results(task, shift, groups):
                 assert len(a) == len(b)
                 runs.append(a)
                 diff.append([x - y for x, y in zip(a, b)])
-            name = "/".join([task, shift, method, metric])
-            rng = np.random.default_rng(int(hashlib.sha256(name.encode()).hexdigest()[:12], 16))
+            rng = interval_rng(task, shift, method, metric)
             n, count, change, lo, hi = mean_interval(diff, rng, 10000)
             result.append(
                 dict(
@@ -316,6 +314,27 @@ def main(args):
         rows.extend(results(task, shift, groups))
     base = args.out
     (base / "tables").mkdir(exist_ok=True, parents=True)
+    # The plans and controller tables are independent views of the same
+    # outcomes. A release rebuild must agree on both estimates and intervals.
+    paired = base / "tables/paired-deltas.csv"
+    if paired.is_file():
+        with paired.open(encoding="utf8", newline="") as file:
+            anchors = {
+                (v["task"], v["shift"], v["contrast"], v["metric"]): v for v in csv.DictReader(file)
+            }
+        for r in rows:
+            mode = "500-vs-frozen" if r["method"] == LONG else r["method"]
+            metric = {"selected": "selected_return", "own": "own_plan_return"}.get(
+                r["metric"], r["metric"]
+            )
+            anchor = anchors.get((r["task"], r["shift"], mode, metric))
+            if anchor is not None:
+                np.testing.assert_allclose(
+                    [r["delta"], r["lo"], r["hi"]],
+                    [float(anchor[k]) for k in ("mean_delta", "conditional_lo", "conditional_hi")],
+                    atol=1e-7,
+                    rtol=0,
+                )
     with (base / "tables/plans.csv").open("w", encoding="utf8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()

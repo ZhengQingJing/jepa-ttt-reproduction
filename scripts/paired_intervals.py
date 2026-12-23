@@ -8,10 +8,27 @@ training-seed uncertainty or support unqualified cross-task statements.
 
 import argparse
 import csv
+import hashlib
 from pathlib import Path
 import json
 import numpy as np
 from collections import defaultdict
+
+
+def interval_rng(task, shift, comparison, metric):
+    """Give repeated reports of the same contrast identical bootstrap draws."""
+    if comparison == "matched500-vs-frozen":
+        comparison = "500-vs-frozen"
+    if comparison == "archive-500":
+        comparison = "500-vs-frozen"
+    metric = {
+        "selected": "selected_return",
+        "regret": "selected_return",
+        "own": "own_plan_return",
+    }.get(metric, metric)
+    key = (task, shift, comparison, metric)
+    salt = hashlib.sha256(("/".join(key) + "/220122").encode()).digest()[:8]
+    return np.random.default_rng(int.from_bytes(salt, "big"))
 
 
 def mean_interval(groups, rng, draws):
@@ -233,7 +250,6 @@ def main(args):
         samples[("pusht", "action", "bounded-vs-raw-500", "endpoint")].append(gap[1])
         samples[("pusht", "action", "bounded-vs-raw-500", "net_change")].append(gap[1] - gap[0])
     paired_controllers(args.inputs, samples)
-    import hashlib
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8", newline="") as file:
@@ -254,8 +270,7 @@ def main(args):
         for key, groups in sorted(samples.items()):
             # A fixed salt per cell keeps already-reported intervals stable as
             # more independent comparisons are added to the snapshot.
-            salt = hashlib.sha256(("/".join(key) + "/220122").encode()).digest()[:8]
-            rng = np.random.default_rng(int.from_bytes(salt, "big"))
+            rng = interval_rng(*key)
             if key[2].startswith(("bounded-vs-", "ttt-vs-", "ppo-vs-")):
                 # Held-out starts recur across the three deployment runs.
                 # Resample a start together with ALL its paired evaluations.

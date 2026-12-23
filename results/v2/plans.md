@@ -29,12 +29,12 @@ Differences below use the frozen selector as the reference. The last column remo
 
 | Shift | Distinguishable states | JEPA-TTT 16 | Rescore 500 · 95% interval | Rescore 500 · seven only |
 |---|---:|---:|---:|---:|
-| Two-Room · Grid rotation | 96/96 | +0.167 | +0.283 [+0.232, +0.334] | +0.279 |
-| Two-Room · Spatial wave | 96/96 | +0.051 | +0.119 [+0.083, +0.160] | +0.120 |
-| Reacher · Joint phase | 96/96 | +0.005 | +0.300 [+0.178, +0.423] | +0.220 |
-| Reacher · Harmonic | 96/96 | +0.023 | +0.567 [+0.414, +0.728] | +0.608 |
-| Cube · Quadratic | 96/96 | -0.210 | +0.151 [+0.084, +0.219] | +0.144 |
-| Cube · Delayed | 96/96 | -0.014 | +0.681 [+0.571, +0.796] | +0.534 |
+| Two-Room · Grid rotation | 96/96 | +0.167 | +0.283 [+0.232, +0.335] | +0.279 |
+| Two-Room · Spatial wave | 96/96 | +0.051 | +0.119 [+0.083, +0.159] | +0.120 |
+| Reacher · Joint phase | 96/96 | +0.005 | +0.300 [+0.183, +0.418] | +0.220 |
+| Reacher · Harmonic | 96/96 | +0.023 | +0.567 [+0.417, +0.733] | +0.608 |
+| Cube · Quadratic | 96/96 | -0.210 | +0.151 [+0.081, +0.220] | +0.144 |
+| Cube · Delayed | 96/96 | -0.014 | +0.681 [+0.572, +0.795] | +0.534 |
 | PushT · Action rotation | 7/96 | +0.002 | — | — |
 | PushT · Contact rotation | 81/96 | +0.188 | — | — |
 
