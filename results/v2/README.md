@@ -1,6 +1,6 @@
 # JEPA-TTT · Baselines and controlled comparisons
 
-**English** · [简体中文](README.zh-CN.md) · [Run the experiments](../../experiments/v2/) · [Data](records/) · [Tables](tables/)
+**English** · [简体中文](README.zh-CN.md) · [All five methods](benchmarks.md) · [Run the experiments](../../experiments/v2/) · [Data](records/) · [Tables](tables/)
 
 We report three training or deployment seeds per measured condition. This page compares our independent runs. The [original results](https://arxiv.org/html/2610.00722v2#S10) and [earlier reproduction tables](../additional-measurements.md) give separate references. The protocol code also covers methods whose full measurements are still outstanding.
 
@@ -12,6 +12,7 @@ We report three training or deployment seeds per measured condition. This page c
 |---|---|---:|---:|---:|---:|
 | Grid | [Frozen JEPA](../two-room-grid/frozen/) | 0.170 | 0.170 | 0.170 | 1.0% |
 | Grid | [PPO-TTT](records/formal-ppo/two/grid/) | 0.238 ± 0.094 | 0.198 | 0.194 | 0.0% |
+| Grid | [FOWM](records/formal-fowm/two/grid/fowm/) | 0.598 ± 0.057 | 0.397 | 0.598 | 42.0% |
 | Grid | [JEPA-TTT](../two-room-grid/) | **0.737 ± 0.007** | **0.648** | **0.718** | **70.7%** |
 | Wave | [Frozen JEPA](../two-room-wave/frozen/) | 0.444 | 0.444 | 0.444 | 5.0% |
 | Wave | [PPO-TTT](records/formal-ppo/two/wave/) | **0.756 ± 0.015** | 0.561 | 0.510 | 30.0% |
@@ -22,6 +23,8 @@ For each method we select the highest mean score at episodes 50, 100, …, 500 a
 On spatial wave, PPO-TTT peaked at episode 300. Its final hit rates were 10%, 80% and 0%. Across runs the endpoint favored JEPA-TTT by 43 percentage points. The [paired interval](tables/paired-deltas.csv) is 36.0 to 49.7 points, resampling the 100 starts after averaging each start over the three deployments. The interval conditions on the fitted models. It does not capture training-seed variability.
 
 PPO-TTT learns a policy from environment rewards. JEPA-TTT updates its predictor using observation and command histories, with a fixed reward head. The [episode-local AdaJEPA comparison](../additional/episodic-baseline/) separately averages 100 trials per seed. It scored 0.212 on grid and 0.426 on wave. Each trial begins with the original weights.
+
+[FOWM](tables/formal-fowm.csv) also learns from true rewards. On grid rotation, each method in the FOWM vs JEPA-TTT comparison made 250 world-model updates per deployment, with batches of 64. FOWM also trained its policy and value functions. JEPA-TTT’s mean advantage in final score was 0.119, with a paired interval of [0.092, 0.147] over starts.
 
 ## Does replay help?
 
@@ -57,11 +60,12 @@ In a [short no-shift test](tables/no-shift.csv), dense replay continued for 16 e
 
 ## Recompute the tables
 
-From the checkout root, use Python 3.11. The first two commands use the standard library. The interval analysis also needs NumPy.
+From the checkout root, use Python 3.11. The first three commands use the standard library. The interval analysis also needs NumPy.
 
 ```bash
 python scripts/audit_v2.py --inputs results/v2/records --output runs/tables
 python scripts/plot_v2.py --tables runs/tables --output runs/figures
+python scripts/benchmark_index.py --tables runs/tables --output runs/index
 python scripts/paired_intervals.py --inputs results/v2/records --out runs/tables/paired-deltas.csv
 ```
 

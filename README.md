@@ -82,7 +82,7 @@ We replayed the released arm commands in MuJoCo. The Cube display camera uses a 
 
 ## Results
 
-[Baseline results and raw data](results/v2/) · [Reproduction protocols](experiments/v2/) · [Paper comparisons](results/additional-measurements.md) · [PushT diagnosis](results/pusht-diagnostics/)
+[**Compare five methods**](results/v2/benchmarks.md) · [Baseline analysis](results/v2/) · [Run the experiments](experiments/v2/) · [Paper comparisons](results/additional-measurements.md) · [PushT diagnosis](results/pusht-diagnostics/)
 
 For each shift we ran **three 500-episode deployments** from one offline checkpoint. Every 50 episodes we evaluated on the same 100 held-out starts. The shaded regions show one sample standard deviation across deployment runs.
 

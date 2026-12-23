@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import mean, stdev
 
 ROOT = Path(__file__).resolve().parents[1]
-COLORS = ("#007c68", "#7755ba", "#b85420")
+COLORS = ("#007c68", "#7755ba", "#b85420", "#1b6caa")
 
 
 def draw(tables, language):
@@ -17,6 +17,21 @@ def draw(tables, language):
     runs = []
     for folder in ("archive", "formal-ppo"):
         runs += json.loads((tables / (folder + "-runs.json")).read_text())
+    fowm = tables / "formal-fowm-runs.json"
+    if fowm.is_file():
+        runs += json.loads(fowm.read_text())
+    modes = ["dense-replay", "ppo-ttt", "frozen"]
+    paired_fowm = all(
+        sorted(
+            r["seed"]
+            for r in runs
+            if (r["task"], r["shift"], r["method"]) == ("two", shift, "fowm")
+        )
+        == [0, 1, 2]
+        for shift in ("grid", "wave")
+    )
+    if paired_fowm:
+        modes.append("fowm")
     title = tr("Two-Room · Held-out score", "Two-Room · 留出起点得分")
     lines = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 474" width="1120" height="474" role="img" aria-labelledby="title">',
@@ -39,9 +54,10 @@ def draw(tables, language):
         )
 
     text(34, 47, title, 26, weight=700)
-    for n, (x, name) in enumerate(
-        zip([574, 753, 927], ["JEPA-TTT", "PPO-TTT", tr("Frozen JEPA", "冻结 JEPA")])
-    ):
+    labels = ["JEPA-TTT", "PPO-TTT", tr("Frozen JEPA", "冻结 JEPA"), "FOWM"]
+    positions = [462, 625, 921, 785] if paired_fowm else [574, 753, 927]
+    for n, x in enumerate(positions):
+        name = labels[n]
         path([(x, 40), (x + 34, 40)], COLORS[n], 4, 'stroke-dasharray="7 4"' if n == 2 else "")
         text(x + 43, 47, name, 18, weight=700, color=COLORS[n])
     for col, (shift, name) in enumerate(
@@ -53,7 +69,7 @@ def draw(tables, language):
         x0 = 79 + col * 542
         text(x0, 106, name, 24, weight=700)
 
-        def px(i):
+        def px(i, x0=x0):
             return x0 + 45 * i
 
         def py(y):
@@ -66,7 +82,7 @@ def draw(tables, language):
         for i in range(0, 11, 2):
             text(px(i), 396, i * 50, 17, "middle", color="#405b70")
         traces = {}
-        for index, mode in enumerate(["dense-replay", "ppo-ttt", "frozen"]):
+        for index, mode in enumerate(modes):
             chosen = [
                 r
                 for r in runs

@@ -82,7 +82,7 @@
 
 ## 实验结果
 
-[基线成绩与原始数据](results/v2/README.zh-CN.md) · [复现方法](experiments/v2/) · [论文对照表](results/additional-measurements.md) · [PushT 异常诊断](results/pusht-diagnostics/)
+[**五种方法总表**](results/v2/benchmarks.zh-CN.md) · [基线实验分析](results/v2/README.zh-CN.md) · [复现方法](experiments/v2/) · [论文对照表](results/additional-measurements.md) · [PushT 异常诊断](results/pusht-diagnostics/)
 
 每种扰动都从同一份离线权重出发，**独立部署三次，每次 500 轮**。每隔 50 轮，用相同的 100 个留出起点评测一次。曲线阴影表示三次部署之间的一个样本标准差。
 

@@ -1,6 +1,6 @@
 # JEPA-TTT · 基线与消融结果
 
-[English](README.md) · **简体中文** · [实验运行方法](../../experiments/v2/) · [原始记录](records/) · [汇总表](tables/)
+[English](README.md) · **简体中文** · [五种方法总表](benchmarks.zh-CN.md) · [实验运行方法](../../experiments/v2/) · [原始记录](records/) · [汇总表](tables/)
 
 这里按三次独立部署汇总。文中的数值来自本仓库实际运行的实验。[论文表 4](https://arxiv.org/html/2610.00722v2#S10)和[复现对照表](../additional-measurements.md)提供参考。部分方法已有运行代码，完整结果仍在补充。
 
@@ -12,6 +12,7 @@
 |---|---|---:|---:|---:|---:|
 | 网格旋转 | [冻结 JEPA](../two-room-grid/frozen/) | 0.170 | 0.170 | 0.170 | 1.0% |
 | 网格旋转 | [PPO-TTT](records/formal-ppo/two/grid/) | 0.238 ± 0.094 | 0.198 | 0.194 | 0.0% |
+| 网格旋转 | [FOWM](records/formal-fowm/two/grid/fowm/) | 0.598 ± 0.057 | 0.397 | 0.598 | 42.0% |
 | 网格旋转 | [JEPA-TTT](../two-room-grid/) | **0.737 ± 0.007** | **0.648** | **0.718** | **70.7%** |
 | 空间波动 | [冻结 JEPA](../two-room-wave/frozen/) | 0.444 | 0.444 | 0.444 | 5.0% |
 | 空间波动 | [PPO-TTT](records/formal-ppo/two/wave/) | **0.756 ± 0.015** | 0.561 | 0.510 | 30.0% |
@@ -22,6 +23,8 @@
 空间波动下，PPO-TTT 在第 300 轮达到最高均分。三次部署到第 500 轮时，命中率分别为 10%、80% 和 0%。JEPA-TTT 最终平均高出 43 个百分点。按起点配对，先对三次部署取平均，再重采样起点，得到的 [95% 区间](tables/paired-deltas.csv)为 36.0 到 49.7 个百分点。它反映固定权重下起点间的波动，无法覆盖重新训练的全部不确定性。
 
 PPO-TTT 使用真实环境奖励学习策略。JEPA-TTT 用图像和动作的预测误差更新预测器，奖励头固定。[逐轮 AdaJEPA](../additional/episodic-baseline/) 在每次试验前恢复离线权重，每个种子单独测试 100 次。网格旋转平均得分 0.212，空间波动 0.426。
+
+[FOWM](tables/formal-fowm.csv) 也使用真实奖励。在网格旋转实验里，FOWM 与 JEPA-TTT 每次部署都更新世界模型 250 次，每批样本 64 条。FOWM 还会训练策略和价值函数。JEPA-TTT 的最终得分平均高出 0.119，按起点配对的区间为 [0.092, 0.147]。
 
 ## 经验回放是否总有帮助？
 
@@ -57,11 +60,12 @@ PPO 主实验按独立验证集选择预训练权重。[固定步数实验](tabl
 
 ## 重新计算
 
-从仓库根目录运行。前两条只需 Python 3.11 标准库，配对区间计算另需 NumPy。
+从仓库根目录运行。前三条只需 Python 3.11 标准库，配对区间计算另需 NumPy。
 
 ```bash
 python scripts/audit_v2.py --inputs results/v2/records --output runs/tables
 python scripts/plot_v2.py --tables runs/tables --output runs/figures
+python scripts/benchmark_index.py --tables runs/tables --output runs/index
 python scripts/paired_intervals.py --inputs results/v2/records --out runs/tables/paired-deltas.csv
 ```
 

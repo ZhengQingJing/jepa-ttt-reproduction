@@ -1,0 +1,2 @@
+task,shift,method,n,seeds,episodes,updates_mean,initial,best,best_sd,best_episode,auc,auc_sd,final,hit_final,peak_hit,peak_hit_episode
+two,grid,fowm,3,"0,1,2",500,250,0.18034518781944503,0.5984151945122417,0.05746642993583269,500,0.39736256592524444,0.033955196327042046,0.5984151945122417,0.42,0.42,500

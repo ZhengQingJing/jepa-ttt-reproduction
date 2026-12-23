@@ -1,0 +1,65 @@
+# Planning under eight dynamics shifts
+
+[简体中文](benchmarks.zh-CN.md) · [Method notes](README.md) · [Raw records](records/)
+
+All values are measured in this reproduction. A dash means the public records do not yet contain three completed runs for that comparison. The frozen reference is evaluated once. The [paper](https://arxiv.org/html/2610.00722v2#S10) reports a separate set of experiments.
+
+Use the same 100 evaluation starts at every checkpoint. PPO-TTT and FOWM receive true rewards. The goal-image-free AdaJEPA comparison restarts from source weights for each of 100 trials per run. Its episode average appears in both score tables. PushT uses peak coverage and the other tasks use terminal scores.
+
+## Best mean score after deployment
+
+For each adaptive method, take the maximum of the mean curve at episodes 50–500. Its initial score is excluded. Click a number for the corresponding evaluations.
+
+| Task | Frozen JEPA | PPO-TTT | AdaJEPA | FOWM | JEPA-TTT |
+|---|---:|---:|---:|---:|---:|
+| Two-Room · Grid rotation | [0.170](../two-room-grid/) | [0.238](records/formal-ppo/two/grid/) | [0.212](../additional/episodic-baseline/grid/trainable/) | [0.598](records/formal-fowm/two/grid/fowm/) | [0.737](../two-room-grid/) |
+| Two-Room · Spatial wave | [0.444](../two-room-wave/) | [0.756](records/formal-ppo/two/wave/) | [0.426](../additional/episodic-baseline/wave/trainable/) | — | [0.736](../two-room-wave/) |
+| Reacher · Joint phase | [0.235](../additional/reacher/joint-phase/) | — | — | — | [0.635](../additional/reacher/joint-phase/) |
+| Reacher · Harmonic | [0.190](../additional/reacher/harmonic/) | — | — | — | [0.741](../additional/reacher/harmonic/) |
+| Cube · Quadratic | [0.206](../additional/cube/quadratic/) | [0.408](records/formal-ppo/cube/quadratic/) | — | — | [0.641](../additional/cube/quadratic/) |
+| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.556](records/formal-ppo/cube/delayed/) | — | — | [0.645](../additional/cube/delayed/) |
+| PushT · Action rotation | [0.075](../additional/pusht/action/) | [0.082](records/formal-ppo/pusht/action/) | — | — | [0.084](../additional/pusht/action/) |
+| PushT · Contact rotation | [0.135](../additional/pusht/contact/) | [0.084](records/formal-ppo/pusht/contact/) | — | — | [0.577](../additional/pusht/contact/) |
+
+## Normalized score AUC
+
+| Task | Frozen JEPA | PPO-TTT | AdaJEPA | FOWM | JEPA-TTT |
+|---|---:|---:|---:|---:|---:|
+| Two-Room · Grid rotation | [0.170](../two-room-grid/) | [0.198](records/formal-ppo/two/grid/) | [0.212](../additional/episodic-baseline/grid/trainable/) | [0.397](records/formal-fowm/two/grid/fowm/) | [0.648](../two-room-grid/) |
+| Two-Room · Spatial wave | [0.444](../two-room-wave/) | [0.561](records/formal-ppo/two/wave/) | [0.426](../additional/episodic-baseline/wave/trainable/) | — | [0.596](../two-room-wave/) |
+| Reacher · Joint phase | [0.235](../additional/reacher/joint-phase/) | — | — | — | [0.379](../additional/reacher/joint-phase/) |
+| Reacher · Harmonic | [0.190](../additional/reacher/harmonic/) | — | — | — | [0.431](../additional/reacher/harmonic/) |
+| Cube · Quadratic | [0.206](../additional/cube/quadratic/) | [0.279](records/formal-ppo/cube/quadratic/) | — | — | [0.522](../additional/cube/quadratic/) |
+| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.307](records/formal-ppo/cube/delayed/) | — | — | [0.468](../additional/cube/delayed/) |
+| PushT · Action rotation | [0.075](../additional/pusht/action/) | [0.079](records/formal-ppo/pusht/action/) | — | — | [0.080](../additional/pusht/action/) |
+| PushT · Contact rotation | [0.135](../additional/pusht/contact/) | [0.081](records/formal-ppo/pusht/contact/) | — | — | [0.538](../additional/pusht/contact/) |
+
+## Score at episode 500
+
+The two endpoint tables exclude episodic AdaJEPA, which has no episode-500 checkpoint. Frozen JEPA supplies the fixed reference.
+
+| Task | Frozen JEPA | PPO-TTT | FOWM | JEPA-TTT |
+|---|---:|---:|---:|---:|
+| Two-Room · Grid rotation | [0.170](../two-room-grid/) | [0.194](records/formal-ppo/two/grid/) | [0.598](records/formal-fowm/two/grid/fowm/) | [0.718](../two-room-grid/) |
+| Two-Room · Spatial wave | [0.444](../two-room-wave/) | [0.510](records/formal-ppo/two/wave/) | — | [0.736](../two-room-wave/) |
+| Reacher · Joint phase | [0.235](../additional/reacher/joint-phase/) | — | — | [0.635](../additional/reacher/joint-phase/) |
+| Reacher · Harmonic | [0.190](../additional/reacher/harmonic/) | — | — | [0.741](../additional/reacher/harmonic/) |
+| Cube · Quadratic | [0.206](../additional/cube/quadratic/) | [0.305](records/formal-ppo/cube/quadratic/) | — | [0.640](../additional/cube/quadratic/) |
+| Cube · Delayed | [0.057](../additional/cube/delayed/) | [0.556](records/formal-ppo/cube/delayed/) | — | [0.645](../additional/cube/delayed/) |
+| PushT · Action rotation | [0.075](../additional/pusht/action/) | [0.078](records/formal-ppo/pusht/action/) | — | [0.082](../additional/pusht/action/) |
+| PushT · Contact rotation | [0.135](../additional/pusht/contact/) | [0.084](records/formal-ppo/pusht/contact/) | — | [0.571](../additional/pusht/contact/) |
+
+## Goal hits at episode 500
+
+| Task | Frozen JEPA | PPO-TTT | FOWM | JEPA-TTT |
+|---|---:|---:|---:|---:|
+| Two-Room · Grid rotation | [1.0%](../two-room-grid/) | [0.0%](records/formal-ppo/two/grid/) | [42.0%](records/formal-fowm/two/grid/fowm/) | [70.7%](../two-room-grid/) |
+| Two-Room · Spatial wave | [5.0%](../two-room-wave/) | [30.0%](records/formal-ppo/two/wave/) | — | [73.0%](../two-room-wave/) |
+| Reacher · Joint phase | [21.0%](../additional/reacher/joint-phase/) | — | — | [25.0%](../additional/reacher/joint-phase/) |
+| Reacher · Harmonic | [15.0%](../additional/reacher/harmonic/) | — | — | [30.7%](../additional/reacher/harmonic/) |
+| Cube · Quadratic | [26.0%](../additional/cube/quadratic/) | [34.0%](records/formal-ppo/cube/quadratic/) | — | [98.3%](../additional/cube/quadratic/) |
+| Cube · Delayed | [0.0%](../additional/cube/delayed/) | [70.3%](records/formal-ppo/cube/delayed/) | — | [100.0%](../additional/cube/delayed/) |
+| PushT · Action rotation | [0.0%](../additional/pusht/action/) | [0.0%](records/formal-ppo/pusht/action/) | — | [0.0%](../additional/pusht/action/) |
+| PushT · Contact rotation | [0.0%](../additional/pusht/contact/) | [0.0%](records/formal-ppo/pusht/contact/) | — | [0.7%](../additional/pusht/contact/) |
+
+The [tables](tables/) give sample standard deviations and selected checkpoints. The fixed-step PPO sensitivity study and the bounded-target intervention are reported separately in [the companion notes](README.md).
