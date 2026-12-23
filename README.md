@@ -2,6 +2,13 @@
   <strong>English</strong> &nbsp; / &nbsp; <a href="README.zh-CN.md">简体中文</a>
 </p>
 
+<h1 align="center">JEPA-TTT · Independent Reproduction</h1>
+
+<p align="center">
+  <strong>Independent reproduction by <a href="https://github.com/ZhengQingJing">@ZhengQingJing</a></strong><br>
+  Original paper and method by <a href="https://arxiv.org/abs/2610.00722v2">Zheyuan Zhang et al.</a> &nbsp;·&nbsp; <a href="https://jepa-ttt.github.io/">Authors’ project page</a>
+</p>
+
 <p align="center">
   <a href="https://raw.githubusercontent.com/ZhengQingJing/jepa-ttt-reproduction/main/docs/media/jepa-ttt-demo.mp4"><picture><source media="(max-width: 920px)" srcset="docs/media/two-room-compact.webp"><img src="docs/media/two-room.webp" width="100%" alt="JEPA-TTT reproduction. Under grid rotation the frozen planner stalls at the wall. The adapted planner reaches the goal at step 46."></picture></a>
 </p>
@@ -13,11 +20,11 @@
   <a href="#reproduce"><img src="docs/media/nav/quick-en.png" width="146" alt="Quick start"></a>
 </p>
 
-# JEPA-TTT · Learning new dynamics
+## Learning new dynamics
 
 In **Two-Room**, the same command sends the agent in different directions depending on its position. The frozen planner stalls at the wall. From the same start, the adapted planner crosses the doorway at step 32 and reaches the goal at step 46.
 
-This independent reproduction of [JEPA-TTT](https://arxiv.org/abs/2610.00722) tests whether a visual world model can learn new dynamics from its own actions. With the **same visual encoder, reward head and planner**, the goal-hit rate under grid rotation rises from **1.0% to 70.7%** after 500 deployment episodes, averaged over three runs on 100 held-out starts.
+Can a visual world model learn new dynamics from its own actions? With the **same visual encoder, reward head and planner**, the goal-hit rate under grid rotation rises from **1.0% to 70.7%** after 500 deployment episodes, averaged over three runs on 100 held-out starts.
 
 [Replays](#replays) · [Results](#results) · [Reproduce](#reproduce) · [How it works](#how-it-works)
 
@@ -271,6 +278,10 @@ python src/stream_controls.py --shift grid --mode sparse --seed 0
 
 ## Credits and license
 
-This is an independent implementation of [*JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts*](https://arxiv.org/abs/2610.00722) by Zheyuan Zhang et al. [Authors’ project page](https://jepa-ttt.github.io/)
+[**@ZhengQingJing**](https://github.com/ZhengQingJing) independently reproduced the experiments in this repository, including the implementation, baseline comparisons, simulator diagnostics, model training and visualizations. If you use these artifacts, please cite [this reproduction](CITATION.cff) alongside the original paper.
 
-Built on [LeWorldModel](https://github.com/lucas-maes/le-wm) and [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel). [Pinned revisions](scripts/setup_upstream.py) · [MIT license](LICENSE) · [Upstream notices](licenses/)
+**Original research.** Zheyuan Zhang, Suyu Ye, Nakul Agarwal, Hossein Nourkhiz Mahjoub, Ehsan Moradi Pari, Daniel Khashabi, Tianmin Shu, and Vaishnav Tadiparthi introduced the method in [*JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts*](https://arxiv.org/abs/2610.00722). [Authors’ project page](https://jepa-ttt.github.io/)
+
+**Upstream projects.** The reproduction builds on [LeWorldModel](https://github.com/lucas-maes/le-wm) and [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel). The baseline experiments use the [official FOWM implementation](https://github.com/yunhaif/fowm) and follow the paper’s adaptation of [AdaJEPA](https://github.com/agentic-learning-ai-lab/adajepa).
+
+[Pinned revisions](scripts/setup_upstream.py) · [MIT license](LICENSE) · [Upstream notices](licenses/)

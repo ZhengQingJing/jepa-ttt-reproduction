@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please credit @ZhengQingJing for this independent reproduction and cite the original JEPA-TTT paper by Zheyuan Zhang et al. (arXiv 2610.00722) for the method."
+type: software
+title: "JEPA-TTT · Independent Reproduction"
+authors:
+  - name: "@ZhengQingJing"
+    website: "https://github.com/ZhengQingJing"
+repository-code: "https://github.com/ZhengQingJing/jepa-ttt-reproduction"
+url: "https://github.com/ZhengQingJing/jepa-ttt-reproduction"
+license: MIT

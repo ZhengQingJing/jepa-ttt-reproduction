@@ -2,6 +2,13 @@
   <a href="README.md">English</a> &nbsp; / &nbsp; <strong>简体中文</strong>
 </p>
 
+<h1 align="center">JEPA-TTT · 独立复现</h1>
+
+<p align="center">
+  <strong>本仓库是 <a href="https://github.com/ZhengQingJing">@ZhengQingJing</a> 的独立复现工作。</strong><br>
+  原论文与方法由 <a href="https://arxiv.org/abs/2610.00722v2">Zheyuan Zhang 等人</a>提出 &nbsp;·&nbsp; <a href="https://jepa-ttt.github.io/">原作者项目主页</a>
+</p>
+
 <p align="center">
   <a href="https://raw.githubusercontent.com/ZhengQingJing/jepa-ttt-reproduction/main/docs/media/jepa-ttt-demo.mp4"><picture><source media="(max-width: 920px)" srcset="docs/media/two-room-compact.webp"><img src="docs/media/two-room.webp" width="100%" alt="JEPA-TTT 独立复现。Two-Room 网格旋转下，冻结模型停在墙边，适应后的模型在第 46 步进入目标圈。"></picture></a>
 </p>
@@ -13,11 +20,11 @@
   <a href="#复现"><img src="docs/media/nav/quick-zh.png" width="146" alt="快速复现"></a>
 </p>
 
-# JEPA-TTT · 边走边学新的运动规律
+## 边走边学新的运动规律
 
 在 **Two-Room** 中，小球所处的位置决定了动作会偏转多少。上图两边从同一点出发。冻结模型一直顶着墙走，适应后的模型在第 32 步穿过门，第 46 步进入目标圈。
 
-这是 [JEPA-TTT](https://arxiv.org/abs/2610.00722) 的独立复现。我们想看世界模型能否通过自己发出的动作和实际看到的画面，学会新的运动规律。**视觉编码器、奖励头和规划器都保持不变**。在网格旋转实验中，经过 500 轮部署，100 个留出起点上的平均命中率从 **1.0% 提升到 70.7%**，结果取三次独立部署的均值。
+世界模型能否通过自己发出的动作和实际看到的画面，学会新的运动规律？在网格旋转实验中，**视觉编码器、奖励头和规划器都保持不变**。经过 500 轮部署，100 个留出起点上的平均命中率从 **1.0% 提升到 70.7%**，结果取三次独立部署的均值。
 
 [实验回放](#实验回放) · [实验结果](#实验结果) · [复现](#复现) · [模型如何适应](#模型如何适应)
 
@@ -271,6 +278,10 @@ python src/stream_controls.py --shift grid --mode sparse --seed 0
 
 ## 论文与许可
 
-本仓库独立复现了 Zheyuan Zhang 等人的论文 [*JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts*](https://arxiv.org/abs/2610.00722)。[原作者项目主页](https://jepa-ttt.github.io/)
+**独立复现作者**为 [@ZhengQingJing](https://github.com/ZhengQingJing)。本次工作包括代码实现、基线对比、模拟器诊断、模型训练和实验可视化。使用这些成果时，请同时注明[本仓库](https://github.com/ZhengQingJing/jepa-ttt-reproduction)和原论文。[复现工作引用信息](CITATION.cff)
 
-模型和仿真环境基于 [LeWorldModel](https://github.com/lucas-maes/le-wm) 与 [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel)。[锁定的上游版本](scripts/setup_upstream.py) · [MIT 许可](LICENSE) · [上游项目许可](licenses/)
+**原论文** [*JEPA-TTT: Persistent Test-Time Training of Latent World Models for Planning under Dynamics Shifts*](https://arxiv.org/abs/2610.00722) 的作者为 Zheyuan Zhang、Suyu Ye、Nakul Agarwal、Hossein Nourkhiz Mahjoub、Ehsan Moradi Pari、Daniel Khashabi、Tianmin Shu、Vaishnav Tadiparthi。[原作者项目主页](https://jepa-ttt.github.io/)
+
+**上游项目**包括 [LeWorldModel](https://github.com/lucas-maes/le-wm) 和 [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel)。基线实验使用 [FOWM 官方实现](https://github.com/yunhaif/fowm)，并按论文设定复现 [AdaJEPA](https://github.com/agentic-learning-ai-lab/adajepa) 对照。
+
+[锁定的上游版本](scripts/setup_upstream.py) · [MIT 许可](LICENSE) · [上游项目许可](licenses/)
