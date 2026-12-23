@@ -143,7 +143,7 @@ Reacher 关节相位实验中，**100 个起点有 86 个的平均分提高了**
 
 ### 用 CPU 核验已发布的数据
 
-只需 Python 3.11 和标准库，就能用仓库中的评测记录重新计算指标。
+Two-Room 原始实验只需 Python 3.11 和标准库。要同时复算[新增基线的中英表格与图](results/v2/README.zh-CN.md)，安装 NumPy 1.26.4 后，在仓库根目录运行 `python3.11 scripts/rebuild_v2.py --verify`。
 
 ```bash
 git clone https://github.com/ZhengQingJing/jepa-ttt-reproduction.git
@@ -170,7 +170,18 @@ python -m pip install -r requirements.txt
 python scripts/setup_upstream.py
 ```
 
-下载脚本会根据 [SHA-256 清单](assets.sha256)校验 [v1.0.0 的世界模型、奖励头和轨迹数据](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.0.0)。两条复现命令各自运行一组冻结基线和三次独立部署。
+**直接评估已适应的模型。** 下载[初始世界模型和奖励头](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.0.0)及[第 500 轮的六份预测器](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.2.0)。脚本自动校验文件摘要，随后可用 CPU 核对全部权重，再用 GPU 复测前 4 个起点。
+
+```bash
+python scripts/download_assets.py
+python scripts/two_predictors.py
+python experiments/v2/replay_two.py --check-only
+python experiments/v2/replay_two.py --shift grid --run 0 --starts 4
+```
+
+改为 `--shift wave` 可测空间波动。省略 `--starts` 即评测全部 100 个起点。加载时只替换动作编码器、预测器和预测投影层，视觉编码器和奖励头沿用初始权重。
+
+**重新跑学习曲线。** 下面两条复现命令各自运行一组冻结基线和三次独立部署。
 
 ```bash
 python scripts/download_assets.py

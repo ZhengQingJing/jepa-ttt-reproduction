@@ -143,7 +143,7 @@ The [arm comparisons](results/additional-measurements.md) show why the full curv
 
 ### Check the saved results on CPU
 
-Python 3.11 and the standard library are enough to recompute the published metrics from the checked-in records.
+The original Two-Room check only needs Python 3.11 and its standard library. To regenerate and verify the [baseline tables and figures](results/v2/), install NumPy 1.26.4 and run `python3.11 scripts/rebuild_v2.py --verify` after cloning.
 
 ```bash
 git clone https://github.com/ZhengQingJing/jepa-ttt-reproduction.git
@@ -170,7 +170,18 @@ python -m pip install -r requirements.txt
 python scripts/setup_upstream.py
 ```
 
-The downloader checks the [v1.0.0 world model, reward head and trajectories](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.0.0) against the [SHA-256 manifest](assets.sha256). Each `reproduce.py` command runs a frozen baseline and three deployments for its shift.
+**Evaluate a trained predictor in a few steps.** Download the [source model and reward head](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.0.0) and the [six episode-500 predictors](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.2.0). The downloaders check file digests. Verify all six on CPU, then replay the first four evaluation starts on the GPU.
+
+```bash
+python scripts/download_assets.py
+python scripts/two_predictors.py
+python experiments/v2/replay_two.py --check-only
+python experiments/v2/replay_two.py --shift grid --run 0 --starts 4
+```
+
+Use `--shift wave` for the spatial wave. Omit `--starts` to evaluate all 100 starts. Only the action encoder, predictor and prediction projection are replaced. The source visual encoder and reward head stay fixed.
+
+**Reproduce the learning curves.** Each command below runs a frozen baseline and three fresh deployments for one shift.
 
 ```bash
 python scripts/download_assets.py
