@@ -110,8 +110,10 @@
 <text x="1142" y="444" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.350</text>
 <polyline points="649.00,460.40 678.70,468.30 708.40,460.26 738.10,455.75 767.80,434.31 797.50,438.84 827.20,450.31 856.90,466.67 886.60,463.31 916.30,466.28 946.00,461.28" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="946.0" cy="461.28030580502025" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
-<text x="976" y="411" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
-<text x="1142" y="411" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="411" font-size="16" fill="#1b6caa" font-weight="650" text-anchor="start">FOWM</text>
+<text x="1142" y="411" font-size="17" fill="#1b6caa" font-weight="700" text-anchor="end">0.321</text>
+<polyline points="649.00,475.29 678.70,461.08 708.40,454.57 738.10,460.58 767.80,459.82 797.50,464.07 827.20,464.95 856.90,458.62 886.60,454.52 916.30,460.17 946.00,452.96" fill="none" stroke="#1b6caa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="452.95865380630164" r="4.0" fill="#1b6caa" stroke="white" stroke-width="1"/>
 <text x="976" y="378" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
 <text x="1142" y="378" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.431</text>
 <polyline points="649.00,477.33 678.70,473.38 708.40,474.34 738.10,464.63 767.80,452.24 797.50,448.61 827.20,447.04 856.90,427.17 886.60,418.82 916.30,411.42 946.00,405.72" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -195,8 +197,10 @@
 <text x="562" y="936" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.079</text>
 <polyline points="69.00,983.25 98.70,984.04 128.40,983.77 158.10,983.74 187.80,983.74 217.50,984.05 247.20,983.68 276.90,983.70 306.60,983.32 336.30,983.44 366.00,983.88" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="366.0" cy="983.8814926164281" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
-<text x="396" y="903" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
-<text x="562" y="903" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="396" y="903" font-size="16" fill="#1b6caa" font-weight="650" text-anchor="start">FOWM</text>
+<text x="562" y="903" font-size="17" fill="#1b6caa" font-weight="700" text-anchor="end">0.080</text>
+<polyline points="69.00,982.99 98.70,984.09 128.40,983.69 158.10,984.01 187.80,983.67 217.50,983.67 247.20,983.23 276.90,983.43 306.60,983.70 336.30,983.54 366.00,983.53" fill="none" stroke="#1b6caa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="983.5268095070751" r="4.0" fill="#1b6caa" stroke="white" stroke-width="1"/>
 <text x="396" y="870" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
 <text x="562" y="870" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.080</text>
 <polyline points="69.00,984.27 98.70,983.92 128.40,983.79 158.10,983.79 187.80,983.81 217.50,983.71 247.20,983.54 276.90,983.47 306.60,983.61 336.30,983.07 366.00,983.32" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -222,8 +226,10 @@
 <text x="1142" y="936" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.081</text>
 <polyline points="649.00,983.55 678.70,983.55 708.40,983.66 738.10,983.32 767.80,983.58 797.50,983.19 827.20,983.98 856.90,983.32 886.60,983.26 916.30,983.57 946.00,983.07" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="946.0" cy="983.0659551492339" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
-<text x="976" y="903" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
-<text x="1142" y="903" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="903" font-size="16" fill="#1b6caa" font-weight="650" text-anchor="start">FOWM</text>
+<text x="1142" y="903" font-size="17" fill="#1b6caa" font-weight="700" text-anchor="end">0.281</text>
+<polyline points="649.00,975.88 678.70,966.63 708.40,961.76 738.10,958.94 767.80,960.13 797.50,954.25 827.20,954.41 856.90,954.78 886.60,952.27 916.30,952.19 946.00,942.87" fill="none" stroke="#1b6caa" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="942.8714859668261" r="4.0" fill="#1b6caa" stroke="white" stroke-width="1"/>
 <text x="976" y="870" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
 <text x="1142" y="870" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.538</text>
 <polyline points="649.00,976.48 678.70,928.94 708.40,920.71 738.10,919.99 767.80,919.02 797.50,922.63 827.20,919.17 856.90,920.92 886.60,921.46 916.30,920.14 946.00,919.76" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -231,6 +237,6 @@
 <text x="976" y="1002" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
 <text x="1142" y="1002" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.159</text>
 <text x="29" y="1068" font-size="17" fill="#314e63" font-weight="600" text-anchor="start">实线为三次部署的平均分，虚线为冻结得分。各面板右侧列出归一化 AUC。</text>
-<text x="29" y="1095" font-size="17" fill="#314e63" font-weight="500" text-anchor="start">逐轮 AdaJEPA 每次试验都重置参数，只在右侧列出平均分。表中横线表示该组尚未收齐三次运行。</text>
+<text x="29" y="1095" font-size="17" fill="#314e63" font-weight="500" text-anchor="start">逐轮 AdaJEPA 每次试验都重置参数，只在右侧列出平均分。</text>
 </g>
 </svg>

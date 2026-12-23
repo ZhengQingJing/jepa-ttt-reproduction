@@ -53,17 +53,17 @@ def ppo_identity(folder, task, shift):
     return steps.pop(), records[0]["initial_sha"]
 
 
-def old_pool(inputs, seed):
+def old_pool(inputs, seed, shift="grid"):
     """Check a long selector against every return on the exact older plan bank."""
     from plan_panel import metrics
     import numpy as np
 
-    folder = inputs / "rank/two/grid" / f"run{seed}"
+    folder = inputs / f"rank/two/{shift}" / f"run{seed}"
     b = json.loads((folder / "ranking.json").read_text())
-    d = json.loads((inputs / f"diagnostics/rescore-grid-{seed}.json").read_text())
+    d = json.loads((inputs / f"diagnostics/rescore-{shift}-{seed}.json").read_text())
     assert b["complete"] and d["training_episodes"] == 500
     assert d["proposal_source"] == b["config"] and b["config"]["trained_episodes"] == 16
-    assert (d["task"], d["shift"], d["seed"]) == ("two", "grid", seed)
+    assert (d["task"], d["shift"], d["seed"]) == ("two", shift, seed)
     assert len(b["states"]) == len(d["rows"]) == 32
     rows = []
     for state, item in zip(b["states"], d["rows"]):
@@ -88,14 +88,14 @@ def old_pool(inputs, seed):
     return rows
 
 
-def new_pool(inputs, seed):
+def new_pool(inputs, seed, shift="grid"):
     """Regeneration changes the proposals but must preserve states and the random subset."""
     from plan_panel import ORDER, check_block
     from audit_rankings import audit
     import numpy as np
 
-    folder = inputs / "formal-rank/two/grid" / f"run{seed}"
-    older = inputs / "rank/two/grid" / f"run{seed}"
+    folder = inputs / f"formal-rank/two/{shift}" / f"run{seed}"
+    older = inputs / f"rank/two/{shift}" / f"run{seed}"
     r = json.loads((folder / "ranking.json").read_text())
     a = json.loads((older / "ranking.json").read_text())
     assert r["complete"] and a["complete"] and r["config"]["order"] == ORDER
@@ -112,26 +112,30 @@ def new_pool(inputs, seed):
     return {item["model"]: item for item in summaries}
 
 
-def long_table(args, zh):
-    if not all((args.inputs / f"diagnostics/rescore-grid-{n}.json").is_file() for n in range(3)):
+def long_table(args, zh, shift):
+    if not all((args.inputs / f"diagnostics/rescore-{shift}-{n}.json").is_file() for n in range(3)):
         return []
     from statistics import mean
     from plan_panel import ORDER
 
     tr = lambda en, cn: cn if zh else en
-    groups = [old_pool(args.inputs, n) for n in range(3)]
+    groups = [old_pool(args.inputs, n, shift) for n in range(3)]
     common = set.intersection(*(set(group[0]) for group in groups))
     assert {"dense-replay", "frozen"} <= common
     labels = {"frozen": tr("Frozen JEPA", "冻结 JEPA"), **{k: tr(en, cn) for k, en, cn in CONTROLS}}
     intervals = {
         r["contrast"]: r
         for r in read(args.tables / "paired-deltas.csv")
-        if r["task"] == "two" and r["shift"] == "grid" and r["metric"] == "selected_return"
+        if r["task"] == "two" and r["shift"] == shift and r["metric"] == "selected_return"
     }
     rows = [
         tr(
-            "## Grid rotation · judge the same plans after 500 episodes",
-            "## 网格旋转 · 学习 500 轮后，谁更会挑选方案？",
+            "## "
+            + ("Grid rotation" if shift == "grid" else "Spatial wave")
+            + " · judge the same plans after 500 episodes",
+            "## "
+            + ("网格旋转" if shift == "grid" else "空间波动")
+            + " · 学习 500 轮后，谁更会挑选方案？",
         ),
         "",
         tr(
@@ -173,8 +177,10 @@ def long_table(args, zh):
         ),
         "",
     ]
-    if all((args.inputs / f"formal-rank/two/grid/run{n}/ranking.json").is_file() for n in range(3)):
-        pools = [new_pool(args.inputs, n) for n in range(3)]
+    if all(
+        (args.inputs / f"formal-rank/two/{shift}/run{n}/ranking.json").is_file() for n in range(3)
+    ):
+        pools = [new_pool(args.inputs, n, shift) for n in range(3)]
         rows += [
             tr(
                 "### Regenerate the plans with 500-episode checkpoints",
@@ -182,8 +188,8 @@ def long_table(args, zh):
             ),
             "",
             tr(
-                "We also rerun the full candidate protocol on grid rotation. Six adapted models and frozen JEPA generate one proposal each. The nine random sequences and the RGB context are identical to the earlier experiment. Own measures each planner’s proposal, and selected measures the choice from all 16. Changing the proposal pool also changes the best attainable return. Compare models within a table.",
-                "这一组仅测网格旋转。六个已适应的模型和冻结 JEPA 各生成一个候选，另九个随机方案和三帧图像上下文与上表相同。自身提案是该模型提出的方案，选中回报是它从全部 16 个候选中选出的方案的实际表现。候选集合变化会改变可取得的最高回报，适合做表内比较。",
+                "We also rerun the full candidate protocol on this shift. Six adapted models and frozen JEPA generate one proposal each. The nine random sequences and the RGB context are identical to the earlier experiment. Own measures each planner’s proposal, and selected measures the choice from all 16. Changing the proposal pool also changes the best attainable return. Compare models within a table.",
+                "六个已适应的模型和冻结 JEPA 各生成一个候选，另九个随机方案和三帧图像上下文与上表相同。自身提案是该模型提出的方案，选中回报是它从全部 16 个候选中选出的方案的实际表现。候选集合变化会改变可取得的最高回报，适合做表内比较。",
             ),
             "",
             tr(
@@ -198,13 +204,13 @@ def long_table(args, zh):
                 for field in ["accuracy", "own", "chosen", "regret", "head_mse"]
             ]
             rows.append(
-                f"| [{labels[m]}](records/formal-rank/two/grid/) | {vals[0]:.1%} | {vals[1]:.3f} | {vals[2]:.3f} | {vals[3]:.3f} | {vals[4]:.6f} |"
+                f"| [{labels[m]}](records/formal-rank/two/{shift}/) | {vals[0]:.1%} | {vals[1]:.3f} | {vals[2]:.3f} | {vals[3]:.3f} | {vals[4]:.6f} |"
             )
         rows += [
             "",
             tr(
-                "[Per-seed table](tables/formal-ranking.csv). This comparison covers one of the paper’s eight shifts.",
-                "[分种子统计](tables/formal-ranking.csv)。本表覆盖论文八种扰动中的一种。",
+                "[Per-seed table](tables/formal-ranking.csv). Each table covers this shift only.",
+                "[分种子统计](tables/formal-ranking.csv)。本表只列出这一种扰动的结果。",
             ),
             "",
         ]
@@ -332,7 +338,8 @@ def make(args, zh):
             "只列出至少有一种完整对照的扰动。保留与重置这组实验每批使用轮内的 8 个样本。跨轮保留的 AdaJEPA 每执行一个完整动作块就更新一次。数据见[原有实验](tables/archive.csv)及[新增记录](tables/formal.csv)。",
         ),
         "",
-        *long_table(args, zh),
+        *long_table(args, zh, "grid"),
+        *long_table(args, zh, "wave"),
         *boundary_test(args, zh),
         tr("## Should AdaJEPA update the visual projection?", "## AdaJEPA 要不要更新视觉投影层？"),
         "",

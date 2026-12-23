@@ -8,6 +8,8 @@ All 32 combinations in [Table 4](https://arxiv.org/html/2610.00722v2#S10) are re
 
 [Compare 500-episode update rules, AdaJEPA projection choices and PPO source checkpoint selection](controls.md).
 
+**With FOWM included**, all five methods have results on eight shifts. JEPA-TTT leads by mean peak score on seven shifts and by AUC on five. Averaging each shift equally gives FOWM a mean peak of 0.460 and an AUC of 0.360. On PushT action rotation, FOWM’s AUC was only 0.00016 higher than JEPA-TTT’s. The paired 95% interval includes zero, and both methods had zero final hits. On joint phase, FOWM and JEPA-TTT also had close AUCs (0.383 and 0.379) despite different endpoint scores (0.413 and 0.635).
+
 ### Three complementary checks
 
 | Question | Comparison | Outcome |
@@ -69,6 +71,8 @@ At episode 500 on Cube quadratic coupling, JEPA-TTT scored **0.056 higher than F
 | Dense replay | 250 | **0.648** | 0.596 |
 
 Matching the update budget improved both sparse-stream results. Switching from a dense stream to random replay improved grid AUC in all three runs and reduced wave AUC in all three. The separate [matched persistence study](../persistence/) found gains on both shifts when carrying weights and optimizer state across episodes. That study uses 2,000 updates in both arms. [Streaming records](../additional/stream-controls/) · [Per-run curves](tables/archive-runs.json)
+
+**Sparse versus dense replay.** On spatial wave, each method made 250 updates per run. The [sparse replay variant](records/formal/two/wave/sparse-replay/) finished at 0.734 and dense replay at 0.736. Their final-score difference of +0.002 has a paired 95% interval of [−0.008, +0.011]. Dense replay reached the goal more often (73% versus 65%), while sparse replay had a higher AUC (0.607 versus 0.596). The conclusion depends on whether the priority is strict success at the endpoint or average performance over time.
 
 ## PushT boundary test
 

@@ -173,8 +173,8 @@ def index(tables, zh):
         ),
         "",
         tr(
-            "All values are measured in this reproduction. A dash means the public records do not yet contain three completed runs for that comparison. The frozen reference is evaluated once. The [paper](https://arxiv.org/html/2610.00722v2#S10) reports a separate set of experiments.",
-            "下列均为本仓库的实测值。破折号表示公开数据中尚未收齐对应实验的三个种子，冻结基线只评估一次。[原论文](https://arxiv.org/html/2610.00722v2#S10)的结果另列。",
+            "Independent reproduction by [@ZhengQingJing](https://github.com/ZhengQingJing). The four methods in [Table 4](https://arxiv.org/html/2610.00722v2#S10) and FOWM from [Table 12](https://arxiv.org/html/2610.00722v2#S14.SS2) use measurements from this repository. The frozen reference is evaluated once. Each adaptive controller has three runs per shift.",
+            "本页为 [@ZhengQingJing](https://github.com/ZhengQingJing) 的独立复现结果。这里把[论文表 4](https://arxiv.org/html/2610.00722v2#S10)的四种方法和[表 12](https://arxiv.org/html/2610.00722v2#S14.SS2)的 FOWM 放在一起，全部使用本仓库实测值。每个扰动对冻结模型评测一次，各适应方法独立运行三次。",
         ),
         "",
         tr(
@@ -187,6 +187,47 @@ def index(tables, zh):
         "![Held-out scores](../../docs/media/v2-overview-" + ("zh" if zh else "en") + ".svg)",
         "",
     ]
+    if all((t, h, k) in cells for t, h, *_ in SHIFTS for k, _ in POLICIES):
+        lines += [
+            tr("## Averages across eight shifts", "## 八种扰动的平均表现"),
+            "",
+            tr(
+                "| Controller | Mean peak | Mean AUC | Highest peak | Highest AUC |",
+                "| 控制器 | 最高分均值 | AUC 均值 | 最高分排第一 | AUC 排第一 |",
+            ),
+            "|---|---:|---:|---:|---:|",
+        ]
+        for key, name in POLICIES:
+            means = []
+            counts = []
+            for field in ["best", "auc"]:
+                vals = [float(cells[t, h, key][0][field]) for t, h, *_ in SHIFTS]
+                means.append(f"{sum(vals) / len(vals):.3f}")
+                wins = sum(
+                    val == max(float(cells[t, h, k][0][field]) for k, _ in POLICIES)
+                    for val, (t, h, *_) in zip(vals, SHIFTS)
+                )
+                counts.append(f"{wins}/8")
+            lines.append("| " + " | ".join([name, *means, *counts]) + " |")
+        note = tr(
+            "All shifts count equally. Ranks compare unrounded means without significance testing.",
+            "每种扰动权重相同。排名按未舍入均值计算，不能据此判断统计显著性。",
+        )
+        for pair in read(tables / "paired-deltas.csv"):
+            if (pair["task"], pair["shift"], pair["contrast"], pair["metric"]) == (
+                "pusht",
+                "action",
+                "ttt-vs-fowm",
+                "auc",
+            ):
+                delta, lo, hi = [
+                    float(pair[k]) for k in ("mean_delta", "conditional_lo", "conditional_hi")
+                ]
+                note += tr(
+                    f" On PushT action rotation, the AUC difference between JEPA-TTT and FOWM is {delta:+.5f}, with a 95% paired interval of [{lo:+.5f}, {hi:+.5f}] over starts.",
+                    f"PushT 动作旋转下，JEPA-TTT 减去 FOWM 的 AUC 为 {delta:+.5f}，按起点配对的 95% 区间为 [{lo:+.5f}, {hi:+.5f}]。",
+                )
+        lines.extend(["", note, ""])
     for field, title in [
         ("best", tr("Best mean score after deployment", "部署后的最高平均分")),
         ("auc", tr("Normalized score AUC", "归一化得分 AUC")),
@@ -241,7 +282,8 @@ def index(tables, zh):
                     if key != "formal-ppo":
                         link += method + "/"
                 value = float(item[field])
-                val = f"{value:.1%}" if field == "hit_final" else f"{value:.3f}"
+                decimals = 4 if shift == "action" and field == "auc" else 3
+                val = f"{value:.1%}" if field == "hit_final" else f"{value:.{decimals}f}"
                 row.append(f"[{val}]({link})")
             lines.append("| " + " | ".join(row) + " |")
         lines.append("")

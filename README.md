@@ -91,7 +91,7 @@ We replayed the released arm commands in MuJoCo. The Cube display camera uses a 
 
 [**Compare five methods**](results/v2/benchmarks.md) · [Baseline analysis](results/v2/) · [Run the experiments](experiments/v2/) · [Paper comparisons](results/additional-measurements.md) · [PushT diagnosis](results/pusht-diagnostics/)
 
-All four methods in [Table 4](https://arxiv.org/html/2610.00722v2#S10) now have results for all eight shifts. JEPA-TTT had the highest mean peak score on seven shifts and the highest normalized AUC on seven. **The exceptions differ.** PPO-TTT reached a higher peak on Two-Room spatial wave and a higher AUC on Reacher joint phase. The PushT action-rotation AUC gap was only 0.0004. [See uncertainties and protocol differences](results/v2/).
+**Five methods, eight dynamics shifts.** Across the four methods in [Table 4](https://arxiv.org/html/2610.00722v2#S10), JEPA-TTT had the highest peak score on seven shifts and the highest normalized AUC on seven. Adding [FOWM from Table 12](https://arxiv.org/html/2610.00722v2#S14.SS2), the counts are **7/8 by peak score and 5/8 by AUC**. FOWM led on spatial wave. On PushT action rotation, its 0.00016 AUC lead over JEPA-TTT is within the variation across starts. [Compare all 40 results](results/v2/benchmarks.md).
 
 For JEPA-TTT we ran **three 500-episode deployments** per shift from one offline checkpoint. Every 50 episodes we evaluated on the same 100 held-out starts. The shaded regions show one sample standard deviation across deployment runs.
 

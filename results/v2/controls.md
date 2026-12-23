@@ -12,12 +12,14 @@ Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per chec
 |---|---|---:|---:|---:|---:|---:|
 | Two-Room · Grid rotation | JEPA-TTT | 250 | 0.737 ± 0.007 | 0.648 | 0.718 | 70.7% |
 | Two-Room · Grid rotation | Action encoder | 250 | 0.340 ± 0.141 | 0.229 | 0.340 | 9.7% |
+| Two-Room · Grid rotation | Action correction | 250 | 0.251 ± 0.029 | 0.188 | 0.251 | 7.3% |
 | Two-Room · Grid rotation | Sparse stream | 62 | 0.671 ± 0.005 | 0.558 | 0.651 | 55.0% |
 | Two-Room · Grid rotation | Matched sparse stream | 250 | 0.737 ± 0.005 | 0.635 | 0.723 | 74.0% |
 | Two-Room · Grid rotation | Dense stream | 250 | 0.739 ± 0.010 | 0.599 | 0.733 | 75.3% |
 | Two-Room · Grid rotation | Keep state | 2,000 | 0.731 ± 0.012 | 0.651 | 0.713 | 74.3% |
 | Two-Room · Grid rotation | Reset state | 2,000 | 0.176 ± 0.004 | 0.171 | 0.167 | 1.0% |
 | Two-Room · Spatial wave | JEPA-TTT | 250 | 0.736 ± 0.006 | 0.596 | 0.736 | 73.0% |
+| Two-Room · Spatial wave | Sparse replay | 250 | 0.734 ± 0.010 | 0.607 | 0.734 | 65.0% |
 | Two-Room · Spatial wave | Sparse stream | 62 | 0.656 ± 0.021 | 0.446 | 0.656 | 47.3% |
 | Two-Room · Spatial wave | Matched sparse stream | 250 | 0.732 ± 0.004 | 0.599 | 0.732 | 73.0% |
 | Two-Room · Spatial wave | Dense stream | 250 | 0.753 ± 0.006 | 0.659 | 0.753 | 77.3% |
@@ -35,6 +37,19 @@ Each model scores the same 16 candidates at each of 96 states. We reuse the [sho
 | Frozen JEPA | 67.3% | 0.657 | 0.318 | +0.283 [+0.232, +0.335] |
 | JEPA-TTT | 86.8% | 0.940 | 0.036 | — |
 | Action encoder | 68.5% | 0.751 | 0.225 | +0.189 [+0.139, +0.241] |
+| Action correction | 73.9% | 0.783 | 0.193 | +0.157 [+0.111, +0.208] |
+
+[Rescoring records](records/diagnostics/) · [Paired estimates](tables/paired-deltas.csv)
+
+## Spatial wave · judge the same plans after 500 episodes
+
+Each model scores the same 16 candidates at each of 96 states. We reuse the [short-run proposals](plans.md) and compare the frozen selector against 500-episode checkpoints. The final column subtracts the selected return of each row from that of JEPA-TTT. Its interval resamples states within each of three fixed runs. Only the models with three complete rescoring runs appear.
+
+| Selector | Correct pairs | Selected return | Regret | JEPA-TTT advantage · 95% interval |
+|---|---:|---:|---:|---:|
+| Frozen JEPA | 71.9% | 0.772 | 0.144 | +0.119 [+0.083, +0.159] |
+| JEPA-TTT | 81.8% | 0.891 | 0.025 | — |
+| Sparse replay | 81.5% | 0.889 | 0.027 | +0.002 [-0.019, +0.024] |
 
 [Rescoring records](records/diagnostics/) · [Paired estimates](tables/paired-deltas.csv)
 
