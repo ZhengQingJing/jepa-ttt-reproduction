@@ -16,12 +16,12 @@
 |---|---:|---:|---:|---:|---:|
 | Two-Room · 网格旋转 | [0.170](../two-room-grid/) | [0.238](records/formal-ppo/two/grid/) | [0.212](../additional/episodic-baseline/grid/trainable/) | [0.598](records/formal-fowm/two/grid/fowm/) | [0.737](../two-room-grid/) |
 | Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.756](records/formal-ppo/two/wave/) | [0.426](../additional/episodic-baseline/wave/trainable/) | [0.772](records/formal-fowm/two/wave/fowm/) | [0.736](../two-room-wave/) |
-| Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | — | [0.216](records/formal/reacher/joint-phase/ada-trainable/) | — | [0.635](../additional/reacher/joint-phase/) |
-| Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | — | [0.167](records/formal/reacher/harmonic/ada-trainable/) | — | [0.741](../additional/reacher/harmonic/) |
+| Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | [0.510](records/formal-ppo/reacher/joint-phase/) | [0.216](records/formal/reacher/joint-phase/ada-trainable/) | — | [0.635](../additional/reacher/joint-phase/) |
+| Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | [0.521](records/formal-ppo/reacher/harmonic/) | [0.167](records/formal/reacher/harmonic/ada-trainable/) | — | [0.741](../additional/reacher/harmonic/) |
 | Cube · 二次串扰 | [0.206](../additional/cube/quadratic/) | [0.408](records/formal-ppo/cube/quadratic/) | [0.312](records/formal/cube/quadratic/ada-trainable/) | [0.594](records/formal-fowm/cube/quadratic/fowm/) | [0.641](../additional/cube/quadratic/) |
 | Cube · 循环延迟 | [0.057](../additional/cube/delayed/) | [0.556](records/formal-ppo/cube/delayed/) | [0.045](records/formal/cube/delayed/ada-trainable/) | [0.410](records/formal-fowm/cube/delayed/fowm/) | [0.645](../additional/cube/delayed/) |
 | PushT · 动作旋转 | [0.075](../additional/pusht/action/) | [0.082](records/formal-ppo/pusht/action/) | [0.077](records/formal/pusht/action/ada-trainable/) | — | [0.084](../additional/pusht/action/) |
-| PushT · 接触旋转 | [0.135](../additional/pusht/contact/) | [0.084](records/formal-ppo/pusht/contact/) | — | — | [0.577](../additional/pusht/contact/) |
+| PushT · 接触旋转 | [0.135](../additional/pusht/contact/) | [0.084](records/formal-ppo/pusht/contact/) | [0.159](records/formal/pusht/contact/ada-trainable/) | — | [0.577](../additional/pusht/contact/) |
 
 ## 归一化得分 AUC
 
@@ -29,12 +29,12 @@
 |---|---:|---:|---:|---:|---:|
 | Two-Room · 网格旋转 | [0.170](../two-room-grid/) | [0.198](records/formal-ppo/two/grid/) | [0.212](../additional/episodic-baseline/grid/trainable/) | [0.397](records/formal-fowm/two/grid/fowm/) | [0.648](../two-room-grid/) |
 | Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.561](records/formal-ppo/two/wave/) | [0.426](../additional/episodic-baseline/wave/trainable/) | [0.688](records/formal-fowm/two/wave/fowm/) | [0.596](../two-room-wave/) |
-| Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | — | [0.216](records/formal/reacher/joint-phase/ada-trainable/) | — | [0.379](../additional/reacher/joint-phase/) |
-| Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | — | [0.167](records/formal/reacher/harmonic/ada-trainable/) | — | [0.431](../additional/reacher/harmonic/) |
+| Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | [0.427](records/formal-ppo/reacher/joint-phase/) | [0.216](records/formal/reacher/joint-phase/ada-trainable/) | — | [0.379](../additional/reacher/joint-phase/) |
+| Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | [0.350](records/formal-ppo/reacher/harmonic/) | [0.167](records/formal/reacher/harmonic/ada-trainable/) | — | [0.431](../additional/reacher/harmonic/) |
 | Cube · 二次串扰 | [0.206](../additional/cube/quadratic/) | [0.279](records/formal-ppo/cube/quadratic/) | [0.312](records/formal/cube/quadratic/ada-trainable/) | [0.491](records/formal-fowm/cube/quadratic/fowm/) | [0.522](../additional/cube/quadratic/) |
 | Cube · 循环延迟 | [0.057](../additional/cube/delayed/) | [0.307](records/formal-ppo/cube/delayed/) | [0.045](records/formal/cube/delayed/ada-trainable/) | [0.241](records/formal-fowm/cube/delayed/fowm/) | [0.468](../additional/cube/delayed/) |
 | PushT · 动作旋转 | [0.075](../additional/pusht/action/) | [0.079](records/formal-ppo/pusht/action/) | [0.077](records/formal/pusht/action/ada-trainable/) | — | [0.080](../additional/pusht/action/) |
-| PushT · 接触旋转 | [0.135](../additional/pusht/contact/) | [0.081](records/formal-ppo/pusht/contact/) | — | — | [0.538](../additional/pusht/contact/) |
+| PushT · 接触旋转 | [0.135](../additional/pusht/contact/) | [0.081](records/formal-ppo/pusht/contact/) | [0.159](records/formal/pusht/contact/ada-trainable/) | — | [0.538](../additional/pusht/contact/) |
 
 ## 第 500 轮得分
 
@@ -44,8 +44,8 @@
 |---|---:|---:|---:|---:|
 | Two-Room · 网格旋转 | [0.170](../two-room-grid/) | [0.194](records/formal-ppo/two/grid/) | [0.598](records/formal-fowm/two/grid/fowm/) | [0.718](../two-room-grid/) |
 | Two-Room · 空间波动 | [0.444](../two-room-wave/) | [0.510](records/formal-ppo/two/wave/) | [0.772](records/formal-fowm/two/wave/fowm/) | [0.736](../two-room-wave/) |
-| Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | — | — | [0.635](../additional/reacher/joint-phase/) |
-| Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | — | — | [0.741](../additional/reacher/harmonic/) |
+| Reacher · 关节相位 | [0.235](../additional/reacher/joint-phase/) | [0.397](records/formal-ppo/reacher/joint-phase/) | — | [0.635](../additional/reacher/joint-phase/) |
+| Reacher · 谐波扰动 | [0.190](../additional/reacher/harmonic/) | [0.313](records/formal-ppo/reacher/harmonic/) | — | [0.741](../additional/reacher/harmonic/) |
 | Cube · 二次串扰 | [0.206](../additional/cube/quadratic/) | [0.305](records/formal-ppo/cube/quadratic/) | [0.584](records/formal-fowm/cube/quadratic/fowm/) | [0.640](../additional/cube/quadratic/) |
 | Cube · 循环延迟 | [0.057](../additional/cube/delayed/) | [0.556](records/formal-ppo/cube/delayed/) | [0.334](records/formal-fowm/cube/delayed/fowm/) | [0.645](../additional/cube/delayed/) |
 | PushT · 动作旋转 | [0.075](../additional/pusht/action/) | [0.078](records/formal-ppo/pusht/action/) | — | [0.082](../additional/pusht/action/) |
@@ -57,8 +57,8 @@
 |---|---:|---:|---:|---:|
 | Two-Room · 网格旋转 | [1.0%](../two-room-grid/) | [0.0%](records/formal-ppo/two/grid/) | [42.0%](records/formal-fowm/two/grid/fowm/) | [70.7%](../two-room-grid/) |
 | Two-Room · 空间波动 | [5.0%](../two-room-wave/) | [30.0%](records/formal-ppo/two/wave/) | [86.3%](records/formal-fowm/two/wave/fowm/) | [73.0%](../two-room-wave/) |
-| Reacher · 关节相位 | [21.0%](../additional/reacher/joint-phase/) | — | — | [25.0%](../additional/reacher/joint-phase/) |
-| Reacher · 谐波扰动 | [15.0%](../additional/reacher/harmonic/) | — | — | [30.7%](../additional/reacher/harmonic/) |
+| Reacher · 关节相位 | [21.0%](../additional/reacher/joint-phase/) | [0.7%](records/formal-ppo/reacher/joint-phase/) | — | [25.0%](../additional/reacher/joint-phase/) |
+| Reacher · 谐波扰动 | [15.0%](../additional/reacher/harmonic/) | [2.3%](records/formal-ppo/reacher/harmonic/) | — | [30.7%](../additional/reacher/harmonic/) |
 | Cube · 二次串扰 | [26.0%](../additional/cube/quadratic/) | [34.0%](records/formal-ppo/cube/quadratic/) | [84.0%](records/formal-fowm/cube/quadratic/fowm/) | [98.3%](../additional/cube/quadratic/) |
 | Cube · 循环延迟 | [0.0%](../additional/cube/delayed/) | [70.3%](records/formal-ppo/cube/delayed/) | [21.7%](records/formal-fowm/cube/delayed/fowm/) | [100.0%](../additional/cube/delayed/) |
 | PushT · 动作旋转 | [0.0%](../additional/pusht/action/) | [0.0%](records/formal-ppo/pusht/action/) | — | [0.0%](../additional/pusht/action/) |
@@ -74,6 +74,8 @@
 | Two-Room · 网格旋转 | FOWM | -0.011 | +0.119 | +0.130 | [+0.100, +0.160] |
 | Two-Room · 空间波动 | PPO-TTT | +0.259 | +0.226 | -0.033 | [-0.066, +0.002] |
 | Two-Room · 空间波动 | FOWM | +0.075 | -0.035 | -0.110 | [-0.136, -0.084] |
+| Reacher · 关节相位 | PPO-TTT | -0.115 | +0.238 | +0.353 | [+0.288, +0.420] |
+| Reacher · 谐波扰动 | PPO-TTT | -0.130 | +0.427 | +0.558 | [+0.477, +0.642] |
 | Cube · 二次串扰 | PPO-TTT | +0.139 | +0.335 | +0.196 | [+0.135, +0.254] |
 | Cube · 二次串扰 | FOWM | +0.044 | +0.056 | +0.011 | [-0.031, +0.052] |
 | Cube · 循环延迟 | PPO-TTT | -0.007 | +0.089 | +0.096 | [+0.079, +0.113] |
@@ -90,8 +92,8 @@
 | 方法 | 扰动数 | 最高分均值 | 论文均值 | 最高分 MAE | AUC 均值 | 论文均值 | AUC MAE |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Frozen JEPA | 8/8 | 0.189 | 0.267 | 0.080 | 0.189 | 0.267 | 0.080 |
-| PPO-TTT | 6/8 | 0.354 | 0.290 | 0.200 | 0.251 | 0.254 | 0.129 |
-| AdaJEPA | 7/8 | 0.208 | 0.313 | 0.119 | 0.208 | 0.313 | 0.119 |
+| PPO-TTT | 8/8 | 0.394 | 0.307 | 0.189 | 0.285 | 0.279 | 0.112 |
+| AdaJEPA | 8/8 | 0.202 | 0.297 | 0.108 | 0.202 | 0.297 | 0.108 |
 | FOWM | 4/8 | 0.594 | 0.627 | 0.064 | 0.454 | 0.523 | 0.069 |
 | JEPA-TTT | 8/8 | 0.599 | 0.678 | 0.095 | 0.458 | 0.571 | 0.113 |
 

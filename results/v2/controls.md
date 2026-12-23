@@ -38,7 +38,7 @@ Both variants update the last prediction block and normalization. The trainable 
 | Cube · Quadratic | 0.312 ± 0.017 | — | — |
 | Cube · Delayed | 0.045 ± 0.005 | — | — |
 | PushT · Action rotation | 0.077 ± 0.002 | — | — |
-| PushT · Contact rotation | — | — | — |
+| PushT · Contact rotation | 0.159 ± 0.004 | — | — |
 
 ## Does PPO checkpoint selection matter?
 
@@ -48,8 +48,8 @@ The primary comparison uses the highest source validation score. The sensitivity
 |---|---:|---:|---:|---:|---:|
 | Two-Room · Grid rotation | 400,000 | 1,500,000 | 0.198 | 0.269 | +0.071 |
 | Two-Room · Spatial wave | 400,000 | 1,500,000 | 0.561 | 0.350 | -0.211 |
-| Reacher · Joint phase | — | 1,200,000 | — | 0.447 | — |
-| Reacher · Harmonic | — | 1,200,000 | — | 0.277 | — |
+| Reacher · Joint phase | 2,000,000 | 1,200,000 | 0.427 | 0.447 | +0.020 |
+| Reacher · Harmonic | 2,000,000 | 1,200,000 | 0.350 | 0.277 | -0.073 |
 | Cube · Quadratic | 1,800,000 | 1,700,000 | 0.279 | 0.241 | -0.038 |
 | Cube · Delayed | 1,800,000 | 1,700,000 | 0.307 | 0.265 | -0.042 |
 | PushT · Action rotation | 1,098,900 | 1,298,700 | 0.079 | 0.076 | -0.003 |

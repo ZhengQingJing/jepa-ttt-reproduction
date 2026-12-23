@@ -2,7 +2,9 @@
 
 [English](README.md) · **简体中文** · [五种方法总表](benchmarks.zh-CN.md) · [实验运行方法](../../experiments/v2/) · [原始记录](records/) · [汇总表](tables/)
 
-这里按三次独立部署汇总。文中的数值来自本仓库实际运行的实验。[论文表 4](https://arxiv.org/html/2610.00722v2#S10)和[复现对照表](../additional-measurements.md)提供参考。部分方法已有运行代码，完整结果仍在补充。
+[论文表 4](https://arxiv.org/html/2610.00722v2#S10)的 32 个组合都有实测记录。冻结 JEPA 做一次固定评测，JEPA-TTT 和 PPO-TTT 各按三个种子部署 500 轮，AdaJEPA 每个种子单独测试 100 次，每次恢复离线权重。FOWM 属于另列的[表 12 对照](https://arxiv.org/html/2610.00722v2#S14.SS2)。
+
+**如何看排名？** 在表 4 的四种方法中，按最高平均分和归一化 AUC 统计，JEPA-TTT 各有七项排第一。名次只按均值计算。PushT 动作旋转下，JEPA-TTT 减去 PPO-TTT 的 AUC 仅为 +0.0004，[配对 95% 区间](tables/paired-deltas.csv)为 [−0.0032, +0.0039]，两者最终都没有达标。八种扰动的 JEPA-TTT 最高分均值为 0.599，AUC 均值为 0.458，论文分别为 0.678 和 0.571。
 
 [完整预算的消融表](controls.zh-CN.md)比较了允许更新的模型模块、AdaJEPA 视觉投影层的训练方式，以及 PPO 初始权重的选择。
 
@@ -38,6 +40,12 @@
 PPO-TTT 使用真实环境奖励学习策略。JEPA-TTT 用图像和动作的预测误差更新预测器，奖励头固定。[逐轮 AdaJEPA](../additional/episodic-baseline/) 在每次试验前恢复离线权重，每个种子单独测试 100 次。网格旋转平均得分 0.212，空间波动 0.426。
 
 [FOWM](tables/formal-fowm.csv) 也使用真实奖励。FOWM 与 JEPA-TTT 每次部署都更新世界模型 250 次，每批样本 64 条。FOWM 还会训练策略和价值函数。网格旋转下，JEPA-TTT 最终得分平均高出 0.119，按起点配对的 95% 区间为 [0.092, 0.147]。空间波动下，FOWM 高出 0.035，区间为 [0.020, 0.052]。
+
+## Reacher · 在哪一轮停下来，会改变结论吗？
+
+关节相位扰动下，在第 300 轮及之前的所有评测点，PPO-TTT 得分都更高。到第 350 轮，JEPA-TTT 以 **0.424 对 0.361** 反超。第 500 轮两者分别为 **0.635 和 0.397**，命中率分别为 25.0% 和 0.7%。如果把整个部署过程都算进去，PPO-TTT 的 AUC 仍然更高，**0.427 对 0.379**。在固定的 100 个起点上，JEPA-TTT 减去 PPO-TTT 的 AUC 差值的配对 95% 区间为 [−0.092, −0.005]。
+
+谐波扰动下，JEPA-TTT 的 AUC（0.431 对 0.350）和最终得分（0.741 对 0.313）都更高。每个种子的曲线见 [PPO-TTT](tables/formal-ppo-runs.json) 和 [JEPA-TTT](tables/archive-runs.json)。[选模对照](controls.zh-CN.md)另列了原环境验证集选出的 200 万步权重与固定 120 万步权重的区别。
 
 ## 最后的领先有多少来自部署期间的学习？
 

@@ -79,6 +79,7 @@ def validate(folder, task, shift, mode, seed):
 def main(args):
     final = []
     for task, shift in TASKS:
+        baseline = {}
         for mode in (*MODES, "repeat-500" if task == "cube" else "archive-500"):
             seeds = [0] if mode in ("frozen", "repeat-500") else [0, 1, 2]
             runs = [validate(args.inputs, task, shift, mode, s) for s in seeds]
@@ -105,6 +106,21 @@ def main(args):
                         row[f"{metric}_{key[0]}_{key[1]}"] = float(x.mean())
                     lower, upper = map(matrix, BUDGETS[:2])
                     delta = (upper - lower).mean(0)
+                    # Change in the advantage over frozen, keeping the four
+                    # measurements of each start paired in every bootstrap draw.
+                    if mode == "frozen":
+                        baseline[split, metric] = delta
+                    for key in ("value", "lo", "hi"):
+                        row[metric + "_interaction_" + key] = None
+                    if mode != "frozen" and (split, metric) in baseline:
+                        interaction = delta - baseline[split, metric]
+                        rng_i = np.random.default_rng(61223 + stop)
+                        boot_i = rng_i.choice(interaction, (10000, len(delta)), replace=True).mean(
+                            1
+                        )
+                        row[metric + "_interaction_value"] = float(interaction.mean())
+                        row[metric + "_interaction_lo"] = float(np.quantile(boot_i, 0.025))
+                        row[metric + "_interaction_hi"] = float(np.quantile(boot_i, 0.975))
                     changes = (upper - lower).mean(1)
                     rng = np.random.default_rng(23918 + stop)
                     boot = rng.choice(delta, size=(10000, len(delta)), replace=True).mean(axis=1)

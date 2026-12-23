@@ -1,0 +1,9 @@
+{"task":"two","shift":"grid","method":"archive-500","seed":2,"parameters":{"action_encoder":"c889865a64443858c744295938dbd935dde0b1ee5f4d27c3c6cb8bc2550d4cc9","predictor":"bfb5360599b1116d9f7303e1085258f207751bdff9814bdba3110f7cf69a9ea6","pred_proj":"82af207f04b9bc93238c90141f0c0ff708bb74c5a48e6a6d07e2fd6d959e8b14","encoder":"8db51f737b85caad6852b9985e95839576a34315c20084758ed655a250612fa7","projector":"983665444ad64ab15c088492453403db10478272a151c0c347dd1406e46f7aa8","reward":"dc20f69918f15b521782bf1d10893f2cd3f38742ab66a26460020cfe823e1a52"},"samples":256,"elites":32,"iterations":3,"horizon":5,"training_episodes":16,"episodes":[
+{"seed":1000000,"score":0.7998913986210485,"terminal_score":0.7998913986210485,"peak_score":0.7998913986210485,"success":true,"steps":38},
+{"seed":1000001,"score":0.7913702612384231,"terminal_score":0.7913702612384231,"peak_score":0.7913702612384231,"success":true,"steps":40},
+{"seed":1000002,"score":0.208959077821743,"terminal_score":0.208959077821743,"peak_score":0.208959077821743,"success":false,"steps":50},
+{"seed":1000003,"score":0.6023150464996576,"terminal_score":0.6023150464996576,"peak_score":0.6023150464996576,"success":false,"steps":50},
+{"seed":1000004,"score":0.21281728047327084,"terminal_score":0.21281728047327084,"peak_score":0.21281728047327084,"success":false,"steps":50},
+{"seed":1000005,"score":0.12937444275886192,"terminal_score":0.12937444275886192,"peak_score":0.12937444275886192,"success":false,"steps":50},
+{"seed":1000006,"score":0.5558655808484481,"terminal_score":0.5558655808484481,"peak_score":0.5558655808484481,"success":false,"steps":50},
+{"seed":1000007,"score":0.5922819926954307,"terminal_score":0.5922819926954307,"peak_score":0.5922819926954307,"success":false,"steps":50}]}

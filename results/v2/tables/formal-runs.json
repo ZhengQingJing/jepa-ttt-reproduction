@@ -144,6 +144,54 @@
     "updates": 6000
   },
   {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-trainable",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.16332473208035586
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 6000
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-trainable",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.15930598325838274
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 6000
+  },
+  {
+    "task": "pusht",
+    "shift": "contact",
+    "method": "ada-trainable",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.15502975556765547
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 6000
+  },
+  {
     "task": "reacher",
     "shift": "harmonic",
     "method": "ada-trainable",

@@ -77,8 +77,10 @@
 <text x="396" y="477" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">冻结</text>
 <text x="562" y="477" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.235</text>
 <line x1="69" x2="366" y1="471.44397422484127" y2="471.44397422484127" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
-<text x="396" y="444" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">PPO-TTT</text>
-<text x="562" y="444" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="396" y="444" font-size="16" fill="#7755ba" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="562" y="444" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.427</text>
+<polyline points="69.00,456.45 98.70,440.00 128.40,438.36 158.10,436.98 187.80,435.74 217.50,445.64 247.20,440.59 276.90,455.12 306.60,455.07 336.30,463.55 366.00,450.37" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366.0" cy="450.37313594125476" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
 <text x="396" y="411" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
 <text x="562" y="411" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
 <text x="396" y="378" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
@@ -102,8 +104,10 @@
 <text x="976" y="477" font-size="16" fill="#b85420" font-weight="650" text-anchor="start">冻结</text>
 <text x="1142" y="477" font-size="17" fill="#b85420" font-weight="700" text-anchor="end">0.190</text>
 <line x1="649" x2="946" y1="477.33233958770705" y2="477.33233958770705" stroke="#b85420" stroke-width="2.2" stroke-dasharray="6 5"/>
-<text x="976" y="444" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">PPO-TTT</text>
-<text x="1142" y="444" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="444" font-size="16" fill="#7755ba" font-weight="650" text-anchor="start">PPO-TTT</text>
+<text x="1142" y="444" font-size="17" fill="#7755ba" font-weight="700" text-anchor="end">0.350</text>
+<polyline points="649.00,460.40 678.70,468.30 708.40,460.26 738.10,455.75 767.80,434.31 797.50,438.84 827.20,450.31 856.90,466.67 886.60,463.31 916.30,466.28 946.00,461.28" fill="none" stroke="#7755ba" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="946.0" cy="461.28030580502025" r="4.0" fill="#7755ba" stroke="white" stroke-width="1"/>
 <text x="976" y="411" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">FOWM</text>
 <text x="1142" y="411" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
 <text x="976" y="378" font-size="16" fill="#007c68" font-weight="650" text-anchor="start">JEPA-TTT</text>
@@ -222,8 +226,8 @@
 <text x="1142" y="870" font-size="17" fill="#007c68" font-weight="700" text-anchor="end">0.538</text>
 <polyline points="649.00,976.48 678.70,928.94 708.40,920.71 738.10,919.99 767.80,919.02 797.50,922.63 827.20,919.17 856.90,920.92 886.60,921.46 916.30,920.14 946.00,919.76" fill="none" stroke="#007c68" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="946.0" cy="919.7641157922286" r="4.0" fill="#007c68" stroke="white" stroke-width="1"/>
-<text x="976" y="1002" font-size="16" fill="#586c79" font-weight="650" text-anchor="start">AdaJEPA</text>
-<text x="1142" y="1002" font-size="17" fill="#586c79" font-weight="700" text-anchor="end">—</text>
+<text x="976" y="1002" font-size="16" fill="#3c5363" font-weight="650" text-anchor="start">AdaJEPA</text>
+<text x="1142" y="1002" font-size="17" fill="#3c5363" font-weight="700" text-anchor="end">0.159</text>
 <text x="29" y="1068" font-size="17" fill="#314e63" font-weight="600" text-anchor="start">实线为三次部署的平均分，虚线为冻结得分。各面板右侧列出归一化 AUC。</text>
 <text x="29" y="1095" font-size="17" fill="#314e63" font-weight="500" text-anchor="start">逐轮 AdaJEPA 每次试验都重置参数，只在右侧列出平均分。表中横线表示该组尚未收齐三次运行。</text>
 </g>

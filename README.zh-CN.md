@@ -84,7 +84,9 @@
 
 [**五种方法总表**](results/v2/benchmarks.zh-CN.md) · [基线实验分析](results/v2/README.zh-CN.md) · [复现方法](experiments/v2/) · [论文对照表](results/additional-measurements.md) · [PushT 异常诊断](results/pusht-diagnostics/)
 
-每种扰动都从同一份离线权重出发，**独立部署三次，每次 500 轮**。每隔 50 轮，用相同的 100 个留出起点评测一次。曲线阴影表示三次部署之间的一个样本标准差。
+[论文表 4](https://arxiv.org/html/2610.00722v2#S10)的四种方法都已完成八种扰动。按最高平均分和归一化 AUC 分别统计，JEPA-TTT 各有七种扰动排第一。**两项指标的例外不同。** PPO-TTT 在 Two-Room 空间波动的最高分更高，在 Reacher 关节相位的 AUC 更高。PushT 动作旋转的 AUC 差距只有 0.0004。[查看不确定性和实验口径](results/v2/README.zh-CN.md)。
+
+JEPA-TTT 在每种扰动下都从同一份离线权重出发，**独立部署三次，每次 500 轮**。每隔 50 轮，用相同的 100 个留出起点评测一次。曲线阴影表示三次部署之间的一个样本标准差。
 
 ![Two-Room、Reacher 和 OGBench-Cube 共六种动力学变化下，500 轮部署中的平均终点得分、标准差和冻结基线。](docs/media/curves-zh.png)
 

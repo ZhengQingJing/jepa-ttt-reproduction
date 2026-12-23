@@ -167,6 +167,43 @@ def note(inputs, zh):
                 "",
             ]
         )
+        lines += [
+            tr(
+                "### How does search change the apparent benefit of adaptation?",
+                "### 搜索预算会改变适应带来的优势吗？",
+            ),
+            "",
+            tr(
+                "For each start we subtract the frozen score from the adapted score twice, once at each budget. The last columns show how much that advantage changes with the larger search. The paired interval resamples the four measurements together. A positive difference can also arise because the frozen planner gets worse.",
+                "对同一起点，在小预算和大预算下分别计算适应后得分减去冻结得分。用后者减去前者，得到扩大搜索时适应优势的变化。重采样时，同一起点的四组测量一起抽取。正值也可能来自冻结模型自身的退步。",
+            ),
+            "",
+            tr(
+                "| Task | Checkpoint | Advantage, small | Advantage, large | Change | 95% interval |",
+                "| 任务 | 权重 | 小搜索下的优势 | 大搜索下的优势 | 优势变化 | 95% 区间 |",
+            ),
+            "|---|---|---:|---:|---:|---:|",
+        ]
+        for task, curve in [("cube", "repeat-500"), ("two", "archive-500")]:
+            group = {r["method"]: r for r in primary if r["task"] == task}
+            for method in ["dense-replay", curve]:
+                r = group[method]
+                a, b = (
+                    float(r[k]) - float(group["frozen"][k]) for k in ["score_32_3", "score_256_6"]
+                )
+                assert abs(b - a - float(r["score_interaction_value"])) < 1e-7
+                name = "Cube" if task == "cube" else "Two-Room"
+                lines.append(
+                    f"| {name} | {label(method)} | {a:+.3f} | {b:+.3f} | {b - a:+.3f} | {ci(r, 'score_interaction')} |"
+                )
+        lines += [
+            "",
+            tr(
+                "The two budgets here change evaluation only. The 16-episode and 500-episode models also used different planning budgets during training, so comparing the two checkpoints does not isolate the effect of time alone.",
+                "表内两种预算只在评测时切换。16 轮和 500 轮模型在采集训练经验时也用了不同的规划预算，跨这两组比较无法单独识别训练时长的影响。",
+            ),
+            "",
+        ]
     lines.append(
         tr(
             "[Commands and interpretation](../../experiments/v2/#search-budget-diagnostics) · [Recompute from records](../../scripts/rebuild_v2.py)",

@@ -40,4 +40,36 @@ Call the predicted return P, the same reward head’s return on actual simulator
 
 Most of the increase for frozen JEPA disappears when the head sees actual images. This is a score decomposition. It cannot isolate a causal contribution from the dynamics network alone, since the reward head can also behave differently on predicted latents. The full-length subset is a sensitivity check conditioned on the outcomes.
 
+## Closed loop · replan every five steps
+
+Run a full episode of up to 50 steps, replan after every action block and keep model weights fixed. Here the outcome is the final task score in [0, 1]. This metric can move differently from the first plan’s discounted return.
+
+| Shift | Checkpoint | Small | Large | Change | 95% interval | Hit rate, small → large |
+|---|---|---:|---:|---:|---:|---:|
+| Cube | Frozen JEPA | 0.485 | 0.211 | -0.274 | [-0.328, -0.222] | 58.7% → 27.2% |
+| Cube | JEPA-TTT · 16 | 0.356 | 0.121 | -0.235 | [-0.276, -0.196] | 38.4% → 14.1% |
+| Cube | Action encoder · 16 | 0.461 | 0.208 | -0.253 | [-0.301, -0.205] | 51.8% → 27.5% |
+| Cube | Action correction · 16 | 0.454 | 0.213 | -0.241 | [-0.291, -0.193] | 52.2% → 27.2% |
+| Cube | JEPA-TTT · 500¹ | 0.596 | 0.637 | +0.041 | [+0.016, +0.068] | 79.3% → 100.0% |
+| Two-Room | Frozen JEPA | 0.211 | 0.173 | -0.038 | [-0.068, -0.011] | 2.2% → 1.1% |
+| Two-Room | JEPA-TTT · 16 | 0.407 | 0.474 | +0.066 | [+0.038, +0.095] | 14.5% → 29.0% |
+| Two-Room | Action encoder · 16 | 0.218 | 0.172 | -0.046 | [-0.075, -0.019] | 2.5% → 1.1% |
+| Two-Room | Action correction · 16 | 0.197 | 0.173 | -0.024 | [-0.045, -0.004] | 1.1% → 1.1% |
+| Two-Room | JEPA-TTT · 500 | 0.480 | 0.723 | +0.242 | [+0.206, +0.278] | 22.8% → 71.7% |
+
+Two-Room uses grid rotation and three archived 500-episode predictors. Cube uses quadratic coupling and the single repeat above. The [full table](tables/search.csv) also separates the first eight starts and all 100. The pilot includes 32 × 6 and 256 × 3 settings. The 92-start follow-up varies population size and iterations jointly, keeping the elite fraction at 1/8.
+
+### How does search change the apparent benefit of adaptation?
+
+For each start we subtract the frozen score from the adapted score twice, once at each budget. The last columns show how much that advantage changes with the larger search. The paired interval resamples the four measurements together. A positive difference can also arise because the frozen planner gets worse.
+
+| Task | Checkpoint | Advantage, small | Advantage, large | Change | 95% interval |
+|---|---|---:|---:|---:|---:|
+| Cube | JEPA-TTT · 16 | -0.129 | -0.089 | +0.039 | [-0.017, +0.094] |
+| Cube | JEPA-TTT · 500¹ | +0.111 | +0.426 | +0.315 | [+0.251, +0.383] |
+| Two-Room | JEPA-TTT · 16 | +0.196 | +0.301 | +0.104 | [+0.066, +0.145] |
+| Two-Room | JEPA-TTT · 500 | +0.269 | +0.550 | +0.280 | [+0.238, +0.322] |
+
+The two budgets here change evaluation only. The 16-episode and 500-episode models also used different planning budgets during training, so comparing the two checkpoints does not isolate the effect of time alone.
+
 [Commands and interpretation](../../experiments/v2/#search-budget-diagnostics) · [Recompute from records](../../scripts/rebuild_v2.py)

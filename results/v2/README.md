@@ -2,7 +2,9 @@
 
 **English** · [简体中文](README.zh-CN.md) · [All five methods](benchmarks.md) · [Run the experiments](../../experiments/v2/) · [Data](records/) · [Tables](tables/)
 
-We report three training or deployment seeds per measured condition. This page compares our independent runs. The [original results](https://arxiv.org/html/2610.00722v2#S10) and [earlier reproduction tables](../additional-measurements.md) give separate references. The protocol code also covers methods whose full measurements are still outstanding.
+All 32 combinations in [Table 4](https://arxiv.org/html/2610.00722v2#S10) are represented. Frozen JEPA uses one fixed evaluation. JEPA-TTT and PPO-TTT each use three 500-episode deployments per shift. AdaJEPA uses three sets of 100 trials with a fresh model at each trial. [Table 12](https://arxiv.org/html/2610.00722v2#S14.SS2) introduces FOWM as a separate comparison.
+
+**How to read the rankings.** Among the four Table 4 methods, JEPA-TTT leads on seven shifts by peak score and seven by normalized AUC. These are point estimates. On PushT action rotation the JEPA-TTT minus PPO-TTT AUC difference is +0.0004 and the [paired 95% interval](tables/paired-deltas.csv) is [−0.0032, +0.0039]. Neither method reached the goal in the final evaluation. Across the eight shifts JEPA-TTT averaged 0.599 on peak score and 0.458 on AUC, compared with 0.678 and 0.571 in the paper.
 
 [Compare 500-episode update rules, AdaJEPA projection choices and PPO source checkpoint selection](controls.md).
 
@@ -38,6 +40,12 @@ On spatial wave, PPO-TTT peaked at episode 300. Its final hit rates were 10%, 80
 PPO-TTT learns a policy from environment rewards. JEPA-TTT updates its predictor using observation and command histories, with a fixed reward head. The [episode-local AdaJEPA comparison](../additional/episodic-baseline/) separately averages 100 trials per seed. It scored 0.212 on grid and 0.426 on wave. Each trial begins with the original weights.
 
 [FOWM](tables/formal-fowm.csv) also learns from true rewards. FOWM and JEPA-TTT each made 250 world-model updates per deployment, with batches of 64. FOWM also trained its policy and value functions. On grid rotation, JEPA-TTT led by 0.119 in final score, with a paired 95% interval of [0.092, 0.147] over starts. On spatial wave, FOWM led by 0.035, with a paired interval of [0.020, 0.052].
+
+## Reacher · Does the result depend on when we stop?
+
+On joint phase, PPO-TTT led JEPA-TTT at every scheduled checkpoint through episode 300. At episode 350, JEPA-TTT moved ahead, **0.424 to 0.361**. It finished at **0.635 to 0.397**, with goal-hit rates of 25.0% and 0.7%. Over the whole 500 episodes, PPO-TTT still had the higher normalized AUC, **0.427 to 0.379**. The paired 95% interval for JEPA-TTT minus PPO-TTT AUC was [−0.092, −0.005] over the 100 fixed starts.
+
+On harmonic interference, JEPA-TTT led on both AUC (0.431 to 0.350) and final score (0.741 to 0.313). The [checkpoint histories](tables/formal-ppo-runs.json) and [JEPA-TTT records](tables/archive-runs.json) retain the three runs for each shift. The [selection study](controls.md) compares the best source validation checkpoint at 2 million steps to a fixed 1.2-million-step checkpoint.
 
 ## How much of the difference is learned during deployment?
 
