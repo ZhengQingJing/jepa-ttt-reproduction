@@ -86,12 +86,24 @@ def evaluate_seed(task, args, seed):
                 elites=samples // 8,
                 iterations=iters,
                 horizon=5,
-                training_episodes=0 if m == "frozen" else 16,
+                training_episodes=0
+                if m == "frozen"
+                else (500 if args.reference is not None else 16),
                 episodes=[],
             )
             if path.exists():
                 prior = json.loads(path.read_text())
-                assert all(prior[k] == v for k, v in results.items() if k != "episodes")
+                # Earlier files assigned the short-run label to both reference
+                # modes. Repair only after matching every other field and hash.
+                legacy = (
+                    results["training_episodes"] == 500 and prior.get("training_episodes") == 16
+                )
+                if legacy:
+                    prior["training_episodes"] = 500
+                if any(prior.get(k) != v for k, v in results.items() if k != "episodes"):
+                    raise ValueError("Prior result uses a different model or evaluation setting")
+                if legacy:
+                    write_json(path, prior)
                 results = prior
             if len(results["episodes"]) >= count:
                 continue

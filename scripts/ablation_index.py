@@ -516,6 +516,96 @@ def signed_limit(raw):
     return f"{value:+.2g}" if 0 < abs(value) < 5e-5 else f"{value:+.4f}"
 
 
+def coverage(tables, zh):
+    """Link each method and shift to the largest audited deployment budget."""
+    tr = lambda en, cn: cn if zh else en
+    names = [
+        ("frozen", "Frozen JEPA", "冻结 JEPA"),
+        CONTROLS[0],
+        ("ada-trainable", "AdaJEPA", "AdaJEPA"),
+        ("ppo-ttt", "PPO-TTT", "PPO-TTT"),
+        ("fowm", "FOWM", "FOWM"),
+        *CONTROLS[1:],
+        ("ada-frozen", "AdaJEPA, fixed projection", "AdaJEPA 冻结投影"),
+        ("fixed", "PPO, fixed checkpoint", "PPO 固定步数选模"),
+    ]
+    short = {}
+    longer = {}
+    for source in ("paired", "archive", "formal", "formal-ppo", "formal-fowm", "ppo-fixed"):
+        for row in read(tables / (source + ".csv")):
+            t, h = row["task"], row["shift"]
+            m = "fixed" if source == "ppo-fixed" else row["method"]
+            n = int(row["episodes"])
+            if m == "frozen":
+                assert source == "archive" and row["n"] == "1" and n == 0
+            else:
+                if row["n"] != "3":
+                    continue
+                assert row["seeds"] == "0,1,2"
+                episode_local = m in ("ada-trainable", "ada-frozen")
+                expected = (
+                    (8 if episode_local else 16)
+                    if source == "paired"
+                    else (100 if episode_local else 500)
+                )
+                assert n == expected
+            if source == "archive":
+                if m in ("persistent", "reset"):
+                    link = f"../persistence/{h}/{m}/"
+                elif m.startswith("ada-"):
+                    link = f"../additional/episodic-baseline/{h}/{m[4:]}/"
+                elif m in ("sparse", "matched-sparse", "dense"):
+                    link = f"../additional/stream-controls/{h}/{m}/"
+                elif t == "two":
+                    link = f"../two-room-{h}/" + ("frozen/" if m == "frozen" else "")
+                else:
+                    link = f"../additional/{t}/{h}/" + ("frozen.json" if m == "frozen" else "")
+            else:
+                link = f"records/{source}/{t}/{h}/"
+                if source not in ("formal-ppo", "ppo-fixed"):
+                    link += m + "/"
+            cells = short if source == "paired" else longer
+            assert (t, h, m) not in cells
+            cells[t, h, m] = n, link
+
+    heads = tr(
+        "Method | Grid | Wave | Phase | Harmonic | Quadratic | Delayed | Action | Contact",
+        "方法 | 网格 | 波动 | 相位 | 谐波 | 串扰 | 延迟 | 动作 | 接触",
+    )
+    rows = []
+    for m, en, cn in names:
+        row = [tr(en, cn)]
+        for t, h, *_ in SHIFTS:
+            key = t, h, m
+            if key not in longer and key not in short:
+                row.append("—")
+                continue
+            n, link = longer.get(key, short.get(key))
+            value = str(n) if n else tr("fixed", "冻结")
+            if n == 500:
+                value = "**500**"
+            row.append(f"[{value}]({link})")
+        rows.append("| " + " | ".join(row) + " |")
+    return [
+        tr("## Which experiments ran for 500 episodes?", "## 哪些实验跑了 500 轮？"),
+        "",
+        tr(
+            "Click a cell to open the records for the largest published budget per seed. Each pair of columns belongs to one task, in order Two-Room, Reacher, Cube and PushT.",
+            "每格显示单个种子已公开的最大实验轮数，点数字可看原始记录。每两列对应一项任务，从左至右依次为 Two-Room、Reacher、Cube 和 PushT。",
+        ),
+        "",
+        "| " + heads + " |",
+        "|---|" + "---:|" * len(SHIFTS),
+        *rows,
+        "",
+        tr(
+            "**500** means a full deployment. **16** means a short run with fewer planning samples. AdaJEPA with trainable or frozen projection resets on each of **100** trials per seed. Frozen JEPA uses one fixed evaluation. The [short-run tables](short.md) also include the eight-trial AdaJEPA controls. Use the same budget when comparing scores.",
+            "**500** 为完整部署，**16** 为缩小规划预算的短测。AdaJEPA 的两个单轮版本每个种子独立测试 **100** 次，每次恢复初始参数。冻结 JEPA 只做一组固定评测。[短测表](short.zh-CN.md)还列出 AdaJEPA 每个种子测试 8 次的结果。比较得分时请对齐预算。",
+        ),
+        "",
+    ]
+
+
 def make(args, zh):
     cells = collect(args.tables)
 
@@ -544,6 +634,7 @@ def make(args, zh):
             "除单独标注的单次诊断外，下表只列已完成种子 0、1、2 的结果。横线表示尚未收齐。每个对照内部保持相同的交互时长。",
         ),
         "",
+        *coverage(args.tables, zh),
         tr("## Which parts of the model change?", "## 允许哪些模块学习？"),
         "",
         tr(

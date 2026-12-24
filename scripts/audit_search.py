@@ -47,6 +47,10 @@ def validate(folder, task, shift, mode, seed):
     for (n, it), path in zip(BUDGETS, files):
         d = load(path)
         assert d["parameters"] == hashes
+        expected_episodes = (
+            0 if mode == "frozen" else (500 if mode in ("repeat-500", "archive-500") else 16)
+        )
+        assert d["training_episodes"] == expected_episodes
         assert (d["seed"], d["task"], d["shift"], d["method"]) == (seed, task, shift, mode)
         assert (d["samples"], d["iterations"], d["elites"], d["horizon"]) == (n, it, n // 8, 5)
         rows = d["episodes"]

@@ -294,6 +294,8 @@ The first command accepts a subset of completed long-run variants. The second re
 
 ## Search budget diagnostics
 
+**Record correction.** The original exporter labeled all adapted checkpoints as 16 episodes. The 12 Two-Room `archive-500` files and four Cube `repeat-500` files now report 500. All four checkpoint identities were verified against the saved parameters. The 864 evaluation records and all score tables are unchanged. The audit now checks this field against the model source.
+
 The [search report](../../results/v2/search.md) isolates the planner by changing search settings after learning. The two main budgets are 32 candidates with 3 CEM iterations and 256 candidates with 6. Both retain one eighth of the proposals. The same initial images and seeds are used. The random draws and proposed plans can differ.
 
 ### Replay a recorded choice
