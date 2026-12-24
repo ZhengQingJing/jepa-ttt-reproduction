@@ -42,6 +42,8 @@ def build(records, out):
     if (records / "rank").exists():
         run("audit_rankings", "--root", records / "rank", "--out", tables / "ranking.csv")
         run("plan_panel", "--inputs", records, "--out", v)
+    if (records / "reference-two").exists():
+        run("shift_comparison", "--inputs", records, "--out", v)
     if (records / "proposal-swap").exists():
         run("swap_analysis", "--inputs", records, "--out", v)
     if (records / "search-open").exists():

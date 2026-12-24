@@ -12,6 +12,8 @@ All 32 combinations in [Table 4](https://arxiv.org/html/2610.00722v2#S10) are re
 
 ### Additional experiments
 
+[Offline Two-Room reference](reference.md) · Compare a model trained directly on shifted trajectories with the three test-time adaptation runs at the same starts.
+
 | Question | Comparison | Outcome |
 |---|---|---|
 | [What changes first?](short.md) | 312 short runs over eight shifts | End score after early adaptation |
@@ -114,6 +116,10 @@ Under grid rotation, training the visual projection gave a **+0.0100** score dif
 The [paired comparison](controls.md) matches start IDs across variants. Both reload their source weights before every trial, so the comparison measures within-trial adaptation. We report the 500-episode retained-weight experiments separately.
 
 With all eight shifts included, mean score was **0.2017** with a trainable projection and **0.2004** with a fixed projection. The gap is +0.0013 here and −0.0017 in the paper. Both differences are small relative to the variation across shifts. Each row has its own paired estimate.
+
+**Keeping the updates across episodes can also be unstable.** On grid rotation the [retained AdaJEPA variant](records/formal/two/grid/ada-retained/) reached its best mean score of 0.692 at episode 350 and ended at 0.559. Final goal-hit rates for the three runs were 78%, 61% and 0%. The third run had reached 71% at episode 400. This is a loss of performance under a continued shift. Returning to the original dynamics would require a separate retention test.
+
+The retained variant performs 5,000 updates over 500 episodes, compared with 250 for JEPA-TTT. Use the [matched persistence study](../persistence/) for the comparison that holds update counts equal.
 
 ## Checkpoint and no-shift controls
 

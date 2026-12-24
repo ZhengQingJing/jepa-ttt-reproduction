@@ -15,6 +15,7 @@ Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per chec
 | Two-Room · Grid rotation | Action correction | 250 | 0.251 ± 0.029 | 0.188 | 0.251 | 7.3% |
 | Two-Room · Grid rotation | Full model + SIGReg | 250 | 0.146 ± 0.136 | 0.120 | 0.113 | 1.3% |
 | Two-Room · Grid rotation | Sparse replay | 250 | 0.753 ± 0.002 | 0.677 | 0.751 | 79.3% |
+| Two-Room · Grid rotation | Retained AdaJEPA | 5,000 | 0.692 ± 0.023 | 0.609 | 0.559 | 46.3% |
 | Two-Room · Grid rotation | Sparse stream | 62 | 0.671 ± 0.005 | 0.558 | 0.651 | 55.0% |
 | Two-Room · Grid rotation | Matched sparse stream | 250 | 0.737 ± 0.005 | 0.635 | 0.723 | 74.0% |
 | Two-Room · Grid rotation | Dense stream | 250 | 0.739 ± 0.010 | 0.599 | 0.733 | 75.3% |
@@ -22,6 +23,7 @@ Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per chec
 | Two-Room · Grid rotation | Reset state | 2,000 | 0.176 ± 0.004 | 0.171 | 0.167 | 1.0% |
 | Two-Room · Spatial wave | JEPA-TTT | 250 | 0.736 ± 0.006 | 0.596 | 0.736 | 73.0% |
 | Two-Room · Spatial wave | Sparse replay | 250 | 0.734 ± 0.010 | 0.607 | 0.734 | 65.0% |
+| Two-Room · Spatial wave | Retained AdaJEPA | 5,000 | 0.734 ± 0.020 | 0.643 | 0.734 | 72.7% |
 | Two-Room · Spatial wave | Sparse stream | 62 | 0.656 ± 0.021 | 0.446 | 0.656 | 47.3% |
 | Two-Room · Spatial wave | Matched sparse stream | 250 | 0.732 ± 0.004 | 0.599 | 0.732 | 73.0% |
 | Two-Room · Spatial wave | Dense stream | 250 | 0.753 ± 0.006 | 0.659 | 0.753 | 77.3% |
@@ -74,8 +76,25 @@ Each model scores the same 16 candidates at each of 96 states. We reuse the [sho
 | Full model + SIGReg | 70.2% | 0.802 | 0.174 | +0.138 [+0.095, +0.183] |
 | Sparse replay | 86.7% | 0.954 | 0.022 | -0.014 [-0.036, +0.005] |
 | Action correction | 73.9% | 0.783 | 0.193 | +0.157 [+0.111, +0.208] |
+| Retained AdaJEPA | 77.9% | 0.897 | 0.079 | +0.043 [+0.009, +0.080] |
 
 [Rescoring records](records/diagnostics/) · [Paired estimates](tables/paired-deltas.csv)
+
+### Regenerate the plans with 500-episode checkpoints
+
+We also rerun the full candidate protocol on this shift. Six adapted models and frozen JEPA generate one proposal each. The nine random sequences and the RGB context are identical to the earlier experiment. Own measures each planner’s proposal, and selected measures the choice from all 16. Changing the proposal pool also changes the best attainable return. Compare models within a table.
+
+| Model | Correct pairs | Own | Selected | Regret | Reward MSE on observations |
+|---|---:|---:|---:|---:|---:|
+| [Frozen JEPA](records/formal-rank/two/grid/) | 72.3% | 0.657 | 0.657 | 0.472 | 0.000001 |
+| [JEPA-TTT](records/formal-rank/two/grid/) | 88.4% | 1.073 | 1.100 | 0.029 | 0.000001 |
+| [Action encoder](records/formal-rank/two/grid/) | 68.6% | 0.726 | 0.726 | 0.403 | 0.000001 |
+| [Full model + SIGReg](records/formal-rank/two/grid/) | 68.7% | 0.663 | 0.669 | 0.460 | 0.017398 |
+| [Sparse replay](records/formal-rank/two/grid/) | 88.1% | 1.097 | 1.100 | 0.029 | 0.000001 |
+| [Action correction](records/formal-rank/two/grid/) | 74.2% | 0.824 | 0.809 | 0.320 | 0.000001 |
+| [Retained AdaJEPA](records/formal-rank/two/grid/) | 80.1% | 0.983 | 1.009 | 0.120 | 0.000207 |
+
+[Per-seed table](tables/formal-ranking.csv). Each table covers this shift only.
 
 ## Spatial wave · judge the same plans after 500 episodes
 
@@ -86,6 +105,7 @@ Each model scores the same 16 candidates at each of 96 states. We reuse the [sho
 | Frozen JEPA | 71.9% | 0.772 | 0.144 | +0.119 [+0.083, +0.159] |
 | JEPA-TTT | 81.8% | 0.891 | 0.025 | — |
 | Sparse replay | 81.5% | 0.889 | 0.027 | +0.002 [-0.019, +0.024] |
+| Retained AdaJEPA | 80.7% | 0.848 | 0.068 | +0.043 [+0.007, +0.083] |
 
 [Rescoring records](records/diagnostics/) · [Paired estimates](tables/paired-deltas.csv)
 

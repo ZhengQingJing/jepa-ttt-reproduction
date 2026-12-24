@@ -22,7 +22,7 @@ def weights(model, path):
     )
 
 
-def reward_model(model, renderer, data, name):
+def reward_model(model, renderer, data, name, *, root=ROOT):
     torch.manual_seed(21017)
     model.requires_grad_(False).eval()
     p = torch.as_tensor(data["pos"], device="cuda")
@@ -67,7 +67,7 @@ def reward_model(model, renderer, data, name):
                     "mean": torch.from_numpy(data["action"].mean(0)),
                     "std": torch.from_numpy(data["action"].std(0, ddof=1)),
                 },
-                ROOT / f"models/{name}-reward.pt",
+                root / f"models/{name}-reward.pt",
             )
         else:
             stale += 1
@@ -78,7 +78,8 @@ def reward_model(model, renderer, data, name):
     print("reward fit done", best, flush=True)
 
 
-def pretrain(model, renderer, data):
+def pretrain(model, renderer, data, *, root=ROOT, resume_key=None, keep_epochs=()):
+    """Optional per-epoch continuation for an isolated shifted-data reference."""
     # Match the upstream dataset's four rows with a frame skip of five.
     starts = np.concatenate(
         [
@@ -111,7 +112,21 @@ def pretrain(model, renderer, data):
 
     # The paper specifies linear warm-up then cosine decay but omits the duration.
     steps = len(tr) // 128
-    for ep in range(20):
+    first = 0
+    latest = root / "logs/pretrain-state.pt"
+    if resume_key is not None and latest.is_file():
+        # Only resume trusted local training snapshots from this exact dataset.
+        snapshot = torch.load(latest, map_location="cpu", weights_only=True)
+        if snapshot["data"] != resume_key or snapshot["steps"] != steps:
+            raise ValueError("The saved run uses a different trajectory set")
+        model.load_state_dict(snapshot["model"], strict=True)
+        optimizer.load_state_dict(snapshot["optimizer"])
+        torch.set_rng_state(snapshot["cpu"])
+        torch.cuda.set_rng_state(snapshot["gpu"])
+        first = snapshot["epoch"]
+        del snapshot
+        print("Resumed after epoch", first, flush=True)
+    for ep in range(first, 20):
         model.train()
         perm = tr[torch.randperm(len(tr), device="cuda")]
         total = torch.zeros((), device="cuda")
@@ -151,9 +166,34 @@ def pretrain(model, renderer, data):
         print("epoch", ep + 1, "val_pred_mse", val_sum / len(va), flush=True)
         torch.save(
             {"epoch": ep + 1, "val_pred_mse": val_sum / len(va)},
-            ROOT / "logs/scratch-progress.pt",
+            root / "logs/scratch-progress.pt",
         )
-    torch.save(model.state_dict(), ROOT / "models/scratch-weights.pt")
+        if resume_key is not None:
+            temp = latest.with_suffix(".pending")
+            torch.save(
+                {
+                    "data": resume_key,
+                    "steps": steps,
+                    "epoch": ep + 1,
+                    "model": model.state_dict(),
+                    "optimizer": optimizer.state_dict(),
+                    "cpu": torch.get_rng_state(),
+                    "gpu": torch.cuda.get_rng_state(),
+                },
+                temp,
+            )
+            temp.replace(latest)
+            if ep + 1 in keep_epochs:
+                # Diagnostic copies do not carry the optimizer or change the
+                # RNG state. The full continuation remains in logs/.
+                snapshot = root / f"models/epoch-{ep + 1:02d}.pt"
+                temp = snapshot.with_suffix(".pending")
+                torch.save(
+                    {"data": resume_key, "epoch": ep + 1, "model": model.state_dict()},
+                    temp,
+                )
+                temp.replace(snapshot)
+    torch.save(model.state_dict(), root / "models/scratch-weights.pt")
 
 
 if __name__ == "__main__":

@@ -309,7 +309,7 @@ COMPONENT_AUC = {
     },
     "joint-phase": {"dense-replay": 0.615, "full": 0.708},
     "harmonic": {"dense-replay": 0.520, "full": 0.606},
-    "quadratic": {"dense-replay": 0.539, "correction": 0.270, "action-only": 0.406},
+    "quadratic": {"dense-replay": 0.539, "correction": 0.270, "action-only": 0.406, "full": 0.478},
 }
 
 
@@ -472,7 +472,10 @@ def head_alignment(args, zh):
     tr = lambda en, cn: cn if zh else en
     table = []
     for t, h, en, cn in SHIFTS:
-        if t not in ("two", "reacher") or not (args.inputs / f"readout/{t}/{h}.json").is_file():
+        if (
+            t not in ("two", "reacher", "cube")
+            or not (args.inputs / f"readout/{t}/{h}.json").is_file()
+        ):
             continue
         before, after, gap, lo, hi = alignment_cell(args.inputs, t, h)
         name = tr(en, cn)

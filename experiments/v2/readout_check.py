@@ -33,7 +33,7 @@ def collect(task, source, h):
         assert (cfg["task"], cfg["shift"], cfg["seed"]) == (task.key, h, run)
         for state in pool["states"]:
             prefix = np.asarray(state["prefix"], np.float32)
-            assert prefix.shape == (2, 5, 2)
+            assert prefix.shape == (2, 5, task.dim)
             env = task.env(state["seed"], h)
             try:
                 initial = env.render().copy(order="K")
@@ -115,7 +115,7 @@ def run(args):
 
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
-    p.add_argument("task", choices=("two", "reacher"))
+    p.add_argument("task", choices=("two", "reacher", "cube"))
     p.add_argument("shift")
     p.add_argument("--inputs", type=Path, default=ROOT / "results/v2/records")
     p.add_argument("--models", type=Path, required=True)

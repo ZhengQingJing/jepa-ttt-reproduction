@@ -74,6 +74,47 @@ python experiments/v2/render_swap.py --out runs/proposal-swap.webp \
   --dump runs/swap-trajectories.json --html runs/swap-explorer.html
 ```
 
+## Offline Two-Room references
+
+The [shifted-data comparison](../../results/v2/reference.md) follows [Table 10](https://arxiv.org/html/2610.00722v2#S12.SS4) on Two-Room. For each shift, train one model from scratch on 3,000 trajectories in the changed environment, fit a new reward head, then evaluate once on the same 100 starts as the main experiment. The online learner keeps its original reward head and encounters 500 shifted episodes. These methods use different training data and supervision.
+
+```bash
+for shift in grid wave; do
+  for stage in collect train head evaluate; do
+    python experiments/v2/shift_reference.py "$shift" "$stage" \
+      --out runs/v2/reference-two --recompute --keep-epochs 1 9 20
+  done
+done
+```
+
+The noisy expert chooses the command. We record it before applying the coordinate-dependent rotation inside the simulator. Each trajectory ends at the goal or after 100 steps. The collector replays 40 saved trajectories and checks the pre-action states. Use the optional original-dynamics control below to compare the collected positions, commands and trajectory offsets against the published training data.
+
+```bash
+python experiments/v2/shift_reference.py original collect \
+  --out runs/v2/reference-two --reference data/offline.npz
+```
+
+Training uses 128 windows per batch. The `--recompute` flag lowers memory use by recomputing visual activations during the backward pass. To resume, rerun the train stage with the same dataset, output location and flag. The most recent completed epoch stores parameters, optimizer state and random number states. Separate output directories keep these runs isolated from the original pretrained model.
+
+### Read-only normalization check
+
+The saved early grid and wave snapshots in this study came from epochs 9 and 1. Each was the first available checkpoint after resuming, and is compared to epoch 20 of the same run. Use the optional snapshots above on your own training run. This probe changes the statistics used in a forward pass on a separate model copy. It verifies that the stored statistics reproduce the normal projector output and that all model tensors remain unchanged.
+
+```bash
+for shift in grid wave; do
+  early=1
+  if [ "$shift" = grid ]; then early=9; fi
+  for e in "$early" 20; do
+    file=$(printf 'epoch-%02d.pt' "$e")
+    python experiments/v2/check_reference_stats.py "$shift" \
+      --data runs/v2/reference-two \
+      --checkpoint "runs/v2/reference-two/$shift/models/$file" \
+      --out "runs/v2/reference-two/$shift/normalization-$e.json"
+  done
+done
+python scripts/shift_comparison.py --inputs runs/v2 --out runs/reference-report
+```
+
 ## Run the JEPA controls
 
 ```bash
@@ -334,7 +375,7 @@ python experiments/v2/readout_check.py two grid \
   --models runs/v2/formal --out runs/v2
 ```
 
-The same check supports `two wave`, `reacher joint-phase` and `reacher harmonic`. For a given state, average the two squared errors and then average across the three model copies. Bootstrap the state-level differences within each of the three disjoint groups of 32 states. The [ablation tables](../../results/v2/controls.md) include complete triplets.
+The same check supports `two wave`, `reacher joint-phase`, `reacher harmonic` and `cube quadratic`. For a given state, average the two squared errors and then average across the three model copies. Bootstrap the state-level differences within each of the three disjoint groups of 32 states. The [ablation tables](../../results/v2/controls.md) include complete triplets.
 
 ## Audit saved runs
 
