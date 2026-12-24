@@ -52,6 +52,12 @@ Both used the same planner settings, replay schedule and evaluation starts, but 
 
 At each of 96 common states, we gave the two trained selectors the same 16 proposals. With only the action encoder adapted, pairwise ordering accuracy was **68.5%** and mean realized return of the selected plan was **0.751**. With JEPA-TTT these rose to **86.8%** and **0.940**. Since both selectors could choose from exactly the same plans, the gain in this test comes from ranking. These proposals were generated before loading the 500-episode selectors.
 
+## Cube · Which updates help with coupled commands?
+
+Under quadratic coupling, the frozen controller reached its goal on 26.0% of starts. [Adapting only the action encoder](records/formal/cube/quadratic/action-only/) brought this to 58.3%. Allowing updates to the predictor and prediction projection as well raised the hit rate to **98.3%**. Both adaptive controllers started at the same score (0.206), ran for 500 episodes and took 250 optimizer steps. Their final scores were 0.468 and 0.640.
+
+The additional modules improved the goal-hit rate by 40.0 percentage points, with a [95% paired interval](tables/paired-deltas.csv) of 31.0 to 49.3 points conditional on these weights. The planners collected separate trajectories, so the difference includes the effects of acting on their changing predictions.
+
 ## Reacher · Does the result depend on when we stop?
 
 On joint phase, PPO-TTT led JEPA-TTT at every scheduled checkpoint through episode 300. At episode 350, JEPA-TTT moved ahead, **0.424 to 0.361**. It finished at **0.635 to 0.397**, with goal-hit rates of 25.0% and 0.7%. Over the whole 500 episodes, PPO-TTT still had the higher normalized AUC, **0.427 to 0.379**. The paired 95% interval for JEPA-TTT minus PPO-TTT AUC was [−0.092, −0.005] over the 100 fixed starts.

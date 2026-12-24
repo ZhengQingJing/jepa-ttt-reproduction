@@ -25,6 +25,8 @@ Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per chec
 | Two-Room · Spatial wave | Dense stream | 250 | 0.753 ± 0.006 | 0.659 | 0.753 | 77.3% |
 | Two-Room · Spatial wave | Keep state | 2,000 | 0.730 ± 0.019 | 0.657 | 0.730 | 71.3% |
 | Two-Room · Spatial wave | Reset state | 2,000 | 0.464 ± 0.026 | 0.450 | 0.464 | 7.7% |
+| Cube · Quadratic | JEPA-TTT | 250 | 0.641 ± 0.012 | 0.522 | 0.640 | 98.3% |
+| Cube · Quadratic | Action encoder | 250 | 0.468 ± 0.023 | 0.334 | 0.468 | 58.3% |
 
 Only shifts with at least one completed control are listed. The persistence pair uses within-episode batches of eight. The retained AdaJEPA variant updates after each completed action block. The [archived controls](tables/archive.csv) and [new runs](tables/formal.csv) provide the individual protocols.
 
