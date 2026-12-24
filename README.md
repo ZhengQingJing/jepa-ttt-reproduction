@@ -112,7 +112,9 @@ For JEPA-TTT we ran **three 500-episode deployments** per shift from one offline
 
 ![JEPA-TTT leads on grid rotation. FOWM leads on spatial wave. Shading shows sample SD across three runs.](docs/media/v2-two-room-en.svg)
 
-After 500 episodes, **JEPA-TTT** had the highest goal-hit rate on grid rotation (70.7%). **FOWM** led on spatial wave (86.3%). PPO-TTT peaked at a score of 0.756 on wave but ended at 0.510. PPO-TTT and FOWM both receive true task rewards during adaptation. JEPA-TTT learns from prediction errors using images and commands. [Compare all controllers and inspect the paired results](results/v2/).
+Among the main controllers, **JEPA-TTT** had the highest goal-hit rate at episode 500 on grid rotation (70.7%). **FOWM** led on spatial wave (86.3%). PPO-TTT and FOWM both receive true task rewards during adaptation. JEPA-TTT learns from prediction errors using images and commands. [Inspect the paired results](results/v2/).
+
+**Does replay need all those windows?** A [sparse-replay ablation](results/v2/controls.md) stored 4,000 windows in place of 16,000, keeping all 250 updates. It reached 79.3% on grid rotation, above dense replay’s 70.7%. On spatial wave it reached 65.0%, below dense replay’s 73.0%. Both buffers grew with deployment time.
 
 ### Two-Room · What if a better plan is already available?
 
@@ -155,7 +157,7 @@ PushT scores peak block coverage. We report it separately from the six terminal-
   <a href="results/pusht-diagnostics/"><img src="docs/media/pusht-cem.webp" width="590" alt="The frozen pusher leaves the camera on the left. Bounding the rotated target keeps it in view on the right."></a>
 </p>
 
-In a **separate 100-episode experiment**, bounding the rotated target raised final mean peak coverage from 0.087 to 0.390. Neither variant achieved the 95% goal threshold. [Paired design and limitations](results/v2/#pusht-boundary-test)
+In a **separate 100-episode experiment**, bounding the rotated target raised final mean peak coverage from 0.087 to 0.390. With the full planning budget and 500 episodes, a single paired run gave 0.086 with raw rotation and 0.498 with bounding. Neither reached the 95% goal threshold. Bounding changes the simulated dynamics and is kept outside the benchmark. [Paired design and limitations](results/v2/#pusht-boundary-test)
 
 ### Which starts improved?
 

@@ -58,6 +58,8 @@ Under quadratic coupling, the frozen controller reached its goal on 26.0% of sta
 
 The additional modules improved the goal-hit rate by 40.0 percentage points, with a [95% paired interval](tables/paired-deltas.csv) of 31.0 to 49.3 points conditional on these weights. The planners collected separate trajectories, so the difference includes the effects of acting on their changing predictions.
 
+The [learned action-correction network](records/formal/cube/quadratic/correction/) adjusts the commands used inside the rollout. The simulator still receives the original command. With the same 250 updates, this control finished at 0.205 and hit the goal in 15.7% of trials. Its AUC of 0.188 was below the frozen score of 0.206. [AUC differences at equal update counts](controls.md) include the comparison with the paper.
+
 ## Reacher · Does the result depend on when we stop?
 
 On joint phase, PPO-TTT led JEPA-TTT at every scheduled checkpoint through episode 300. At episode 350, JEPA-TTT moved ahead, **0.424 to 0.361**. It finished at **0.635 to 0.397**, with goal-hit rates of 25.0% and 0.7%. Over the whole 500 episodes, PPO-TTT still had the higher normalized AUC, **0.427 to 0.379**. The paired 95% interval for JEPA-TTT minus PPO-TTT AUC was [−0.092, −0.005] over the 100 fixed starts.
@@ -75,7 +77,8 @@ At episode 500 on Cube quadratic coupling, JEPA-TTT scored **0.056 higher than F
 | Sparse stream | 62 | 0.558 | 0.446 |
 | Compute-matched sparse stream | 250 | 0.635 | 0.599 |
 | Dense stream | 250 | 0.599 | **0.659** |
-| Dense replay | 250 | **0.648** | 0.596 |
+| Dense replay | 250 | 0.648 | 0.596 |
+| [Sparse replay](records/formal/two/grid/sparse-replay/) | 250 | **0.677** | 0.607 |
 
 Matching the update budget improved both sparse-stream results. Switching from a dense stream to random replay improved grid AUC in all three runs and reduced wave AUC in all three. The separate [matched persistence study](../persistence/) found gains on both shifts when carrying weights and optimizer state across episodes. That study uses 2,000 updates in both arms. [Streaming records](../additional/stream-controls/) · [Per-run curves](tables/archive-runs.json)
 
@@ -96,11 +99,15 @@ We ran a separate sensitivity test with 100 deployment episodes, 32 fixed starts
 
 Subtracting each arm’s own frozen score leaves a difference in gains of **+0.247**. It was positive on 30 of the 32 starts after averaging over seeds. The paired 95% interval over starts was [0.195, 0.297]. Both groups missed the 95% coverage threshold. The authors’ boundary handling remains unknown. We keep this intervention separate from the original benchmark.
 
+The [500-episode diagnostic](controls.md) uses the full planner and deployment seed 0. After subtracting each variant’s starting coverage, the bounded run gained **0.409 more** than raw rotation [0.373, 0.444] across the same 100 starts. The interval measures start variability within this one training pair. Peak coverage averaged 0.549 at episode 200 and 0.498 at episode 500 in the bounded run. The goal-hit rate remained zero.
+
 ## AdaJEPA · Should the visual projection adapt within a trial?
 
 Under grid rotation, training the visual projection gave a **+0.0100** score difference relative to freezing it, with a paired 95% interval of [+0.0021, +0.0179] over 300 starts. [Table 5](https://arxiv.org/html/2610.00722v2#S10.SS1) reports a difference of −0.0439 in the opposite direction. For Reacher joint phase, the measured difference of −0.0008 is close to the paper’s −0.0007.
 
 The [paired comparison](controls.md) matches start IDs across variants. Both reload their source weights before every trial, so the comparison measures within-trial adaptation. We report the 500-episode retained-weight experiments separately.
+
+With all eight shifts included, mean score was **0.2017** with a trainable projection and **0.2004** with a fixed projection. The gap is +0.0013 here and −0.0017 in the paper. Both differences are small relative to the variation across shifts. Each row has its own paired estimate.
 
 ## Checkpoint and no-shift controls
 

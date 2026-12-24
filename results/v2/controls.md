@@ -13,6 +13,7 @@ Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per chec
 | Two-Room · Grid rotation | JEPA-TTT | 250 | 0.737 ± 0.007 | 0.648 | 0.718 | 70.7% |
 | Two-Room · Grid rotation | Action encoder | 250 | 0.340 ± 0.141 | 0.229 | 0.340 | 9.7% |
 | Two-Room · Grid rotation | Action correction | 250 | 0.251 ± 0.029 | 0.188 | 0.251 | 7.3% |
+| Two-Room · Grid rotation | Sparse replay | 250 | 0.753 ± 0.002 | 0.677 | 0.751 | 79.3% |
 | Two-Room · Grid rotation | Sparse stream | 62 | 0.671 ± 0.005 | 0.558 | 0.651 | 55.0% |
 | Two-Room · Grid rotation | Matched sparse stream | 250 | 0.737 ± 0.005 | 0.635 | 0.723 | 74.0% |
 | Two-Room · Grid rotation | Dense stream | 250 | 0.739 ± 0.010 | 0.599 | 0.733 | 75.3% |
@@ -27,8 +28,37 @@ Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per chec
 | Two-Room · Spatial wave | Reset state | 2,000 | 0.464 ± 0.026 | 0.450 | 0.464 | 7.7% |
 | Cube · Quadratic | JEPA-TTT | 250 | 0.641 ± 0.012 | 0.522 | 0.640 | 98.3% |
 | Cube · Quadratic | Action encoder | 250 | 0.468 ± 0.023 | 0.334 | 0.468 | 58.3% |
+| Cube · Quadratic | Action correction | 250 | 0.216 ± 0.027 | 0.188 | 0.205 | 15.7% |
 
 Only shifts with at least one completed control are listed. The persistence pair uses within-episode batches of eight. The retained AdaJEPA variant updates after each completed action block. The [archived controls](tables/archive.csv) and [new runs](tables/formal.csv) provide the individual protocols.
+
+## Same update budget · how much does the learning rule matter?
+
+The sign is JEPA-TTT AUC minus the control AUC. A negative value favors the control. Each pair shares the initial evaluation, 500 deployment episodes, 250 updates and 64 windows per update. Their actions and resulting data can diverge. The intervals resample the 100 starts after averaging over the three deployments at each start.
+
+| Shift | Control | Measured gap | Paired 95% interval | Paper gap |
+|---|---|---:|---:|---:|
+| Two-Room · Grid rotation | Action encoder | +0.419 | [+0.405, +0.433] | +0.426 |
+| Two-Room · Grid rotation | Action correction | +0.460 | [+0.439, +0.480] | +0.484 |
+| Two-Room · Grid rotation | Sparse replay | -0.028 | [-0.035, -0.022] | -0.022 |
+| Two-Room · Spatial wave | Sparse replay | -0.010 | [-0.016, -0.005] | +0.045 |
+| Cube · Quadratic | Action encoder | +0.188 | [+0.154, +0.223] | +0.133 |
+| Cube · Quadratic | Action correction | +0.334 | [+0.300, +0.366] | +0.269 |
+
+Only complete three-run comparisons appear. Reference differences use the respective JEPA-TTT column from [Table 11](https://arxiv.org/html/2610.00722v2#S14.SS1) for trainable components and [Table 12](https://arxiv.org/html/2610.00722v2#S14.SS2) for sparse replay. The other parts of this page also cover protocols with different update budgets.
+
+## Two-Room · what does a smaller replay buffer cost?
+
+Both methods run for 500 episodes. Each performs 250 optimizer steps on batches of 64. Dense replay adds 32 overlapping training windows per episode. Sparse replay admits eight aligned with action blocks. Both retain the full history of admitted windows and sample it repeatedly.
+
+| Shift | Method | Stored windows | Data (MiB) | AUC | Final score | Final hits |
+|---|---|---:|---:|---:|---:|---:|
+| Grid rotation | Dense replay | 16,000 | 48.7 | 0.648 | 0.718 | 70.7% |
+| Grid rotation | Sparse replay | 4,000 | 12.2 | 0.677 | 0.751 | 79.3% |
+| Spatial wave | Dense replay | 16,000 | 48.7 | 0.596 | 0.736 | 73.0% |
+| Spatial wave | Sparse replay | 4,000 | 12.2 | 0.607 | 0.734 | 65.0% |
+
+The memory estimate counts only the tensors in populated windows. Each window contains four 192-dimensional latents and three 10-dimensional command blocks, totaling 798 float32 values or 3,192 bytes. It excludes spare capacity, the model, the optimizer and GPU workspace. Sampling less densely reduces growth by 75%. Neither method tests eviction. The number of entries still grows linearly with deployment length.
 
 ## Grid rotation · judge the same plans after 500 episodes
 
@@ -39,6 +69,7 @@ Each model scores the same 16 candidates at each of 96 states. We reuse the [sho
 | Frozen JEPA | 67.3% | 0.657 | 0.318 | +0.283 [+0.232, +0.335] |
 | JEPA-TTT | 86.8% | 0.940 | 0.036 | — |
 | Action encoder | 68.5% | 0.751 | 0.225 | +0.189 [+0.139, +0.241] |
+| Sparse replay | 86.7% | 0.954 | 0.022 | -0.014 [-0.036, +0.005] |
 | Action correction | 73.9% | 0.783 | 0.193 | +0.157 [+0.111, +0.208] |
 
 [Rescoring records](records/diagnostics/) · [Paired estimates](tables/paired-deltas.csv)
@@ -55,6 +86,28 @@ Each model scores the same 16 candidates at each of 96 states. We reuse the [sho
 
 [Rescoring records](records/diagnostics/) · [Paired estimates](tables/paired-deltas.csv)
 
+## PushT · single-run action boundary diagnostic
+
+Both trials run 500 episodes and 2,203 updates with the same source weights, seed 0, 100 evaluation starts and full CEM. Only one branch clips the rotated target to the arena. This changes the actual simulator dynamics. The original benchmark retains raw rotation. The separate three-run sensitivity study uses 100 episodes and smaller search.
+
+| Episode | Raw coverage | Bounded coverage | Raw hits | Bounded hits |
+|---:|---:|---:|---:|---:|
+| 0 | 0.075 | 0.078 | 0.0% | 0.0% |
+| 50 | 0.078 | 0.265 | 0.0% | 0.0% |
+| 100 | 0.078 | 0.284 | 0.0% | 0.0% |
+| 150 | 0.079 | 0.434 | 0.0% | 0.0% |
+| 200 | 0.075 | 0.549 | 0.0% | 0.0% |
+| 250 | 0.078 | 0.510 | 0.0% | 0.0% |
+| 300 | 0.077 | 0.519 | 0.0% | 0.0% |
+| 350 | 0.083 | 0.486 | 0.0% | 0.0% |
+| 400 | 0.082 | 0.512 | 0.0% | 0.0% |
+| 450 | 0.087 | 0.486 | 0.0% | 0.0% |
+| 500 | 0.086 | 0.498 | 0.0% | 0.0% |
+
+The difference in coverage change from episode zero, bounded minus raw, was +0.409. The paired 95% interval over starts was [+0.373, +0.444]. This estimate comes from one training seed and cannot identify the authors’ simulator settings.
+
+[Raw rotation](../additional/pusht/action/run0/ttt.json) · [Bounded targets](records/bounded500/pusht/action/dense-replay/run0/result.json) · [Motion audit](../pusht-diagnostics/)
+
 ## Should AdaJEPA update the visual projection?
 
 Both variants update the last prediction block and normalization. The trainable variant also changes the visual projection. Each of the three runs averages 100 trials, resetting the model at the start of each trial. The difference is trainable minus fixed.
@@ -67,8 +120,9 @@ Both variants update the last prediction block and normalization. The trainable 
 | Reacher · Harmonic | 0.167 ± 0.033 | 0.166 ± 0.035 | +0.0016 [-6.1e-06, +0.0035] | -0.0007 |
 | Cube · Quadratic | 0.312 ± 0.017 | 0.326 ± 0.020 | -0.0139 [-0.0310, +0.0026] | -0.0254 |
 | Cube · Delayed | 0.045 ± 0.005 | 0.044 ± 0.006 | +0.0012 [-0.0005, +0.0028] | +0.0122 |
-| PushT · Action rotation | 0.077 ± 0.002 | — | — | +0.0168 |
-| PushT · Contact rotation | 0.159 ± 0.004 | — | — | +0.0337 |
+| PushT · Action rotation | 0.077 ± 0.002 | 0.077 ± 0.001 | +0.0003 [-3.7e-05, +0.0010] | +0.0168 |
+| PushT · Contact rotation | 0.159 ± 0.004 | 0.156 ± 0.007 | +0.0029 [-0.0108, +0.0169] | +0.0337 |
+| **Mean across shifts** | 0.2017 | 0.2004 | +0.0013 | −0.0017 |
 
 We pair the two variants by initial state. Each of the three runs uses a separate set of 100 starts. The 95% intervals resample those pairs within each run 10,000 times. They measure variation across starts given the source weights. Differences use the unrounded reproduction values and the reported means from [Table 5](https://arxiv.org/html/2610.00722v2#S10.SS1).
 

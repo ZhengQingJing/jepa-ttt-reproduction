@@ -1,0 +1,3 @@
+task,shift,method,n,seeds,episodes,updates_mean,initial,best,best_sd,best_episode,auc,auc_sd,final,hit_final,peak_hit,peak_hit_episode
+pusht,action,bounded,1,0,500,2203,0.07800454269539836,0.5486689155772088,,200,0.43324520535067157,,0.49801728699666953,0.0,0.0,0
+pusht,action,raw,1,0,500,2203,0.07486769414292377,0.08742562241906832,,450,0.07990175261304681,,0.08606961489574476,0.0,0.0,0

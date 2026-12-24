@@ -50,7 +50,15 @@ def verify_group(base, shift, seed):
     formal_file = base / "formal-rank/two" / shift / f"run{seed}/ranking.json"
     late = read(formal_file) if formal_file.exists() else None
     if late is not None:
-        assert late["complete"] and late["config"] == dict(short["config"], trained_episodes=500)
+        assert late["config"] == dict(short["config"], trained_episodes=500)
+        assert 0 <= len(late["states"]) <= 32
+        assert late["complete"] == (len(late["states"]) == 32)
+        # This is an optional independent replay. Its points never enter
+        # the 32 swap observations. Compare only complete groups, just as
+        # audit_rankings.py does when reading a live experiment folder.
+        if not late["complete"]:
+            print("Deferred auxiliary replay check for", shift, seed, "until all states are ready")
+            late = None
     result = []
     for i, (st, long, change) in enumerate(
         zip(short["states"], rescored["states"], trial["states"])

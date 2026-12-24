@@ -290,6 +290,146 @@ ADA_PAPER = {
 }
 
 
+# Table 11 uses its own JEPA-TTT series. Table 12 matches that series
+# for the sparse-replay comparison. Keep them separate from Table 4.
+COMPONENT_AUC = {
+    "grid": {
+        "dense-replay": 0.731,
+        "correction": 0.247,
+        "action-only": 0.305,
+        "full": 0.166,
+        "sparse-replay": 0.753,
+    },
+    "wave": {
+        "dense-replay": 0.733,
+        "correction": 0.540,
+        "action-only": 0.440,
+        "full": 0.162,
+        "sparse-replay": 0.688,
+    },
+    "joint-phase": {"dense-replay": 0.615, "full": 0.708},
+    "harmonic": {"dense-replay": 0.520, "full": 0.606},
+    "quadratic": {"dense-replay": 0.539, "correction": 0.270, "action-only": 0.406},
+}
+
+
+def component_gaps(args, cells, zh):
+    tr = lambda en, cn: cn if zh else en
+    contrasts = {
+        (r["task"], r["shift"], r["contrast"]): r
+        for r in read(args.tables / "paired-deltas.csv")
+        if r["metric"] == "auc" and r["contrast"].startswith("ttt-vs-")
+    }
+    if not contrasts:
+        return []
+    items = []
+    for t, h, en, cn in SHIFTS:
+        if h not in COMPONENT_AUC:
+            continue
+        paper = COMPONENT_AUC[h]
+        main = cells[t, h, "dense-replay"]
+        for k, a, b in CONTROLS[1:5]:
+            if (t, h, k) not in cells:
+                continue
+            comp = cells[t, h, k]
+            assert comp["episodes"] == main["episodes"] == "500"
+            assert int(float(comp["updates_mean"])) == int(float(main["updates_mean"])) == 250
+            assert abs(float(comp["initial"]) - float(main["initial"])) < 1e-6
+            iv = contrasts[t, h, "ttt-vs-" + k]
+            v = float(main["auc"]) - float(comp["auc"])
+            assert int(iv["state_groups"]) == 3 and int(iv["eligible_states"]) == 100
+            assert abs(v - float(iv["mean_delta"])) < 1e-6
+            interval = f"[{float(iv['conditional_lo']):+.3f}, {float(iv['conditional_hi']):+.3f}]"
+            items.append(
+                f"| {tr(en, cn)} | {tr(a, b)} | {v:+.3f} | {interval} | {paper['dense-replay'] - paper[k]:+.3f} |"
+            )
+    if not items:
+        return []
+    return [
+        tr(
+            "## Same update budget · how much does the learning rule matter?",
+            "## 同样更新 250 次，学习方式有多大影响？",
+        ),
+        "",
+        tr(
+            "The sign is JEPA-TTT AUC minus the control AUC. A negative value favors the control. Each pair shares the initial evaluation, 500 deployment episodes, 250 updates and 64 windows per update. Their actions and resulting data can diverge. The intervals resample the 100 starts after averaging over the three deployments at each start.",
+            "表内用 JEPA-TTT 的 AUC 减去对照方法的 AUC。负值表示对照方法更高。每一组都从相同的初始评测出发，部署 500 轮，更新 250 次，每批 64 个窗口。各自选择的动作和采到的数据可以不同。区间按起点先对三次部署取平均，再对 100 个起点重采样。",
+        ),
+        "",
+        tr(
+            "| Shift | Control | Measured gap | Paired 95% interval | Paper gap |",
+            "| 扰动 | 对照方法 | 实测 AUC 差 | 配对 95% 区间 | 论文 AUC 差 |",
+        ),
+        "|---|---|---:|---:|---:|",
+        *items,
+        "",
+        tr(
+            "Only complete three-run comparisons appear. Reference differences use the respective JEPA-TTT column from [Table 11](https://arxiv.org/html/2610.00722v2#S14.SS1) for trainable components and [Table 12](https://arxiv.org/html/2610.00722v2#S14.SS2) for sparse replay. The other parts of this page also cover protocols with different update budgets.",
+            "只列出三次运行都完成的对照。可训练模块的论文差值取自[表 11](https://arxiv.org/html/2610.00722v2#S14.SS1)，稀疏回放取自[表 12](https://arxiv.org/html/2610.00722v2#S14.SS2)，分别与所在表格的 JEPA-TTT 列相减。本页其他实验还包含更新预算不同的方法。",
+        ),
+        "",
+    ]
+
+
+def replay_storage(args, cells, zh):
+    """Count populated windows. Exclude slack, model state and allocator overhead."""
+    tr = lambda en, cn: cn if zh else en
+    records = []
+    for h in ("grid", "wave"):
+        if ("two", h, "sparse-replay") not in cells:
+            continue
+        label = tr("Grid rotation", "网格旋转") if h == "grid" else tr("Spatial wave", "空间波动")
+        for m, n, method in [
+            ("dense-replay", 32, tr("Dense replay", "密集回放")),
+            ("sparse-replay", 8, tr("Sparse replay", "稀疏回放")),
+        ]:
+            cell = cells["two", h, m]
+            for k in range(3):
+                path = (
+                    ROOT / f"results/two-room-{h}/run{k}/ttt.json"
+                    if m == "dense-replay"
+                    else args.inputs / f"formal/two/{h}/{m}/run{k}/result.json"
+                )
+                d = json.loads(path.read_text())
+                checks = d["checkpoints"]
+                assert [p["episode"] for p in checks] == list(range(0, 501, 50))
+                for p in checks[1:]:
+                    windows = p["nwindows" if m == "dense-replay" else "windows_seen"]
+                    assert windows == n * p["episode"]
+                    assert p["updates"] == p["episode"] // 2
+            entries = n * 500
+            size = entries * (4 * 192 + 3 * 10) * 4 / 2**20
+            records.append(
+                f"| {label} | {method} | {entries:,} | {size:.1f} | {float(cell['auc']):.3f} | {float(cell['final']):.3f} | {float(cell['hit_final']):.1%} |"
+            )
+    if not records:
+        return []
+    return [
+        tr(
+            "## Two-Room · what does a smaller replay buffer cost?",
+            "## Two-Room · 少存四分之三的窗口，效果怎样？",
+        ),
+        "",
+        tr(
+            "Both methods run for 500 episodes. Each performs 250 optimizer steps on batches of 64. Dense replay adds 32 overlapping training windows per episode. Sparse replay admits eight aligned with action blocks. Both retain the full history of admitted windows and sample it repeatedly.",
+            "两组都部署 500 轮，各更新 250 次，每批 64 个窗口。密集回放每轮存入 32 个重叠窗口，稀疏回放每轮只存入 8 个与动作块对齐的窗口。两者都保留所有已存入的窗口，并从中反复抽样。",
+        ),
+        "",
+        tr(
+            "| Shift | Method | Stored windows | Data (MiB) | AUC | Final score | Final hits |",
+            "| 扰动 | 采样方式 | 已存窗口 | 数据量 (MiB) | AUC | 最终得分 | 最终命中率 |",
+        ),
+        "|---|---|---:|---:|---:|---:|---:|",
+        *records,
+        "",
+        tr(
+            "The memory estimate counts only the tensors in populated windows. Each window contains four 192-dimensional latents and three 10-dimensional command blocks, totaling 798 float32 values or 3,192 bytes. It excludes spare capacity, the model, the optimizer and GPU workspace. Sampling less densely reduces growth by 75%. Neither method tests eviction. The number of entries still grows linearly with deployment length.",
+            "数据量按实际填入的窗口估算。每个窗口包含四个 192 维表征和三个 10 维动作块，共 798 个 float32 数值，占 3,192 字节。估算不含预留空间、模型、优化器和计算时的临时显存。稀疏回放把窗口数据的增长速度降低了 75%。两组都未测试淘汰机制，存量依然随部署时长线性增长。",
+        ),
+        "",
+    ]
+
+
 def signed_limit(raw):
     """Keep a tiny nonzero bound visible without printing negative zero."""
     value = float(raw)
@@ -357,6 +497,8 @@ def make(args, zh):
             "只列出至少有一种完整对照的扰动。保留与重置这组实验每批使用轮内的 8 个样本。跨轮保留的 AdaJEPA 每执行一个完整动作块就更新一次。数据见[原有实验](tables/archive.csv)及[新增记录](tables/formal.csv)。",
         ),
         "",
+        *component_gaps(args, cells, zh),
+        *replay_storage(args, cells, zh),
         *long_table(args, zh, "grid"),
         *long_table(args, zh, "wave"),
         *boundary_test(args, zh),
