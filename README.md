@@ -114,6 +114,23 @@ For JEPA-TTT we ran **three 500-episode deployments** per shift from one offline
 
 After 500 episodes, **JEPA-TTT** had the highest goal-hit rate on grid rotation (70.7%). **FOWM** led on spatial wave (86.3%). PPO-TTT peaked at a score of 0.756 on wave but ended at 0.510. PPO-TTT and FOWM both receive true task rewards during adaptation. JEPA-TTT learns from prediction errors using images and commands. [Compare all controllers and inspect the paired results](results/v2/).
 
+### Two-Room · What if a better plan is already available?
+
+We held 15 of 16 plans fixed at each of 96 grid-rotation states. In **65 states**, the replacement beat all 16 original plans in the simulator. Frozen JEPA chose it **0/65** times. JEPA-TTT chose it **64/65** times. Across all 96 states, the adapted model’s return also **fell in 13** after the swap. This extra test evaluates a single 25-step decision.
+
+Did JEPA-TTT just favor its own proposal? Two other deployments trained on grid rotation picked it in **125 of 130** decisions on those same 65 states. With the same two seeds trained on spatial wave, the count dropped to **12 of 130**.
+
+[Compare both shifts and the follow-up states](results/v2/swap.md) · [Download the interactive replay](https://github.com/ZhengQingJing/jepa-ttt-reproduction/raw/refs/heads/main/docs/media/v2-swap-explorer.html)
+
+<details>
+<summary><strong>Watch both models choose from the same plans</strong></summary>
+
+![Two-Room simulation replay with one replacement candidate](docs/media/v2-swap.webp)
+
+The example illustrates a disagreement. The [selection rule](results/v2/swap.md) and the [192 state records](results/v2/tables/swap-starts.csv) include the full context.
+
+</details>
+
 ### Cube · Can a larger search make a worse choice?
 
 [![Same Cube start, two model checkpoints and two search budgets. Orange shows forecast return, teal shows realized return.](docs/media/v2-cube-search.webp)](results/v2/search.md)

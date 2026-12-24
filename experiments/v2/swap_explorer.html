@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEPA-TTT · Two-Room</title>
+<style>
+:root{--ink:#142e41;--quiet:#425c6a;--accent:#00755f;--frozen:#af4619;--new:#6745b4;--line:#d6e2e3;--paper:#f3f7f6;--panel:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);font-family:Inter,"Segoe UI","PingFang SC","Microsoft Yahei",Arial,sans-serif;color:var(--ink);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1260px,95%);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}
+header>div, .bar,.spread{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{min-height:60px;padding:9px 0}
+a{color:var(--accent);text-underline-offset:3px}header a{font-weight:650;text-decoration:none}
+.brand{font-weight:800;font-size:15px;letter-spacing:.06em;display:flex;gap:12px;align-items:center}
+.brand svg{width:35px;height:30px}
+button,select{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);padding:7px 12px;border-radius:8px;background:white;color:var(--ink);cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid #609bc9;outline-offset:2px}
+h1{font-size:clamp(24px,3vw,38px);letter-spacing:-.03em;line-height:1.2;margin:0 0 8px}
+h2{font-size:18px;line-height:1.35;margin:0}
+p{margin:0}main{padding:24px 0}
+.desc{color:var(--quiet);margin:0 0 18px;font-size:16px;max-width:1050px}
+.small{color:var(--quiet);font-size:13px}
+.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.group{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.toggle{background:#e1e9e9;padding:4px;border-radius:10px;display:inline-flex;gap:2px}
+.toggle button{background:transparent;border-color:transparent;padding:6px 11px}
+.toggle [aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 1px 3px #132e4129}
+#version [aria-pressed=true]{background:var(--new)}
+#seed{font-family:Consolas,monospace;min-width:112px}
+#jump{color:var(--accent)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#112e40;color:#fff;gap:1px;margin:16px 0;border-radius:14px;padding:17px 0}
+.metric{padding:0 20px;border-left:1px solid #466171}.metric:first-child{border:0}
+.metric b{display:block;font-size:25px;line-height:1.25}
+.metric span{font-size:13px;color:#dce9ed}
+.layout{display:grid;grid-template-columns:minmax(0,2.04fr) minmax(307px,1fr);gap:14px;align-items:start}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0;overflow:hidden}
+.head{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:space-between;padding:15px 16px 11px}
+.pick{font-size:14px;font-weight:750;background:#f0f3f5;padding:3px 10px;border-radius:7px}
+.frame{margin:0 auto;width:min(100%,382px)}
+.frame svg{display:block;width:100%;height:auto}
+.data{padding:9px 16px 13px}
+.data>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
+.data>div+div{border-top:1px solid #e8eff0}
+.data span{font-size:14px;color:var(--quiet)}
+.data b{font-size:18px}
+.teal{color:var(--accent)}.rust{color:var(--frozen)}.purple{color:var(--new)}
+.key{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:12px 0;color:var(--quiet);font-size:13px}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{width:20px;display:inline-block;border-top:3px solid #aabfc6}
+.key i.dash{border-top:3px dashed var(--new)}
+.key i.target{border-radius:100%;width:12px;height:12px;background:#fee4a8;border:2px solid #a3761e}
+.key i.focus{border-color:#1385bd}
+.player{display:flex;align-items:center;gap:12px;margin:10px 0 13px}
+.player button{background:var(--accent);color:#fff;min-width:92px}
+.player input{flex:1;min-width:0;accent-color:var(--accent)}
+#step{font-family:Consolas,monospace;font-weight:bold}
+.grid{padding:13px 14px 14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 8px}
+th,td{white-space:nowrap;text-align:right;padding:4px 6px}
+th{font-size:13px;background:#edf3f4}th:first-child,td:first-child{text-align:left}
+td{border-bottom:1px solid #e7efef}
+td button{font-size:13px;border:0;color:inherit;padding:0 4px;background:none;text-decoration:underline;text-underline-offset:2px}
+tbody tr{cursor:pointer}tr.slot{background:#f3effd;color:var(--new)}
+tr.active{background:#e0f2fc;outline:1px solid #7ec1db}
+td.chosen{font-weight:800;box-shadow:inset 0 -2px currentColor}
+#hint{min-height:2.5em}
+#summary{margin-bottom:12px;color:var(--ink);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:16px 0;color:var(--quiet);font-size:14px;max-width:1100px}
+footer p+p{margin-top:9px}
+.note{background:#e6eeef;color:#294958;padding:12px 14px;border-radius:10px;font-size:14px;margin-top:10px}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.controls{justify-content:flex-start}.metrics{grid-template-columns:repeat(2,1fr);row-gap:14px}.metric:nth-child(3){border:0}.metric{padding:0 16px}}
+@media(max-width:570px){body{font-size:14px}.brand{font-size:12px}.brand svg{width:27px}.attribution{font-size:12px}.desc{font-size:14px}.twins{gap:7px}.head{padding:10px 9px;display:block}.head h2{font-size:15px;margin-bottom:6px}.pick{display:inline-block;font-size:12px}.data{padding:5px 9px 8px}.data>div{align-items:flex-start;flex-direction:column;gap:0}.data span{font-size:12px}.data b{font-size:15px}.group{gap:5px}.metrics{margin:12px 0;padding:12px 0}.metric{padding:0 10px}.metric b{font-size:21px}.metric span{font-size:12px}main{padding:16px 0}.toggle button,button,select{font-size:13px;padding:6px 8px}.key{gap:5px 12px}.grid{padding:12px 8px}th,td{padding:4px}.attribution{margin-left:auto}header>div{gap:6px}.player{gap:6px}}
+@media(max-width:355px){th,td{font-size:12px;padding:3px}header>div{gap:5px}}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><svg viewBox="0 0 36 30" aria-hidden="true"><rect x="1" y="2" width="34" height="26" rx="5" fill="none" stroke="#173b47" stroke-width="2"/><path d="M18 2v6m0 7v13" stroke="#173b47" stroke-width="2.4"/><path d="M8 20Q14 7 20 12T28 15" stroke="#00755f" stroke-width="2.2" fill="none"/><circle cx="8" cy="20" r="2.6" fill="#b24917"/><circle cx="28" cy="15" r="2.6" fill="#00755f"/></svg>JEPA-TTT &nbsp; / &nbsp; TWO-ROOM</div>
+  <div class="group attribution"><span data-zh="独立复现" data-en="Independent reproduction"></span><a href="https://github.com/ZhengQingJing/jepa-ttt-reproduction">@ZhengQingJing</a><button id="lang">English</button></div>
+</div></header>
+<main>
+  <h1 data-zh="只换一个候选，模型会改选吗？" data-en="Does one new plan change the decision?"></h1>
+  <p class="desc" data-zh="同一状态，同一组 16 个方案。保留 15 个候选，把 02 号从早期提案换成第 500 轮的提案。两边都重新打分，再让模拟器执行各自选中的方案。" data-en="Both models see the same 16 plans. Change only plan 02, replacing the early proposal with the one generated after 500 episodes. Each model scores the set again. The simulator executes each choice."></p>
+  <div class="controls">
+    <div class="toggle" id="shifts"><button data-val="grid" data-zh="网格旋转" data-en="Grid rotation"></button><button data-val="wave" data-zh="空间波动" data-en="Spatial wave"></button></div>
+    <div class="group"><label for="seed" data-zh="状态编号" data-en="State"></label><button id="prev" aria-label="Previous state">←</button><select id="seed"></select><button id="next" aria-label="Next state">→</button>
+    <button id="jump" data-zh="回到示例" data-en="Example"></button></div>
+    <div class="toggle" id="version"><button data-val="before" data-zh="替换前 · 16 轮" data-en="Before · 16"></button><button data-val="after" data-zh="替换后 · 500 轮" data-en="After · 500"></button></div>
+  </div>
+  <div class="metrics" id="metrics"></div>
+  <div class="group" style="margin-bottom:14px">
+    <label class="small" for="judge" data-zh="右侧评分模型" data-en="Right selector"></label>
+    <select id="judge">
+      <option value="own" data-zh="提案模型本身" data-en="Proposal generator"></option>
+      <option value="same1" data-zh="同一扰动 · 其他种子 A" data-en="Same shift · peer A"></option>
+      <option value="same2" data-zh="同一扰动 · 其他种子 B" data-en="Same shift · peer B"></option>
+      <option value="cross1" data-zh="另一扰动 · 其他种子 A" data-en="Other shift · peer A"></option>
+      <option value="cross2" data-zh="另一扰动 · 其他种子 B" data-en="Other shift · peer B"></option>
+      <option value="cross0" data-zh="另一扰动 · 同一种子" data-en="Other shift · same seed"></option>
+    </select>
+    <label class="small" for="filter" data-zh="筛选回放" data-en="Filter states"></label>
+    <select id="filter"></select>
+    <span class="small" id="subset-info"></span>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="twins">
+        <section class="card">
+          <div class="head"><h2 class="rust" data-zh="冻结 JEPA" data-en="Frozen JEPA"></h2><span class="pick" id="pick0"></span></div>
+          <div class="frame" id="frame0"></div><div class="data" id="data0"></div>
+        </section>
+        <section class="card">
+          <div class="head"><h2 class="teal" id="right-title">JEPA-TTT</h2><span class="pick" id="pick1"></span></div>
+          <div class="frame" id="frame1"></div><div class="data" id="data1"></div>
+        </section>
+      </div>
+      <div class="key">
+        <span><i></i><b data-zh="其余候选" data-en="Other plans"></b></span>
+        <span><i class="dash"></i><b data-zh="02 号方案" data-en="Plan 02"></b></span>
+        <span><i class="target"></i><b data-zh="目标区" data-en="Goal"></b></span>
+        <span><i class="focus"></i><b data-zh="手动查看的方案" data-en="Inspected plan"></b></span>
+      </div>
+      <div class="player"><button id="play"></button><input id="scrub" type="range" min="0" max="25" value="25" aria-label="Step"><output id="step"></output></div>
+      <p id="summary" aria-live="polite"></p>
+      <p class="note" id="note"></p>
+    </div>
+    <aside class="card grid">
+      <div class="spread"><h2 data-zh="全部 16 个方案" data-en="All 16 plans"></h2><button id="clear" data-zh="清除查看" data-en="Clear"></button></div>
+      <table id="plans"><thead><tr><th data-zh="方案" data-en="Plan"></th><th class="rust" data-zh="冻结估计" data-en="Frozen"></th><th class="teal" data-zh="TTT 估计" data-en="TTT"></th><th data-zh="实测" data-en="Actual"></th></tr></thead><tbody></tbody></table>
+      <p id="hint" class="small"></p>
+    </aside>
+  </div>
+  <footer>
+    <p data-zh="左侧始终使用冻结模型。右侧可在六份适应后的权重中切换。标签末尾的数字为部署种子 0、1 或 2。A 和 B 分别指相对提案种子循环后移一位和两位。换评分模型只会改变判断，不改变任何候选动作。" data-en="Frozen JEPA stays on the left. Choose one of six adapted models on the right. The number after the shift is the deployment seed. Peers A and B use offsets +1 and +2 modulo three from the proposal seed. Changing the scorer keeps the plans fixed."></p>
+    <p data-zh="每次切换只改变一条候选序列。两组评分模型始终是冻结 JEPA 和第 500 轮 JEPA-TTT。每条方案最多执行 25 步，期间不重规划。每 5 步记录一次得分，分别乘以 0.99¹ 至 0.99⁵ 后求和。达标后保留终点得分。图上的轨迹和目标标记只供读者查看。" data-en="The selectors are always frozen JEPA and JEPA-TTT at episode 500. We execute up to 25 steps without replanning and sum the five block scores weighted by 0.99¹ through 0.99⁵. After a goal hit we hold the terminal score. Paths and goal markers are for display only."></p>
+    <p data-zh="这是独立补充实验。前 32 个网格旋转状态启发了这个检验。示例在另外 64 个网格状态中，筛选新提案超过原有全部方案、只有适应后模型选中它的情况，再按候选最高实测回报的增量取中位样例。请结合全部状态查看。" data-en="This is a supplementary experiment. The first 32 grid states suggested the test. The example is a median case from the other 64 grid states where plan 02 beat all originals and only the adapted model picked it. The full set includes every outcome."></p>
+    <p><a href="https://github.com/ZhengQingJing/jepa-ttt-reproduction/tree/main/results/v2" data-zh="实验记录与复核方法" data-en="Records and verification"></a> &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2610.00722v2" data-zh="JEPA-TTT 原论文" data-en="Original paper"></a></p>
+  </footer>
+</main>
+<script id="records" type="application/json">__EXPERIMENT_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pack=JSON.parse($('records').textContent);
+const colors=['#b24917','#007563'];
+const fmt=v=>v.toFixed(3),num=i=>String(i+1).padStart(2,'0');
+let zh=location.hash!=='#en',shift=pack.shift,start=pack.start,pool='after',step=25,shown=-1,timer=null;
+const T=(cn,en)=>zh?cn:en;
+let subset=[],visible=[],row,choices,paths,filter='all';
+function scorer(r){
+  const role=$('judge').value;
+  if(role==='own')return 'dense-replay';
+  const trained=role.startsWith('cross')?(r.shift==='grid'?'wave':'grid'):r.shift;
+  return trained+'-run'+((r.run+Number(role.slice(-1)))%3);
+}
+const raisesBest=r=>r.traces[16].total>Math.max(...r.traces.slice(0,16).map(x=>x.total))+1e-6;
+function gain(r,k){
+  const c=r.choice[k];
+  return r.traces[c.after===r.slot?16:c.after].total-r.traces[c.before].total;
+}
+function readState(){
+  subset=pack.records.filter(r=>r.shift===shift);
+  const opts=[
+    ['all',T('全部状态','All states'),()=>true],
+    ['better',T('新方案优于全部旧方案','New plan beats every old plan'),raisesBest],
+    ['missed',T('右侧错过最优新方案','Adapted model misses a new best'),r=>raisesBest(r)&&r.choice[scorer(r)].after!==r.slot],
+    ['lost',T('右侧回报下降','Adapted return decreases'),r=>gain(r,scorer(r))< -1e-6],
+    ['different',T('替换后两种模型选择不同','Selectors disagree after the swap'),r=>r.choice.frozen.after!==r.choice[scorer(r)].after]
+  ].map(([k,title,test])=>[k,title,subset.filter(test)]);
+  $('filter').innerHTML=opts.map(([id,title,rs])=>'<option value="'+id+'" '+(!rs.length?'disabled':'')+'>'+title+' ('+rs.length+')</option>').join('');
+  visible=opts.find(v=>v[0]===filter)[2];
+  if(!visible.length){filter='all';visible=subset}
+  $('filter').value=filter;
+  $('subset-info').textContent=T('统计涵盖该扰动全部状态。','Totals above always use the full shift.');
+  row=visible.find(r=>r.seed===start)||visible[0];
+  start=row.seed;choices=[row.choice.frozen,row.choice[scorer(row)]];
+  paths=row.traces.slice(0,16);
+  if(pool==='after')paths[row.slot]=row.traces[16];
+}
+function counts(){
+  const hits=subset.filter(raisesBest);
+  const c=[hits.filter(r=>r.choice.frozen.after===r.slot).length,hits.filter(r=>r.choice[scorer(r)].after===r.slot).length];
+  const metrics=[
+    [subset.length,T('当前扰动的状态数','States in this shift')],
+    [hits.length,T('新提案超过全部旧方案','New plan beats all originals')],
+    [c[0]+' / '+hits.length,T('其中冻结模型选中','Frozen chose it in this subset')],
+    [c[1]+' / '+hits.length,T('其中适应模型选中','Adapted chose it in this subset')]
+  ];
+  $('metrics').innerHTML=metrics.map(([n,name])=>'<div class="metric"><b>'+n+'</b><span>'+name+'</span></div>').join('');
+}
+function board(index){
+  const q=choices[index],which=q[pool],line=paths[which],ink=colors[index];
+  function poly(r,stroke,weight,dash='',limit=25){
+    const p=r.path.slice(0,limit+1).map(v=>v.join(',')).join(' ');
+    return '<polyline points="'+p+'" fill="none" stroke="'+stroke+'" stroke-width="'+weight+'" stroke-dasharray="'+dash+'" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+  function circle(p,r,fill,stroke,w){
+    return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+  }
+  let s='<svg viewBox="-.5 -.5 224 224" role="img" aria-label="'+T('模拟器重放路径','Simulator replay')+'"><rect x="-.5" y="-.5" width="224" height="224" fill="#f7f9fa"/>';
+  for(const [x,y,w,h] of row.walls)s+='<rect x="'+(x-.5)+'" y="'+(y-.5)+'" width="'+w+'" height="'+h+'" fill="#203b4a" shape-rendering="crispEdges"/>';
+  paths.forEach((r,i)=>{if(i!==row.slot)s+=poly(r,'#c2d0d7',.85)});
+  s+=circle(row.target,16,'#fff0bd','#af821e',.9)+circle(row.target,2.4,'#a27307','none',0);
+  s+=poly(paths[row.slot],'#7350c0',2,'4 3');
+  if(shown!==-1)s+=poly(paths[shown],'#1284bd',2.6,'2 2');
+  if(step>0)s+=poly(line,'#ffffff',3.7,'',step)+poly(line,ink,2.3,'',step);
+  s+=circle(line.path[0],2.5,'#ffffff','#173a49',1.1);
+  if(shown!==-1)s+=circle(paths[shown].path[step],3,'#eef9ff','#1284bd',1.3);
+  s+=circle(line.path[step],4.7,ink,'#ffffff',1.3);
+  $('frame'+index).innerHTML=s+'</svg>';
+  $('pick'+index).textContent=T('选中 ','Plan ')+num(which);
+  const acc=line.rewards.slice(0,Math.floor(step/5)).reduce((a,y,i)=>a+y*.99**(i+1),0);
+  const rows=[[T('02 号排名','Rank of plan 02'),q[pool+'_rank']+' / 16','#6745b4'],[T('所选方案累计回报','Realized so far'),step<5?'—':fmt(acc),ink]];
+  $('data'+index).innerHTML=rows.map(([name,val,c])=>'<div><span>'+name+'</span><b style="color:'+c+'">'+val+'</b></div>').join('');
+}
+function renderStep(){
+  $('step').textContent=String(step).padStart(2,'0')+' / 25';
+  $('scrub').value=step;board(0);board(1)
+}
+function table(){
+  const tbody=$('plans').tBodies[0];
+  tbody.innerHTML=paths.map((r,i)=>{
+    const values=choices.map((q,j)=>'<td class="'+(q[pool]===i?'chosen '+(j?'teal':'rust'):'')+'">'+fmt(q[pool+'_scores'][i])+'</td>').join('');
+    return '<tr data-plan="'+i+'" class="'+(i===row.slot?'slot ':'')+(i===shown?'active':'')+'"><td><button aria-label="'+T('查看方案 ','Show plan ')+num(i)+'">'+num(i)+'</button></td>'+values+'<td><strong>'+fmt(r.total)+'</strong></td></tr>'
+  }).join('');
+  $('hint').textContent=shown<0?T('点击一行叠加轨迹。带下划线的数值是各模型选中的方案。表内使用整段回报。','Select any row to inspect its path. Underlined values mark each model’s choice. The table gives full returns.'):T('蓝线显示 ','Blue shows plan ')+num(shown)+T(' 号方案，实际执行 ',' · ')+paths[shown].steps+T(' 步。再次点击可取消。',' steps executed. Select again to clear.');
+}
+function paint(){
+  readState();
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title=T('JEPA-TTT · 单候选替换','JEPA-TTT · Replace one proposal');
+  document.querySelectorAll('[data-zh]').forEach(n=>n.textContent=n.dataset[zh?'zh':'en']);
+  const id=scorer(row);
+  const trained=id==='dense-replay'?row.shift:id.split('-')[0];
+  const seed=id==='dense-replay'?row.run:Number(id.slice(-1));
+  $('right-title').textContent='JEPA-TTT · '+(trained==='grid'?T('网格','Grid'):T('波动','Wave'))+' '+seed;
+  $('lang').textContent=T('English','中文');
+  $('play').textContent=timer?T('暂停','Pause'):step===25?T('重放','Replay'):T('继续','Play');
+  $('seed').innerHTML=visible.map(r=>'<option value="'+r.seed+'">'+r.seed+'</option>').join('');
+  $('seed').value=start;
+  for(const [id,mode] of [['shifts',shift],['version',pool]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.val===mode));
+  const oldCeiling=Math.max(...row.traces.slice(0,16).map(v=>v.total));
+  const margin=row.traces[16].total-oldCeiling;
+  const d=choices.map(c=>num(c.before)+' → '+num(c.after));
+  $('summary').textContent=T('替换前后选中的编号   ·   冻结 ','Choices before → after   ·   Frozen ')+d[0]+T('   /   适应后 ','   /   Adapted ')+d[1];
+  const scoreChange=fmt(Math.abs(margin));
+  $('note').textContent=T('新提案的实际回报为 ','The new proposal returns ')+fmt(row.traces[16].total)+T('。原先最高是 ','. The original best is ')+fmt(oldCeiling)+T('。','. ')+(Math.abs(margin)<1e-6?T('两者持平。','They are tied.'):T('新提案'+(margin>0?'高出 ':'低了 ')+scoreChange+'。','The new plan is '+scoreChange+(margin>0?' above':' below')+' the original best.'));
+  counts();table();renderStep();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent=step===25?T('重放','Replay'):T('继续','Play')}
+function reset(){stop();shown=-1;step=25;paint()}
+$('lang').onclick=()=>{zh=!zh;paint()};
+$('shifts').onclick=e=>{if(e.target.dataset.val){shift=e.target.dataset.val;reset()}};
+$('version').onclick=e=>{if(e.target.dataset.val){pool=e.target.dataset.val;paint()}};
+$('seed').onchange=e=>{start=Number(e.target.value);reset()};
+$('judge').onchange=()=>{filter='all';reset()};
+$('filter').onchange=e=>{filter=e.target.value;reset()};
+function move(d){start=visible[($('seed').selectedIndex+d+visible.length)%visible.length].seed;reset()}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('jump').onclick=()=>{$('judge').value='own';filter='all';shift=pack.shift;start=pack.start;pool='after';reset()};
+$('plans').onclick=e=>{const tr=e.target.closest('tr[data-plan]');if(!tr)return;const i=Number(tr.dataset.plan);shown=shown===i?-1:i;table();renderStep()};
+$('clear').onclick=()=>{shown=-1;table();renderStep()};
+$('scrub').oninput=e=>{step=Number(e.target.value);stop();renderStep()};
+$('play').onclick=()=>{if(timer){stop();return}if(step===25)step=0;renderStep();$('play').textContent=T('暂停','Pause');timer=setInterval(()=>{step++;renderStep();if(step>=25)stop()},170)};
+paint();
+</script>
+</body>
+</html>

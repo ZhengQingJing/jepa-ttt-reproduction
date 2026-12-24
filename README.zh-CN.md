@@ -114,6 +114,23 @@ JEPA-TTT 在每种扰动下都从同一份离线权重出发，**独立部署三
 
 第 500 轮，网格旋转下 **JEPA-TTT** 命中率最高（70.7%），空间波动下 **FOWM** 命中率最高（86.3%）。PPO-TTT 在空间波动下一度拿到 0.756，最终降至 0.510。PPO-TTT 和 FOWM 在线学习时能获得真实任务奖励，JEPA-TTT 依靠图像和动作产生的预测误差学习。[查看各方法的详细成绩和配对比较](results/v2/README.zh-CN.md)。
 
+### Two-Room · 好方案已经摆在眼前，模型能选中吗？
+
+网格旋转下，在 96 个相同状态上各保留 15 个方案，只替换 1 个候选。模拟器实测，有 **65 个状态**的新提案超过了原先全部 16 个方案。冻结 JEPA 选中 **0/65**，JEPA-TTT 选中 **64/65**。也有反例。在全部 96 个状态中，替换后适应模型有 **13 个状态**的回报下降。这项补充实验只看一次 25 步的决策。
+
+模型会不会只偏爱自己提出的方案？换成另外两个部署种子，在这 65 个状态上各选一次。学过网格旋转的模型选中 **125/130** 次，用同样两个种子在空间波动环境里训练，选中 **12/130** 次。
+
+[查看两种扰动与后续复测](results/v2/swap.zh-CN.md) · [下载交互回放，保存后用浏览器打开](https://github.com/ZhengQingJing/jepa-ttt-reproduction/raw/refs/heads/main/docs/media/v2-swap-explorer.html)
+
+<details>
+<summary><strong>展开查看同一组方案下两个模型的选择</strong></summary>
+
+![在 Two-Room 模拟器里只替换一个候选，重放两个模型各自选中的路径](docs/media/v2-swap.webp)
+
+这个样例专门展示两种模型选择不同的情形。见[样例选取规则](results/v2/swap.zh-CN.md)和[全部 192 个状态](results/v2/tables/swap-starts.csv)。
+
+</details>
+
 ### Cube · 搜索得更充分，动作就更好吗？
 
 [![同一起点，两组权重和两种搜索预算。橙色是模型预测，绿色是模拟器实际回报。](docs/media/v2-cube-search.webp)](results/v2/search.zh-CN.md)

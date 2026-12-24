@@ -42,6 +42,8 @@ def build(records, out):
     if (records / "rank").exists():
         run("audit_rankings", "--root", records / "rank", "--out", tables / "ranking.csv")
         run("plan_panel", "--inputs", records, "--out", v)
+    if (records / "proposal-swap").exists():
+        run("swap_analysis", "--inputs", records, "--out", v)
     if (records / "search-open").exists():
         run(
             "audit_open_plans",
@@ -67,6 +69,14 @@ def products(root):
 
 
 def compare(out):
+    if (RECORDS / "proposal-swap").is_dir():
+        from swap_analysis import verify_explorer
+
+        verify_explorer(
+            RECORDS,
+            ROOT / "experiments/v2/swap_explorer.html",
+            ROOT / "docs/media/v2-swap-explorer.html",
+        )
     generated = set(products(out))
     saved = set(products(ROOT))
     if generated != saved:

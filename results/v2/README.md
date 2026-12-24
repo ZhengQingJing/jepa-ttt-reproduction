@@ -10,12 +10,13 @@ All 32 combinations in [Table 4](https://arxiv.org/html/2610.00722v2#S10) are re
 
 **With FOWM included**, all five methods have results on eight shifts. JEPA-TTT leads by mean peak score on seven shifts and by AUC on five. Averaging each shift equally gives FOWM a mean peak of 0.460 and an AUC of 0.360. On PushT action rotation, FOWM’s AUC was only 0.00016 higher than JEPA-TTT’s. The paired 95% interval includes zero, and both methods had zero final hits. On joint phase, FOWM and JEPA-TTT also had close AUCs (0.383 and 0.379) despite different endpoint scores (0.413 and 0.635).
 
-### Three complementary checks
+### Additional experiments
 
 | Question | Comparison | Outcome |
 |---|---|---|
 | [What changes first?](short.md) | 312 short runs over eight shifts | End score after early adaptation |
 | [Who ranks the same plans better?](plans.md) | 768 common states, 16 plans each | Return of each selector’s preferred plan |
+| [Does a new proposal help?](swap.md) | Change one plan at 192 Two-Room states | Which selector recognizes an improvement |
 | [Does a larger search help?](search.md) | CEM budgets with parameters held fixed | Predicted and realized returns |
 
 These tests separate early learning, plan selection and planner budget. The [main score table](benchmarks.md) uses the full deployment protocol. The [Two-Room predictors](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.2.0) allow evaluation of all six final models without retraining.

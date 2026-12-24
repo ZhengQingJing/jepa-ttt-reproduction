@@ -44,6 +44,36 @@ The Two-Room checkpoints live under `models/`. The [arm assets](../../results/ro
 | `reacher` | `joint-phase`, `harmonic` | 50 | Final wrapped joint-angle score |
 | `cube` | `quadratic`, `delayed` | 50 | Final end-effector distance score |
 
+## Replace one proposal
+
+This [supplementary comparison](../../results/v2/swap.md) tests whether a better proposal helps a fixed selector. At each of 192 Two-Room states, keep 15 of the 16 original plans. Replace only the proposal from the 16-episode JEPA-TTT generator with one from its 500-episode counterpart. The CEM settings and random seed stay fixed. Frozen JEPA and the 500-episode predictor score both sets before the simulator checks the newly inserted plan and the selected plans.
+
+Use Python 3.11 and NumPy to recompute the choices, returns and paired intervals from the saved data on CPU.
+
+```bash
+python scripts/swap_analysis.py --out runs/verified-swap
+```
+
+To regenerate the proposals in the [Two-Room environment](../../README.md#reproduce), download the source model and six saved predictors. The script reads the command arrays from the checked-in JSON. This path requires CUDA and the simulator.
+
+```bash
+python scripts/download_assets.py
+python scripts/two_predictors.py
+python experiments/v2/swap_proposal.py --out runs/v2
+python experiments/v2/cross_selectors.py --edits runs/v2 --out runs/v2
+```
+
+The second scoring pass uses all six released 500-episode predictors and the frozen reference. The original two scorers must reproduce their earlier plan choices. For a proposal from run 0, the two matched judges use runs 1 and 2 trained on the same shift. The cross-shift control uses runs 1 and 2 trained on the other shift. The excluded run changes with the proposal generator. The experimental unit remains the starting state. All judges share the original offline weights.
+
+To audit a fresh run without mixing it into the archived records, copy the published `rank`, `diagnostics` and `paired` folders from `results/v2/records` into a new input folder alongside the fresh `proposal-swap` and `cross-selectors` outputs. Run `python scripts/swap_analysis.py --inputs INPUT_FOLDER --out runs/verified-swap`.
+
+Use Pillow and DejaVu Sans to render the published example from recorded commands on CPU. Use `--shift wave --start 6010000` for a different shift and seed from the [per-state CSV](../../results/v2/tables/swap-starts.csv). With `--dump`, the script replays all 17 plans at each state and verifies all 16,320 block scores.
+
+```bash
+python experiments/v2/render_swap.py --out runs/proposal-swap.webp \
+  --dump runs/swap-trajectories.json --html runs/swap-explorer.html
+```
+
 ## Run the JEPA controls
 
 ```bash

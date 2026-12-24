@@ -10,15 +10,16 @@
 
 **加入 FOWM 后**，五种方法都覆盖八种扰动。JEPA-TTT 的最高分有七项排第一，AUC 有五项排第一。FOWM 的最高分均值为 0.460，AUC 均值为 0.360。PushT 动作旋转下，FOWM 的 AUC 只比 JEPA-TTT 高 0.00016，配对 95% 区间包含零，两种方法的最终命中率都是零。关节相位下，两者的 AUC 也很接近（0.383 和 0.379），但最终得分相差较大（0.413 和 0.635）。
 
-### 三个补充问题
+### 补充实验
 
 | 问题 | 对照 | 指标 |
 |---|---|---|
 | [刚开始学时，哪些更新有效？](short.zh-CN.md) | 八种扰动下的 312 次短预算实验 | 早期适应后的任务得分 |
 | [给同样的方案，谁能选得更好？](plans.zh-CN.md) | 768 个相同状态，每个状态 16 个方案 | 选中方案的实际回报 |
+| [只换一个候选，模型会改选吗？](swap.zh-CN.md) | 在 192 个 Two-Room 状态分别替换一个方案 | 新方案最优时，模型选中它的比例 |
 | [搜索得更充分，动作就更好吗？](search.zh-CN.md) | 固定权重，改变 CEM 预算 | 预测回报和实际回报 |
 
-这三项分别看早期学习、动作排序和搜索预算。完整部署结果见[五种方法总表](benchmarks.zh-CN.md)。[下载 Two-Room 适应后的六份预测器](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.2.0)即可直接评测。
+完整部署结果见[五种方法总表](benchmarks.zh-CN.md)。[下载 Two-Room 适应后的六份预测器](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.2.0)即可直接评测。
 
 ## Two-Room
 
