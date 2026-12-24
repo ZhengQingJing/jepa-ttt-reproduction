@@ -149,6 +149,14 @@ We replayed each initial 25-step plan without replanning. On **92 follow-up star
 
 </details>
 
+### Reacher · Why can a higher score accompany fewer hits?
+
+On joint phase, the mean score at episode 500 was **0.635** for JEPA-TTT and **0.837** for full-model adaptation with SIGReg. Yet the full model hit the goal only **9.3%** of the time, compared with **25.0%** for JEPA-TTT. It made fewer large errors. A hit still required both joints to be within 0.05 radians of their targets at the same time.
+
+[![Reacher terminal errors. Dark teal marks strict hits. The remaining segments separate misses by error magnitude.](docs/media/v2-reacher-en.svg)](results/v2/controls.md)
+
+[Check the paired outcomes](results/v2/controls.md) · [Inspect each angular error](results/v2/tables/reacher-errors.csv)
+
 ### PushT · A failure worth checking
 
 PushT scores peak block coverage. We report it separately from the six terminal-score tasks above. On contact rotation, peak coverage improved from **0.135 to 0.577**. On action rotation it improved from **0.075 to 0.084**, far below the paper’s **0.490**. In our pinned simulator the pusher can leave the camera almost immediately. Copying the last latent beats the adapted model on the resulting nearly static diagnostic trajectories. [See both replays, the 100-trajectory audit and the separate clipping test](results/pusht-diagnostics/).

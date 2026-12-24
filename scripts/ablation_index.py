@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from benchmark_index import SHIFTS, read
+from reacher_distribution import section as reacher_section
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -669,6 +670,7 @@ def make(args, zh):
         ),
         "",
         *component_gaps(args, cells, zh),
+        *reacher_section(args.tables / "reacher-errors.csv", zh),
         *replay_storage(args, cells, zh),
         *long_table(args, zh, "grid"),
         *long_table(args, zh, "wave"),

@@ -54,6 +54,10 @@ Both used the same planner settings, replay schedule and evaluation starts, but 
 
 At each of 96 common states, we gave the two trained selectors the same 16 proposals. With only the action encoder adapted, pairwise ordering accuracy was **68.5%** and mean realized return of the selected plan was **0.751**. With JEPA-TTT these rose to **86.8%** and **0.940**. Since both selectors could choose from exactly the same plans, the gain in this test comes from ranking. These proposals were generated before loading the 500-episode selectors.
 
+On spatial wave, the [action-encoder-only runs](records/formal/two/wave/action-only/) scored 0.311, 0.297 and 0.303 at episode 500. None hit the goal on any of the same 100 evaluation starts. The frozen hit rate was 5.0% and JEPA-TTT averaged 73.0%.
+
+In the [common-state comparison](controls.md) on spatial wave, the action-encoder-only model had **81.7%** mean pairwise accuracy on the proposal pools built with 500-episode weights. JEPA-TTT reached **85.7%**. Accuracy is computed per state, excluding tied returns, and then averaged across the three pools. Each comparison covers one 25-step plan. A goal hit depends on repeated proposal generation and selection throughout a trajectory.
+
 ## Cube · Which updates help with coupled commands?
 
 Under quadratic coupling, the frozen controller reached its goal on 26.0% of starts. [Adapting only the action encoder](records/formal/cube/quadratic/action-only/) brought this to 58.3%. Allowing updates to the predictor and prediction projection as well raised the hit rate to **98.3%**. Both adaptive controllers started at the same score (0.206), ran for 500 episodes and took 250 optimizer steps. Their final scores were 0.468 and 0.640.
@@ -67,6 +71,12 @@ The [learned action-correction network](records/formal/cube/quadratic/correction
 Under grid rotation, updating the whole world model left a final task score of 0.113 versus 0.718 for JEPA-TTT. We then removed future prediction from a separate test. At 96 starting states, we replayed the same ten commands in five-step blocks and checked that the three context frames matched. Each model encoded the same two post-action images. We used the **same frozen reward head** for all encodings.
 
 On these 192 real simulator frames, mean squared error against the task labels was **0.0000013** for the original visual representation and **0.0197** after full-model training, averaged over three deployments. The [real-image check](controls.md) shows a loss of scoring accuracy even with the outcome already visible. It does not determine how much of the control gap comes from this error, since the dynamics predictor changes too.
+
+On spatial wave, the same 192-image check gave an MSE of 0.0000013 before full-model adaptation and 0.0569 after it. The full model scored 0.299 at episode 500 and JEPA-TTT scored 0.736. On Reacher joint phase, the readout MSE also increased, from 0.0000020 to 0.0263. In that case the full model still achieved a higher mean terminal score. The [angle distributions](controls.md) show how the two policies differed.
+
+## Reacher · Why do terminal score and strict hits disagree?
+
+On joint phase, median RMS angle error was 0.479 radians for [full-model adaptation](records/formal/reacher/joint-phase/full/) and 1.072 radians for JEPA-TTT at episode 500. The full model had 41 trials with errors of at least one radian and JEPA-TTT had 166. Both joints reached the 0.05-radian tolerance in 28 and 75 trials, respectively. Three deployments reused the same 100 starts for 300 matched pairs. [See error distributions and definitions](controls.md).
 
 ## Reacher · Does the result depend on when we stop?
 

@@ -15,9 +15,9 @@
 | AdaJEPA | [100](../additional/episodic-baseline/grid/trainable/) | [100](../additional/episodic-baseline/wave/trainable/) | [100](records/formal/reacher/joint-phase/ada-trainable/) | [100](records/formal/reacher/harmonic/ada-trainable/) | [100](records/formal/cube/quadratic/ada-trainable/) | [100](records/formal/cube/delayed/ada-trainable/) | [100](records/formal/pusht/action/ada-trainable/) | [100](records/formal/pusht/contact/ada-trainable/) |
 | PPO-TTT | [**500**](records/formal-ppo/two/grid/) | [**500**](records/formal-ppo/two/wave/) | [**500**](records/formal-ppo/reacher/joint-phase/) | [**500**](records/formal-ppo/reacher/harmonic/) | [**500**](records/formal-ppo/cube/quadratic/) | [**500**](records/formal-ppo/cube/delayed/) | [**500**](records/formal-ppo/pusht/action/) | [**500**](records/formal-ppo/pusht/contact/) |
 | FOWM | [**500**](records/formal-fowm/two/grid/fowm/) | [**500**](records/formal-fowm/two/wave/fowm/) | [**500**](records/formal-fowm/reacher/joint-phase/fowm/) | [**500**](records/formal-fowm/reacher/harmonic/fowm/) | [**500**](records/formal-fowm/cube/quadratic/fowm/) | [**500**](records/formal-fowm/cube/delayed/fowm/) | [**500**](records/formal-fowm/pusht/action/fowm/) | [**500**](records/formal-fowm/pusht/contact/fowm/) |
-| 动作编码器 | [**500**](records/formal/two/grid/action-only/) | [16](records/paired/two/wave/action-only/) | [16](records/paired/reacher/joint-phase/action-only/) | [16](records/paired/reacher/harmonic/action-only/) | [**500**](records/formal/cube/quadratic/action-only/) | [16](records/paired/cube/delayed/action-only/) | [16](records/paired/pusht/action/action-only/) | [16](records/paired/pusht/contact/action-only/) |
-| 动作补偿 | [**500**](records/formal/two/grid/correction/) | [16](records/paired/two/wave/correction/) | [16](records/paired/reacher/joint-phase/correction/) | [16](records/paired/reacher/harmonic/correction/) | [**500**](records/formal/cube/quadratic/correction/) | [16](records/paired/cube/delayed/correction/) | [16](records/paired/pusht/action/correction/) | [16](records/paired/pusht/contact/correction/) |
-| 全模型 + SIGReg | [**500**](records/formal/two/grid/full/) | [16](records/paired/two/wave/full/) | [16](records/paired/reacher/joint-phase/full/) | [16](records/paired/reacher/harmonic/full/) | [16](records/paired/cube/quadratic/full/) | [16](records/paired/cube/delayed/full/) | [16](records/paired/pusht/action/full/) | [16](records/paired/pusht/contact/full/) |
+| 动作编码器 | [**500**](records/formal/two/grid/action-only/) | [**500**](records/formal/two/wave/action-only/) | [16](records/paired/reacher/joint-phase/action-only/) | [16](records/paired/reacher/harmonic/action-only/) | [**500**](records/formal/cube/quadratic/action-only/) | [16](records/paired/cube/delayed/action-only/) | [16](records/paired/pusht/action/action-only/) | [16](records/paired/pusht/contact/action-only/) |
+| 动作补偿 | [**500**](records/formal/two/grid/correction/) | [**500**](records/formal/two/wave/correction/) | [16](records/paired/reacher/joint-phase/correction/) | [16](records/paired/reacher/harmonic/correction/) | [**500**](records/formal/cube/quadratic/correction/) | [16](records/paired/cube/delayed/correction/) | [16](records/paired/pusht/action/correction/) | [16](records/paired/pusht/contact/correction/) |
+| 全模型 + SIGReg | [**500**](records/formal/two/grid/full/) | [**500**](records/formal/two/wave/full/) | [**500**](records/formal/reacher/joint-phase/full/) | [16](records/paired/reacher/harmonic/full/) | [16](records/paired/cube/quadratic/full/) | [16](records/paired/cube/delayed/full/) | [16](records/paired/pusht/action/full/) | [16](records/paired/pusht/contact/full/) |
 | 稀疏回放 | [**500**](records/formal/two/grid/sparse-replay/) | [**500**](records/formal/two/wave/sparse-replay/) | [16](records/paired/reacher/joint-phase/sparse-replay/) | [16](records/paired/reacher/harmonic/sparse-replay/) | [16](records/paired/cube/quadratic/sparse-replay/) | [16](records/paired/cube/delayed/sparse-replay/) | [16](records/paired/pusht/action/sparse-replay/) | [16](records/paired/pusht/contact/sparse-replay/) |
 | 跨轮保留的 AdaJEPA | [**500**](records/formal/two/grid/ada-retained/) | [**500**](records/formal/two/wave/ada-retained/) | [16](records/paired/reacher/joint-phase/ada-retained/) | [16](records/paired/reacher/harmonic/ada-retained/) | [16](records/paired/cube/quadratic/ada-retained/) | [16](records/paired/cube/delayed/ada-retained/) | [16](records/paired/pusht/action/ada-retained/) | [16](records/paired/pusht/contact/ada-retained/) |
 | 稀疏流 | [**500**](../additional/stream-controls/grid/sparse/) | [**500**](../additional/stream-controls/wave/sparse/) | [16](records/paired/reacher/joint-phase/sparse/) | [16](records/paired/reacher/harmonic/sparse/) | [16](records/paired/cube/quadratic/sparse/) | [16](records/paired/cube/delayed/sparse/) | [16](records/paired/pusht/action/sparse/) | [16](records/paired/pusht/contact/sparse/) |
@@ -48,6 +48,9 @@
 | Two-Room · 网格旋转 | 跨轮保留 | 2,000 | 0.731 ± 0.012 | 0.651 | 0.713 | 74.3% |
 | Two-Room · 网格旋转 | 逐轮重置 | 2,000 | 0.176 ± 0.004 | 0.171 | 0.167 | 1.0% |
 | Two-Room · 空间波动 | JEPA-TTT | 250 | 0.736 ± 0.006 | 0.596 | 0.736 | 73.0% |
+| Two-Room · 空间波动 | 动作编码器 | 250 | 0.425 ± 0.066 | 0.329 | 0.303 | 0.0% |
+| Two-Room · 空间波动 | 动作补偿 | 250 | 0.441 ± 0.011 | 0.419 | 0.441 | 6.7% |
+| Two-Room · 空间波动 | 全模型 + SIGReg | 250 | 0.299 ± 0.147 | 0.175 | 0.299 | 8.3% |
 | Two-Room · 空间波动 | 稀疏回放 | 250 | 0.734 ± 0.010 | 0.607 | 0.734 | 65.0% |
 | Two-Room · 空间波动 | 跨轮保留的 AdaJEPA | 5,000 | 0.734 ± 0.020 | 0.643 | 0.734 | 72.7% |
 | Two-Room · 空间波动 | 稀疏流 | 62 | 0.656 ± 0.021 | 0.446 | 0.656 | 47.3% |
@@ -55,6 +58,8 @@
 | Two-Room · 空间波动 | 密集流 | 250 | 0.753 ± 0.006 | 0.659 | 0.753 | 77.3% |
 | Two-Room · 空间波动 | 跨轮保留 | 2,000 | 0.730 ± 0.019 | 0.657 | 0.730 | 71.3% |
 | Two-Room · 空间波动 | 逐轮重置 | 2,000 | 0.464 ± 0.026 | 0.450 | 0.464 | 7.7% |
+| Reacher · 关节相位 | JEPA-TTT | 250 | 0.635 ± 0.013 | 0.379 | 0.635 | 25.0% |
+| Reacher · 关节相位 | 全模型 + SIGReg | 250 | 0.837 ± 0.098 | 0.405 | 0.837 | 9.3% |
 | Cube · 二次串扰 | JEPA-TTT | 250 | 0.641 ± 0.012 | 0.522 | 0.640 | 98.3% |
 | Cube · 二次串扰 | 动作编码器 | 250 | 0.468 ± 0.023 | 0.334 | 0.468 | 58.3% |
 | Cube · 二次串扰 | 动作补偿 | 250 | 0.216 ± 0.027 | 0.188 | 0.205 | 15.7% |
@@ -71,11 +76,27 @@
 | Two-Room · 网格旋转 | 动作补偿 | +0.460 | [+0.439, +0.480] | +0.484 |
 | Two-Room · 网格旋转 | 全模型 + SIGReg | +0.529 | [+0.509, +0.548] | +0.565 |
 | Two-Room · 网格旋转 | 稀疏回放 | -0.028 | [-0.035, -0.022] | -0.022 |
+| Two-Room · 空间波动 | 动作编码器 | +0.267 | [+0.249, +0.284] | +0.293 |
+| Two-Room · 空间波动 | 动作补偿 | +0.177 | [+0.163, +0.191] | +0.193 |
+| Two-Room · 空间波动 | 全模型 + SIGReg | +0.422 | [+0.407, +0.435] | +0.571 |
 | Two-Room · 空间波动 | 稀疏回放 | -0.010 | [-0.016, -0.005] | +0.045 |
+| Reacher · 关节相位 | 全模型 + SIGReg | -0.027 | [-0.072, +0.022] | -0.093 |
 | Cube · 二次串扰 | 动作编码器 | +0.188 | [+0.154, +0.223] | +0.133 |
 | Cube · 二次串扰 | 动作补偿 | +0.334 | [+0.300, +0.366] | +0.269 |
 
 只列出三次运行都完成的对照。可训练模块的论文差值取自[表 11](https://arxiv.org/html/2610.00722v2#S14.SS1)，稀疏回放取自[表 12](https://arxiv.org/html/2610.00722v2#S14.SS2)，分别与所在表格的 JEPA-TTT 列相减。本页其他实验还包含更新预算不同的方法。
+
+## Reacher · 平均得分更高，命中率也会更高吗？
+
+![关节终点误差与严格命中率](../../docs/media/v2-reacher-zh.svg)
+
+[Reacher](../../experiments/reacher/reacher_task.py) 的得分会随角度误差变小而升高。命中要求两个关节的角度误差绝对值都小于 0.05 弧度。我们对每条轨迹的终点得分 s 分别计算 √(−2 ln s)，得到两个关节角误差的均方根。是否命中直接读取模拟器记录。图中的 0.5 和 1 弧度只用于给未命中样本分组。
+
+| 扰动 | 都命中 | 仅 JEPA-TTT 命中 | 仅全模型命中 | 都未命中 | 误差中位数，JEPA-TTT → 全模型（弧度） |
+|---|---:|---:|---:|---:|---:|
+| 关节相位 | 14 | 61 | 14 | 211 | 1.072 → 0.479 |
+
+表格按部署种子和起点逐一配对。每种扰动有 100 个不同的起点，三次部署共 300 对。图中冻结模型每个起点只评估一次。[逐条得分与误差分组](tables/reacher-errors.csv)
 
 ## Two-Room · 少存四分之三的窗口，效果怎样？
 
@@ -130,10 +151,29 @@
 |---|---:|---:|---:|---:|
 | 冻结 JEPA | 71.9% | 0.772 | 0.144 | +0.119 [+0.083, +0.159] |
 | JEPA-TTT | 81.8% | 0.891 | 0.025 | — |
+| 动作编码器 | 79.3% | 0.871 | 0.046 | +0.020 [+0.004, +0.042] |
+| 全模型 + SIGReg | 67.3% | 0.785 | 0.131 | +0.106 [+0.070, +0.144] |
 | 稀疏回放 | 81.5% | 0.889 | 0.027 | +0.002 [-0.019, +0.024] |
+| 动作补偿 | 70.2% | 0.763 | 0.153 | +0.128 [+0.086, +0.177] |
 | 跨轮保留的 AdaJEPA | 80.7% | 0.848 | 0.068 | +0.043 [+0.007, +0.083] |
 
 [逐状态记录](records/diagnostics/) · [配对估计](tables/paired-deltas.csv)
+
+### 改用 500 轮权重重新生成候选
+
+六个已适应的模型和冻结 JEPA 各生成一个候选，另九个随机方案和三帧图像上下文与上表相同。自身提案是该模型提出的方案，选中回报是它从全部 16 个候选中选出的方案的实际表现。候选集合变化会改变可取得的最高回报，适合做表内比较。
+
+| 模型 | 排序正确率 | 自身提案回报 | 选中回报 | 遗憾值 | 真实画面评分 MSE |
+|---|---:|---:|---:|---:|---:|
+| [冻结 JEPA](records/formal-rank/two/wave/) | 64.8% | 0.767 | 0.767 | 0.432 | 0.000002 |
+| [JEPA-TTT](records/formal-rank/two/wave/) | 85.7% | 1.120 | 1.163 | 0.036 | 0.000002 |
+| [动作编码器](records/formal-rank/two/wave/) | 81.7% | 0.997 | 0.999 | 0.200 | 0.000002 |
+| [全模型 + SIGReg](records/formal-rank/two/wave/) | 68.9% | 0.855 | 0.955 | 0.243 | 0.051785 |
+| [稀疏回放](records/formal-rank/two/wave/) | 84.9% | 1.118 | 1.148 | 0.050 | 0.000002 |
+| [动作补偿](records/formal-rank/two/wave/) | 66.8% | 0.754 | 0.765 | 0.434 | 0.000002 |
+| [跨轮保留的 AdaJEPA](records/formal-rank/two/wave/) | 84.5% | 1.067 | 1.090 | 0.109 | 0.000968 |
+
+[分种子统计](tables/formal-ranking.csv)。本表只列出这一种扰动的结果。
 
 ## 视觉表征变化后，原来的奖励头还看得准吗？
 
@@ -142,6 +182,8 @@
 | 扰动 | 冻结评分 MSE | 全模型更新后 MSE | 后者减前者与 95% 区间 |
 |---|---:|---:|---:|
 | [Two-Room · 网格旋转](records/readout/two/grid.json) | 0.000001 | 0.019670 | +0.019669 [+0.014492, +0.025261] |
+| [Two-Room · 空间波动](records/readout/two/wave.json) | 0.000001 | 0.056900 | +0.056898 [+0.051581, +0.062113] |
+| [Reacher · 关节相位](records/readout/reacher/joint-phase.json) | 0.000002 | 0.026274 | +0.026272 [+0.019472, +0.033819] |
 
 每幅图像与模拟器给出的真实标签计算平方误差，先在状态内平均，再按候选池对配对状态重采样。越低越好。这个对照把真实画面的评分与未来状态预测分开，但不能把整个闭环控制差距都归因于奖励评分。此处使用起始上下文画面，排序实验使用候选执行过程中的画面。[回放代码](../../experiments/v2/readout_check.py)
 
