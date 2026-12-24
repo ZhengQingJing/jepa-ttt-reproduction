@@ -277,6 +277,25 @@ def boundary_test(args, zh):
     return result
 
 
+# Reference means from JEPA-TTT v2, Table 5, trainable projection then fixed.
+ADA_PAPER = {
+    "grid": (0.2031, 0.2470),
+    "wave": (0.5791, 0.5850),
+    "joint-phase": (0.4259, 0.4266),
+    "harmonic": (0.4176, 0.4183),
+    "quadratic": (0.2711, 0.2965),
+    "delayed": (0.1730, 0.1608),
+    "action": (0.1210, 0.1042),
+    "contact": (0.1864, 0.1527),
+}
+
+
+def signed_limit(raw):
+    """Keep a tiny nonzero bound visible without printing negative zero."""
+    value = float(raw)
+    return f"{value:+.2g}" if 0 < abs(value) < 5e-5 else f"{value:+.4f}"
+
+
 def make(args, zh):
     cells = collect(args.tables)
 
@@ -349,16 +368,43 @@ def make(args, zh):
         ),
         "",
         tr(
-            "| Shift | Trainable ± SD | Fixed ± SD | Difference |",
-            "| 扰动 | 可训练 ± 标准差 | 固定 ± 标准差 | 差值 |",
+            "| Shift | Trainable ± SD | Fixed ± SD | Difference · paired 95% interval | Paper difference |",
+            "| 扰动 | 可训练 ± 标准差 | 固定 ± 标准差 | 得分差及配对 95% 区间 | 论文得分差 |",
         ),
-        "|---|---:|---:|---:|",
+        "|---|---:|---:|---:|---:|",
     ]
+    anchor = {
+        (r["task"], r["shift"]): r
+        for r in read(args.tables / "paired-deltas.csv")
+        if r["contrast"] == "ada-projection" and r["metric"] == "score"
+    }
+    paired = []
     for t, h, en, cn in SHIFTS:
         a, b = [cells.get((t, h, k)) for k in ("ada-trainable", "ada-frozen")]
         assert all(int(v["episodes"]) == 100 for v in [a, b] if v)
-        lines.append(f"| {tr(en, cn)} | {pm(a)} | {pm(b)} | {diff(a, b, 'best')} |")
+        delta = "—"
+        if a and b:
+            v = float(a["best"]) - float(b["best"])
+            paired.append((float(a["best"]), float(b["best"])))
+            delta = f"{v:+.4f}"
+            if (t, h) in anchor:
+                row = anchor[t, h]
+                assert int(row["state_groups"]) == 3 and int(row["eligible_states"]) == 300
+                assert abs(float(row["mean_delta"]) - v) < 1e-7
+                delta += f" [{signed_limit(row['conditional_lo'])}, {signed_limit(row['conditional_hi'])}]"
+        paper_a, paper_b = ADA_PAPER[h]
+        lines.append(f"| {tr(en, cn)} | {pm(a)} | {pm(b)} | {delta} | {paper_a - paper_b:+.4f} |")
+    if len(paired) == 8:
+        u, v = [sum(x) / len(x) for x in zip(*paired)]
+        lines.append(
+            f"| **{tr('Mean across shifts', '八项均值')}** | {u:.4f} | {v:.4f} | {u - v:+.4f} | −0.0017 |"
+        )
     lines += [
+        "",
+        tr(
+            "We pair the two variants by initial state. Each of the three runs uses a separate set of 100 starts. The 95% intervals resample those pairs within each run 10,000 times. They measure variation across starts given the source weights. Differences use the unrounded reproduction values and the reported means from [Table 5](https://arxiv.org/html/2610.00722v2#S10.SS1).",
+            "两组按同一起点逐一配对。每次运行各用 100 个起点，三批起点互不重叠。95% 区间在各批内对配对结果重采样 10,000 次，反映原始权重固定时起点间的波动。实测差值用未舍入数据计算，论文一列根据[表 5](https://arxiv.org/html/2610.00722v2#S10.SS1)的均值计算。",
+        ),
         "",
         tr("## Does PPO checkpoint selection matter?", "## PPO 离线权重的选择有多大影响？"),
         "",

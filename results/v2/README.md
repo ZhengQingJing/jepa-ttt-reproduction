@@ -96,6 +96,12 @@ We ran a separate sensitivity test with 100 deployment episodes, 32 fixed starts
 
 Subtracting each arm’s own frozen score leaves a difference in gains of **+0.247**. It was positive on 30 of the 32 starts after averaging over seeds. The paired 95% interval over starts was [0.195, 0.297]. Both groups missed the 95% coverage threshold. The authors’ boundary handling remains unknown. We keep this intervention separate from the original benchmark.
 
+## AdaJEPA · Should the visual projection adapt within a trial?
+
+Under grid rotation, training the visual projection gave a **+0.0100** score difference relative to freezing it, with a paired 95% interval of [+0.0021, +0.0179] over 300 starts. [Table 5](https://arxiv.org/html/2610.00722v2#S10.SS1) reports a difference of −0.0439 in the opposite direction. For Reacher joint phase, the measured difference of −0.0008 is close to the paper’s −0.0007.
+
+The [paired comparison](controls.md) matches start IDs across variants. Both reload their source weights before every trial, so the comparison measures within-trial adaptation. We report the 500-episode retained-weight experiments separately.
+
 ## Checkpoint and no-shift controls
 
 We chose the main PPO policy using an independent validation suite. For the [fixed-step control](tables/ppo-fixed.csv) we used the checkpoint closest to the training step reported by the authors. The same online seeds were used. On grid, AUC changed from 0.198 to 0.269 with the fixed-step policy. On wave, it changed from 0.561 to 0.350. [Validation summaries](records/source/ppo/) · [Fixed-step trials](records/ppo-fixed/)

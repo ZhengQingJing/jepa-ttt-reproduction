@@ -59,16 +59,18 @@ Each model scores the same 16 candidates at each of 96 states. We reuse the [sho
 
 Both variants update the last prediction block and normalization. The trainable variant also changes the visual projection. Each of the three runs averages 100 trials, resetting the model at the start of each trial. The difference is trainable minus fixed.
 
-| Shift | Trainable ± SD | Fixed ± SD | Difference |
-|---|---:|---:|---:|
-| Two-Room · Grid rotation | 0.212 ± 0.005 | 0.201 ± 0.001 | +0.010 |
-| Two-Room · Spatial wave | 0.426 ± 0.003 | 0.417 ± 0.005 | +0.009 |
-| Reacher · Joint phase | 0.216 ± 0.028 | — | — |
-| Reacher · Harmonic | 0.167 ± 0.033 | — | — |
-| Cube · Quadratic | 0.312 ± 0.017 | — | — |
-| Cube · Delayed | 0.045 ± 0.005 | — | — |
-| PushT · Action rotation | 0.077 ± 0.002 | — | — |
-| PushT · Contact rotation | 0.159 ± 0.004 | — | — |
+| Shift | Trainable ± SD | Fixed ± SD | Difference · paired 95% interval | Paper difference |
+|---|---:|---:|---:|---:|
+| Two-Room · Grid rotation | 0.212 ± 0.005 | 0.201 ± 0.001 | +0.0100 [+0.0021, +0.0179] | -0.0439 |
+| Two-Room · Spatial wave | 0.426 ± 0.003 | 0.417 ± 0.005 | +0.0092 [-0.0008, +0.0197] | -0.0059 |
+| Reacher · Joint phase | 0.216 ± 0.028 | 0.216 ± 0.027 | -0.0008 [-0.0098, +0.0093] | -0.0007 |
+| Reacher · Harmonic | 0.167 ± 0.033 | 0.166 ± 0.035 | +0.0016 [-6.1e-06, +0.0035] | -0.0007 |
+| Cube · Quadratic | 0.312 ± 0.017 | 0.326 ± 0.020 | -0.0139 [-0.0310, +0.0026] | -0.0254 |
+| Cube · Delayed | 0.045 ± 0.005 | 0.044 ± 0.006 | +0.0012 [-0.0005, +0.0028] | +0.0122 |
+| PushT · Action rotation | 0.077 ± 0.002 | — | — | +0.0168 |
+| PushT · Contact rotation | 0.159 ± 0.004 | — | — | +0.0337 |
+
+We pair the two variants by initial state. Each of the three runs uses a separate set of 100 starts. The 95% intervals resample those pairs within each run 10,000 times. They measure variation across starts given the source weights. Differences use the unrounded reproduction values and the reported means from [Table 5](https://arxiv.org/html/2610.00722v2#S10.SS1).
 
 ## Does PPO checkpoint selection matter?
 

@@ -123,6 +123,64 @@ def paired_controllers(inputs, samples):
                     ]
 
 
+def paired_projection(inputs, samples):
+    """AdaJEPA uses 300 distinct starts and reloads the source for each."""
+    from benchmark_index import SHIFTS
+
+    original = Path(__file__).resolve().parents[1] / "results/additional/episodic-baseline"
+    for task, shift, *_ in SHIFTS:
+        groups = []
+        for seed in range(3):
+            rows = []
+            fingerprints = []
+            for suffix in ("trainable", "frozen"):
+                path = (
+                    original / shift / suffix / f"run{seed}.json"
+                    if task == "two"
+                    else inputs
+                    / "formal"
+                    / task
+                    / shift
+                    / f"ada-{suffix}"
+                    / f"run{seed}/result.json"
+                )
+                if not path.exists():
+                    break
+                run = json.loads(path.read_text())
+                if task == "two":
+                    assert (run["seed"], run["shift"]) == (seed, shift)
+                    batch = run["episodes"]
+                else:
+                    if not run.get("complete"):
+                        break
+                    cfg = run["config"]
+                    assert (cfg["seed"], cfg["task"], cfg["shift"], cfg["mode"]) == (
+                        seed,
+                        task,
+                        shift,
+                        "ada-" + suffix,
+                    )
+                    fingerprints.append(run["initial"])
+                    assert set(run["changed"]) == (
+                        {"predictor", "projector"} if suffix == "trainable" else {"predictor"}
+                    )
+                    batch = run["episodic"]["episodes"]
+                starts = [r["seed"] for r in batch]
+                assert starts == list(range(1000000 + 10000 * seed, 1000100 + 10000 * seed))
+                key = "end_score" if task == "two" else "score"
+                rows.append(
+                    np.array([[r[key], float(r["success"])] for r in batch], dtype=np.float64)
+                )
+            if len(rows) != 2:
+                break
+            if fingerprints:
+                assert fingerprints[0] == fingerprints[1]
+            groups.append(rows[0] - rows[1])
+        if len(groups) == 3:
+            for j, metric in enumerate(("score", "goal_hit")):
+                samples[(task, shift, "ada-projection", metric)] = [x[:, j] for x in groups]
+
+
 def main(args):
     samples = defaultdict(list)
     seen = set()
@@ -250,6 +308,7 @@ def main(args):
         samples[("pusht", "action", "bounded-vs-raw-500", "endpoint")].append(gap[1])
         samples[("pusht", "action", "bounded-vs-raw-500", "net_change")].append(gap[1] - gap[0])
     paired_controllers(args.inputs, samples)
+    paired_projection(args.inputs, samples)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8", newline="") as file:

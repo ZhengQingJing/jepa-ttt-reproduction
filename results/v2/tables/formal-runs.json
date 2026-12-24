@@ -2,6 +2,54 @@
   {
     "task": "cube",
     "shift": "delayed",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.04065512987090786
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 1000
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.05076309322403956
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 1000
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.040876564364523936
+    ],
+    "hits": [
+      0.0
+    ],
+    "updates": 1000
+  },
+  {
+    "task": "cube",
+    "shift": "delayed",
     "method": "ada-trainable",
     "seed": 0,
     "times": [
@@ -188,6 +236,54 @@
   {
     "task": "cube",
     "shift": "quadratic",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.3209536880905769
+    ],
+    "hits": [
+      0.29
+    ],
+    "updates": 822
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.34744881920701937
+    ],
+    "hits": [
+      0.33
+    ],
+    "updates": 797
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.308217443458142
+    ],
+    "hits": [
+      0.3
+    ],
+    "updates": 792
+  },
+  {
+    "task": "cube",
+    "shift": "quadratic",
     "method": "ada-trainable",
     "seed": 0,
     "times": [
@@ -332,6 +428,54 @@
   {
     "task": "reacher",
     "shift": "harmonic",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.19286635175878694
+    ],
+    "hits": [
+      0.15
+    ],
+    "updates": 914
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.1264177876438427
+    ],
+    "hits": [
+      0.08
+    ],
+    "updates": 949
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.1775187649564655
+    ],
+    "hits": [
+      0.12
+    ],
+    "updates": 930
+  },
+  {
+    "task": "reacher",
+    "shift": "harmonic",
     "method": "ada-trainable",
     "seed": 0,
     "times": [
@@ -376,6 +520,54 @@
       0.12
     ],
     "updates": 928
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-frozen",
+    "seed": 0,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.24269063132229146
+    ],
+    "hits": [
+      0.17
+    ],
+    "updates": 897
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-frozen",
+    "seed": 1,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.21808161557152111
+    ],
+    "hits": [
+      0.14
+    ],
+    "updates": 926
+  },
+  {
+    "task": "reacher",
+    "shift": "joint-phase",
+    "method": "ada-frozen",
+    "seed": 2,
+    "times": [
+      100
+    ],
+    "scores": [
+      0.18865484179850842
+    ],
+    "hits": [
+      0.13
+    ],
+    "updates": 925
   },
   {
     "task": "reacher",
