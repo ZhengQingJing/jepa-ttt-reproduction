@@ -13,6 +13,7 @@ Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per chec
 | Two-Room · Grid rotation | JEPA-TTT | 250 | 0.737 ± 0.007 | 0.648 | 0.718 | 70.7% |
 | Two-Room · Grid rotation | Action encoder | 250 | 0.340 ± 0.141 | 0.229 | 0.340 | 9.7% |
 | Two-Room · Grid rotation | Action correction | 250 | 0.251 ± 0.029 | 0.188 | 0.251 | 7.3% |
+| Two-Room · Grid rotation | Full model + SIGReg | 250 | 0.146 ± 0.136 | 0.120 | 0.113 | 1.3% |
 | Two-Room · Grid rotation | Sparse replay | 250 | 0.753 ± 0.002 | 0.677 | 0.751 | 79.3% |
 | Two-Room · Grid rotation | Sparse stream | 62 | 0.671 ± 0.005 | 0.558 | 0.651 | 55.0% |
 | Two-Room · Grid rotation | Matched sparse stream | 250 | 0.737 ± 0.005 | 0.635 | 0.723 | 74.0% |
@@ -40,6 +41,7 @@ The sign is JEPA-TTT AUC minus the control AUC. A negative value favors the cont
 |---|---|---:|---:|---:|
 | Two-Room · Grid rotation | Action encoder | +0.419 | [+0.405, +0.433] | +0.426 |
 | Two-Room · Grid rotation | Action correction | +0.460 | [+0.439, +0.480] | +0.484 |
+| Two-Room · Grid rotation | Full model + SIGReg | +0.529 | [+0.509, +0.548] | +0.565 |
 | Two-Room · Grid rotation | Sparse replay | -0.028 | [-0.035, -0.022] | -0.022 |
 | Two-Room · Spatial wave | Sparse replay | -0.010 | [-0.016, -0.005] | +0.045 |
 | Cube · Quadratic | Action encoder | +0.188 | [+0.154, +0.223] | +0.133 |
@@ -69,6 +71,7 @@ Each model scores the same 16 candidates at each of 96 states. We reuse the [sho
 | Frozen JEPA | 67.3% | 0.657 | 0.318 | +0.283 [+0.232, +0.335] |
 | JEPA-TTT | 86.8% | 0.940 | 0.036 | — |
 | Action encoder | 68.5% | 0.751 | 0.225 | +0.189 [+0.139, +0.241] |
+| Full model + SIGReg | 70.2% | 0.802 | 0.174 | +0.138 [+0.095, +0.183] |
 | Sparse replay | 86.7% | 0.954 | 0.022 | -0.014 [-0.036, +0.005] |
 | Action correction | 73.9% | 0.783 | 0.193 | +0.157 [+0.111, +0.208] |
 
@@ -85,6 +88,16 @@ Each model scores the same 16 candidates at each of 96 states. We reuse the [sho
 | Sparse replay | 81.5% | 0.889 | 0.027 | +0.002 [-0.019, +0.024] |
 
 [Rescoring records](records/diagnostics/) · [Paired estimates](tables/paired-deltas.csv)
+
+## Can the fixed reward head still score a real observation?
+
+We replay the same two initial action blocks at 96 states per shift. Each replay must match the archived hash of all three context frames. We score the two real images at steps 5 and 10 with the same frozen reward head. The only changing input is the image representation from the original model or one of three full-model checkpoints at episode 500. JEPA-TTT keeps its visual representation fixed, so its scores on real images match the frozen reference.
+
+| Shift | Frozen MSE | Full-model MSE | Increase and 95% interval |
+|---|---:|---:|---:|
+| [Two-Room · Grid rotation](records/readout/two/grid.json) | 0.000001 | 0.019670 | +0.019669 [+0.014492, +0.025261] |
+
+We compare each image score with the simulator label, average the squared errors within a state and resample paired states within each pool. Lower is better. The probe isolates the real-image scoring path from future prediction. It cannot attribute the entire change in closed-loop control to reward calibration. These are prefix frames, separate from the candidate-rollout images in the ranking test. [Replay code](../../experiments/v2/readout_check.py)
 
 ## PushT · single-run action boundary diagnostic
 

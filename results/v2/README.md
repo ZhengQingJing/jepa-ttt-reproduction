@@ -60,6 +60,12 @@ The additional modules improved the goal-hit rate by 40.0 percentage points, wit
 
 The [learned action-correction network](records/formal/cube/quadratic/correction/) adjusts the commands used inside the rollout. The simulator still receives the original command. With the same 250 updates, this control finished at 0.205 and hit the goal in 15.7% of trials. Its AUC of 0.188 was below the frozen score of 0.206. [AUC differences at equal update counts](controls.md) include the comparison with the paper.
 
+## Two-Room · Can the original reward head still interpret the images?
+
+Under grid rotation, updating the whole world model left a final task score of 0.113 versus 0.718 for JEPA-TTT. We then removed future prediction from a separate test. At 96 starting states, we replayed the same ten commands in five-step blocks and checked that the three context frames matched. Each model encoded the same two post-action images. We used the **same frozen reward head** for all encodings.
+
+On these 192 real simulator frames, mean squared error against the task labels was **0.0000013** for the original visual representation and **0.0197** after full-model training, averaged over three deployments. The [real-image check](controls.md) shows a loss of scoring accuracy even with the outcome already visible. It does not determine how much of the control gap comes from this error, since the dynamics predictor changes too.
+
 ## Reacher · Does the result depend on when we stop?
 
 On joint phase, PPO-TTT led JEPA-TTT at every scheduled checkpoint through episode 300. At episode 350, JEPA-TTT moved ahead, **0.424 to 0.361**. It finished at **0.635 to 0.397**, with goal-hit rates of 25.0% and 0.7%. Over the whole 500 episodes, PPO-TTT still had the higher normalized AUC, **0.427 to 0.379**. The paired 95% interval for JEPA-TTT minus PPO-TTT AUC was [−0.092, −0.005] over the 100 fixed starts.

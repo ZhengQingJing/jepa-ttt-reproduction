@@ -323,6 +323,19 @@ python experiments/v2/pusht_pool.py --pool runs/v2/rank/pusht/action/run0 \
   --out runs/v2/diagnostics/pool-0.json
 ```
 
+## Check the reward head on real images
+
+This additional control uses the two native command blocks saved in each of the 96 ranking contexts per shift. For each state, the script verifies all three RGB frames against the archived context hash. It compares the simulator score with the reward head applied to the actual images at steps 5 and 10. Each full-model checkpoint must preserve the source reward-head digest. No future prediction or planning is used to score these images.
+
+Use three completed full-model deployments for the chosen shift. Use the corresponding task environment and the renderer used for the original records. For example, from the Two-Room environment run the following after training the full models.
+
+```bash
+python experiments/v2/readout_check.py two grid \
+  --models runs/v2/formal --out runs/v2
+```
+
+The same check supports `two wave`, `reacher joint-phase` and `reacher harmonic`. For a given state, average the two squared errors and then average across the three model copies. Bootstrap the state-level differences within each of the three disjoint groups of 32 states. The [ablation tables](../../results/v2/controls.md) include complete triplets.
+
 ## Audit saved runs
 
 ```bash

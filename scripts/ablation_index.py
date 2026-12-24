@@ -430,6 +430,83 @@ def replay_storage(args, cells, zh):
     ]
 
 
+def alignment_cell(inputs, task, shift, seeds=(0, 1, 2)):
+    """Average within each physical state, then across states, not over duplicated frames."""
+    import numpy as np
+    from paired_intervals import interval_rng, mean_interval
+
+    record = json.loads((inputs / f"readout/{task}/{shift}.json").read_text())
+    assert record["task"] == task and record["shift"] == shift and record["steps"] == [5, 10]
+    assert set(record["adapted"]) == {str(k) for k in seeds}
+    context = []
+    for i in range(3):
+        bank = json.loads((inputs / f"rank/{task}/{shift}/run{i}/ranking.json").read_text())
+        assert bank["complete"] and bank["config"]["trained_episodes"] == 16
+        context.extend((x["seed"], x["context_sha"]) for x in bank["states"])
+    rows = record["states"]
+    assert context == [(r["seed"], r["context_sha"]) for r in rows]
+    assert len(set(context)) == len(rows) == record["starts"] == 96
+    for i in seeds:
+        file = inputs / f"formal/{task}/{shift}/full/run{i}/result.json"
+        src = json.loads(file.read_text())
+        assert src["complete"] and (src["episode"], src["updates"]) == (500, 250)
+        assert src["initial"] == record["initial"] and src["final"] == record["adapted"][str(i)]
+        assert src["initial"]["reward"] == src["final"]["reward"]
+    truth = np.array([r["actual"] for r in rows])
+    before = np.array([r["frozen"] for r in rows])
+    after = np.array([[r[f"full-{k}"] for r in rows] for k in seeds])
+    assert truth.shape == before.shape == (96, 2) and after.shape == (len(seeds), 96, 2)
+    for x in [truth, before, after]:
+        assert np.isfinite(x).all() and 0 <= x.min() <= x.max() <= 1.000001
+    before_mse = np.square(before - truth).mean(axis=1)
+    after_mse = np.square(after - truth).mean(axis=(0, 2))
+    difference = (after_mse - before_mse).reshape(3, 32)
+    _, n, avg, lo, hi = mean_interval(
+        difference, interval_rng(task, shift, "full-visual", "head-mse"), 10000
+    )
+    assert n == 96
+    return float(before_mse.mean()), float(after_mse.mean()), float(avg), float(lo), float(hi)
+
+
+def head_alignment(args, zh):
+    tr = lambda en, cn: cn if zh else en
+    table = []
+    for t, h, en, cn in SHIFTS:
+        if t not in ("two", "reacher") or not (args.inputs / f"readout/{t}/{h}.json").is_file():
+            continue
+        before, after, gap, lo, hi = alignment_cell(args.inputs, t, h)
+        name = tr(en, cn)
+        table.append(
+            f"| [{name}](records/readout/{t}/{h}.json) | {before:.6f} | {after:.6f} | {gap:+.6f} [{lo:+.6f}, {hi:+.6f}] |"
+        )
+    if not table:
+        return []
+    return [
+        tr(
+            "## Can the fixed reward head still score a real observation?",
+            "## 视觉表征变化后，原来的奖励头还看得准吗？",
+        ),
+        "",
+        tr(
+            "We replay the same two initial action blocks at 96 states per shift. Each replay must match the archived hash of all three context frames. We score the two real images at steps 5 and 10 with the same frozen reward head. The only changing input is the image representation from the original model or one of three full-model checkpoints at episode 500. JEPA-TTT keeps its visual representation fixed, so its scores on real images match the frozen reference.",
+            "每种扰动重放 96 个状态的前两个动作块。逐一核对三帧上下文的像素摘要，再让同一份冻结奖励头为第 5 步和第 10 步的真实画面打分。输入表征分别来自初始视觉模型和三份全模型更新 500 轮后的权重。JEPA-TTT 保留了原视觉表征，所以在真实画面上与冻结模型的评分一致。",
+        ),
+        "",
+        tr(
+            "| Shift | Frozen MSE | Full-model MSE | Increase and 95% interval |",
+            "| 扰动 | 冻结评分 MSE | 全模型更新后 MSE | 后者减前者与 95% 区间 |",
+        ),
+        "|---|---:|---:|---:|",
+        *table,
+        "",
+        tr(
+            "We compare each image score with the simulator label, average the squared errors within a state and resample paired states within each pool. Lower is better. The probe isolates the real-image scoring path from future prediction. It cannot attribute the entire change in closed-loop control to reward calibration. These are prefix frames, separate from the candidate-rollout images in the ranking test. [Replay code](../../experiments/v2/readout_check.py)",
+            "每幅图像与模拟器给出的真实标签计算平方误差，先在状态内平均，再按候选池对配对状态重采样。越低越好。这个对照把真实画面的评分与未来状态预测分开，但不能把整个闭环控制差距都归因于奖励评分。此处使用起始上下文画面，排序实验使用候选执行过程中的画面。[回放代码](../../experiments/v2/readout_check.py)",
+        ),
+        "",
+    ]
+
+
 def signed_limit(raw):
     """Keep a tiny nonzero bound visible without printing negative zero."""
     value = float(raw)
@@ -501,6 +578,7 @@ def make(args, zh):
         *replay_storage(args, cells, zh),
         *long_table(args, zh, "grid"),
         *long_table(args, zh, "wave"),
+        *head_alignment(args, zh),
         *boundary_test(args, zh),
         tr("## Should AdaJEPA update the visual projection?", "## AdaJEPA 要不要更新视觉投影层？"),
         "",
