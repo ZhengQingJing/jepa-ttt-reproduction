@@ -17,7 +17,7 @@ Click a cell to open the records for the largest published budget per seed. Each
 | FOWM | [**500**](records/formal-fowm/two/grid/fowm/) | [**500**](records/formal-fowm/two/wave/fowm/) | [**500**](records/formal-fowm/reacher/joint-phase/fowm/) | [**500**](records/formal-fowm/reacher/harmonic/fowm/) | [**500**](records/formal-fowm/cube/quadratic/fowm/) | [**500**](records/formal-fowm/cube/delayed/fowm/) | [**500**](records/formal-fowm/pusht/action/fowm/) | [**500**](records/formal-fowm/pusht/contact/fowm/) |
 | Action encoder | [**500**](records/formal/two/grid/action-only/) | [**500**](records/formal/two/wave/action-only/) | [16](records/paired/reacher/joint-phase/action-only/) | [16](records/paired/reacher/harmonic/action-only/) | [**500**](records/formal/cube/quadratic/action-only/) | [16](records/paired/cube/delayed/action-only/) | [16](records/paired/pusht/action/action-only/) | [16](records/paired/pusht/contact/action-only/) |
 | Action correction | [**500**](records/formal/two/grid/correction/) | [**500**](records/formal/two/wave/correction/) | [16](records/paired/reacher/joint-phase/correction/) | [16](records/paired/reacher/harmonic/correction/) | [**500**](records/formal/cube/quadratic/correction/) | [16](records/paired/cube/delayed/correction/) | [16](records/paired/pusht/action/correction/) | [16](records/paired/pusht/contact/correction/) |
-| Full model + SIGReg | [**500**](records/formal/two/grid/full/) | [**500**](records/formal/two/wave/full/) | [**500**](records/formal/reacher/joint-phase/full/) | [16](records/paired/reacher/harmonic/full/) | [16](records/paired/cube/quadratic/full/) | [16](records/paired/cube/delayed/full/) | [16](records/paired/pusht/action/full/) | [16](records/paired/pusht/contact/full/) |
+| Full model + SIGReg | [**500**](records/formal/two/grid/full/) | [**500**](records/formal/two/wave/full/) | [**500**](records/formal/reacher/joint-phase/full/) | [**500**](records/formal/reacher/harmonic/full/) | [**500**](records/formal/cube/quadratic/full/) | [16](records/paired/cube/delayed/full/) | [16](records/paired/pusht/action/full/) | [16](records/paired/pusht/contact/full/) |
 | Sparse replay | [**500**](records/formal/two/grid/sparse-replay/) | [**500**](records/formal/two/wave/sparse-replay/) | [16](records/paired/reacher/joint-phase/sparse-replay/) | [16](records/paired/reacher/harmonic/sparse-replay/) | [16](records/paired/cube/quadratic/sparse-replay/) | [16](records/paired/cube/delayed/sparse-replay/) | [16](records/paired/pusht/action/sparse-replay/) | [16](records/paired/pusht/contact/sparse-replay/) |
 | Retained AdaJEPA | [**500**](records/formal/two/grid/ada-retained/) | [**500**](records/formal/two/wave/ada-retained/) | [16](records/paired/reacher/joint-phase/ada-retained/) | [16](records/paired/reacher/harmonic/ada-retained/) | [16](records/paired/cube/quadratic/ada-retained/) | [16](records/paired/cube/delayed/ada-retained/) | [16](records/paired/pusht/action/ada-retained/) | [16](records/paired/pusht/contact/ada-retained/) |
 | Sparse stream | [**500**](../additional/stream-controls/grid/sparse/) | [**500**](../additional/stream-controls/wave/sparse/) | [16](records/paired/reacher/joint-phase/sparse/) | [16](records/paired/reacher/harmonic/sparse/) | [16](records/paired/cube/quadratic/sparse/) | [16](records/paired/cube/delayed/sparse/) | [16](records/paired/pusht/action/sparse/) | [16](records/paired/pusht/contact/sparse/) |
@@ -60,9 +60,12 @@ Each deployment lasts 500 episodes and uses 100 fixed evaluation starts per chec
 | Two-Room · Spatial wave | Reset state | 2,000 | 0.464 ± 0.026 | 0.450 | 0.464 | 7.7% |
 | Reacher · Joint phase | JEPA-TTT | 250 | 0.635 ± 0.013 | 0.379 | 0.635 | 25.0% |
 | Reacher · Joint phase | Full model + SIGReg | 250 | 0.837 ± 0.098 | 0.405 | 0.837 | 9.3% |
+| Reacher · Harmonic | JEPA-TTT | 250 | 0.741 ± 0.088 | 0.431 | 0.741 | 30.7% |
+| Reacher · Harmonic | Full model + SIGReg | 250 | 0.768 ± 0.037 | 0.512 | 0.730 | 12.7% |
 | Cube · Quadratic | JEPA-TTT | 250 | 0.641 ± 0.012 | 0.522 | 0.640 | 98.3% |
 | Cube · Quadratic | Action encoder | 250 | 0.468 ± 0.023 | 0.334 | 0.468 | 58.3% |
 | Cube · Quadratic | Action correction | 250 | 0.216 ± 0.027 | 0.188 | 0.205 | 15.7% |
+| Cube · Quadratic | Full model + SIGReg | 250 | 0.482 ± 0.027 | 0.299 | 0.373 | 28.0% |
 
 Only shifts with at least one completed control are listed. The persistence pair uses within-episode batches of eight. The retained AdaJEPA variant updates after each completed action block. The [archived controls](tables/archive.csv) and [new runs](tables/formal.csv) provide the individual protocols.
 
@@ -81,8 +84,10 @@ The sign is JEPA-TTT AUC minus the control AUC. A negative value favors the cont
 | Two-Room · Spatial wave | Full model + SIGReg | +0.422 | [+0.407, +0.435] | +0.571 |
 | Two-Room · Spatial wave | Sparse replay | -0.010 | [-0.016, -0.005] | +0.045 |
 | Reacher · Joint phase | Full model + SIGReg | -0.027 | [-0.072, +0.022] | -0.093 |
+| Reacher · Harmonic | Full model + SIGReg | -0.080 | [-0.108, -0.051] | -0.086 |
 | Cube · Quadratic | Action encoder | +0.188 | [+0.154, +0.223] | +0.133 |
 | Cube · Quadratic | Action correction | +0.334 | [+0.300, +0.366] | +0.269 |
+| Cube · Quadratic | Full model + SIGReg | +0.223 | [+0.214, +0.233] | +0.061 |
 
 Only complete three-run comparisons appear. Reference differences use the respective JEPA-TTT column from [Table 11](https://arxiv.org/html/2610.00722v2#S14.SS1) for trainable components and [Table 12](https://arxiv.org/html/2610.00722v2#S14.SS2) for sparse replay. The other parts of this page also cover protocols with different update budgets.
 
@@ -95,6 +100,7 @@ In [Reacher](../../experiments/reacher/reacher_task.py), the mean score rewards 
 | Shift | Both hit | JEPA-TTT only | Full only | Neither hit | Median RMS, JEPA-TTT → full (rad) |
 |---|---:|---:|---:|---:|---:|
 | Joint phase | 14 | 61 | 14 | 211 | 1.072 → 0.479 |
+| Harmonic | 22 | 70 | 16 | 192 | 0.630 → 0.538 |
 
 The table pairs three deployments on the same 100 starts per shift. These 300 pairs share 100 distinct start IDs. The figure also includes one frozen evaluation per start. [Per-trial scores and error bins](tables/reacher-errors.csv)
 
@@ -184,6 +190,8 @@ We replay the same two initial action blocks at 96 states per shift. Each replay
 | [Two-Room · Grid rotation](records/readout/two/grid.json) | 0.000001 | 0.019670 | +0.019669 [+0.014492, +0.025261] |
 | [Two-Room · Spatial wave](records/readout/two/wave.json) | 0.000001 | 0.056900 | +0.056898 [+0.051581, +0.062113] |
 | [Reacher · Joint phase](records/readout/reacher/joint-phase.json) | 0.000002 | 0.026274 | +0.026272 [+0.019472, +0.033819] |
+| [Reacher · Harmonic](records/readout/reacher/harmonic.json) | 0.000002 | 0.012048 | +0.012046 [+0.009540, +0.014780] |
+| [Cube · Quadratic](records/readout/cube/quadratic.json) | 0.000112 | 0.012899 | +0.012786 [+0.009848, +0.016045] |
 
 We compare each image score with the simulator label, average the squared errors within a state and resample paired states within each pool. Lower is better. The probe isolates the real-image scoring path from future prediction. It cannot attribute the entire change in closed-loop control to reward calibration. These are prefix frames, separate from the candidate-rollout images in the ranking test. [Replay code](../../experiments/v2/readout_check.py)
 

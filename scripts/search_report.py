@@ -1,4 +1,4 @@
-"""Generate the CEM budget analysis from the two independently audited protocols."""
+"""Generate the CEM budget analysis from independently audited protocols."""
 
 from argparse import ArgumentParser
 from pathlib import Path
@@ -18,6 +18,67 @@ LABELS = {
 def read(p):
     with p.open(encoding="utf8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def collection_table(folder, zh):
+    """Read all four cells of each comparison as matched score means."""
+    file = folder / "collection-effect.csv"
+    if not file.exists():
+        return []
+    tr = lambda en, cn: cn if zh else en
+    lines = [
+        tr(
+            "## Does more search help while collecting training experience?",
+            "## 采集训练经验时，多搜一些方案有用吗？",
+        ),
+        "",
+        tr(
+            "We changed the search budget at two points. During 16 episodes the planner chose the actions that generated training experience. After eight updates we froze the weights and evaluated both planners on each of 100 starts. All settings used three deployment seeds and the same training starts. Actions and resulting images could differ.",
+            "同样部署 16 轮，同样更新 8 次，规划器先负责选择动作、收集训练经验。随后冻结权重，分别用小搜索和大搜索在 100 个起点上评测。三次部署的起点按种子配对，执行的动作与看到的画面可以不同。",
+        ),
+        "",
+        tr(
+            "The first label is the collection budget and the second is the evaluation budget. Small uses 32 candidates for 3 iterations. Large uses 256 for 6. Both keep the top eighth. The last column compares the two collectors under the same large evaluation budget.",
+            "箭头左侧是采集预算，右侧是评测预算。小搜索每轮采样 32 个候选，迭代 3 轮。大搜索采样 256 个，迭代 6 轮。两边都保留前八分之一。最后一列在大搜索评测下，用大搜索采集的得分减去小搜索采集的得分。",
+        ),
+        "",
+        tr(
+            "| Task | Method | Small → small | Small → large | Large → small | Large → large | Collection gap [95% interval] |",
+            "| 任务 | 方法 | 小 → 小 | 小 → 大 | 大 → 小 | 大 → 大 | 采集差值 [95% 区间] |",
+        ),
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    labels = {
+        "dense-replay": "JEPA-TTT",
+        "action-only": tr("Action encoder", "动作编码器"),
+        "correction": tr("Action correction", "动作补偿"),
+    }
+    tasks = {"two": tr("Two-Room grid", "网格旋转"), "cube": tr("Cube quadratic", "Cube 二次串扰")}
+    for row in read(file):
+        values = " | ".join(
+            f"{float(row['score_' + budget]):.4f}" for budget in ("ss", "sl", "ls", "ll")
+        )
+        key = "score_collect_large_eval"
+        delta = float(row[key])
+        lo, hi = float(row[key + "_lo"]), float(row[key + "_hi"])
+        path = f"records/collection-budget/{row['task']}/{row['shift']}/{row['method']}/"
+        lines.append(
+            f"| {tasks[row['task']]} | [{labels[row['method']]}]({path}) | {values} | {delta:+.4f} [{lo:+.4f}, {hi:+.4f}] |"
+        )
+    lines += [
+        "",
+        tr(
+            "Each cell is a mean terminal score. We use all 100 standard starts including the original eight. These exploratory intervals resample starts 10,000 times after averaging the three paired differences per start. They hold the trained weights fixed. Each row compares early adaptation under two collection policies and leaves the update count unchanged.",
+            "表内为平均终点得分，使用全部 100 个标准起点，包含最初筛查的 8 个。每个起点先对三组配对差值取均值，再按起点有放回重采样 10,000 次。区间只描述已有权重下的起点差异。这项探索性对照只测适应早期，两种采集策略的更新次数相同。",
+        ),
+        "",
+        tr(
+            "The [full table](tables/collection-effect.csv) also reports goal hits, per-seed differences and the interaction between collection and evaluation budgets. [Small-budget collection](records/paired/) · [Additional evaluations](records/search-budget/) · [Large-budget collection](records/collection-budget/)",
+            "[完整表](tables/collection-effect.csv)另列命中率、各个种子的差值和两个预算之间的交互效应。[小搜索采集](records/paired/) · [补充评测](records/search-budget/) · [大搜索采集](records/collection-budget/)",
+        ),
+        "",
+    ]
+    return lines
 
 
 def note(inputs, zh):
@@ -204,6 +265,7 @@ def note(inputs, zh):
             ),
             "",
         ]
+    lines.extend(collection_table(inputs, zh))
     lines.append(
         tr(
             "[Commands and interpretation](../../experiments/v2/#search-budget-diagnostics) · [Recompute from records](../../scripts/rebuild_v2.py)",

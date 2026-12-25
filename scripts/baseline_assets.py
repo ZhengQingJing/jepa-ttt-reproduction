@@ -1,4 +1,4 @@
-"""Install optional PPO and FOWM source checkpoints with pinned file hashes.
+"""Install verified PPO, FOWM and Two-Room offline reference assets.
 
 Python 3.11 standard library only. The FOWM packages contain the training
 replay in exactly the order used to assign offline sampling priorities.
@@ -15,7 +15,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = json.loads(Path(__file__).with_suffix(".json").read_text(encoding="utf8"))
-URL = "https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/download/v1.3.0/"
+URL = "https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/download/"
 
 
 def check(path, record):
@@ -66,8 +66,9 @@ def install(name, args):
             archive = args.archives / filename
         else:
             archive = temp / filename
+            release = meta.get("release", "v1.3.0")
             with (
-                urllib.request.urlopen(URL + filename, timeout=180) as src,
+                urllib.request.urlopen(f"{URL}{release}/{filename}", timeout=180) as src,
                 archive.open("xb") as f,
             ):
                 shutil.copyfileobj(src, f, 1024 * 1024)

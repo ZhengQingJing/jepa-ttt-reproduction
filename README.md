@@ -116,6 +116,8 @@ Among the main controllers, **JEPA-TTT** had the highest goal-hit rate at episod
 
 **Does replay need all those windows?** A [sparse-replay ablation](results/v2/controls.md) stored 4,000 windows in place of 16,000, keeping all 250 updates. It reached 79.3% on grid rotation, above dense replay’s 70.7%. On spatial wave it reached 65.0%, below dense replay’s 73.0%. Both buffers grew with deployment time.
 
+**What if we can train in the changed environment?** With 3,000 trajectories and a new reward head per shift, [offline retraining](results/v2/reference.md) hit the goal on **81/100** grid starts and **92/100** wave starts. Each reference uses one training seed. JEPA-TTT saw 500 episodes per deployment and kept its original reward head. To repeat the evaluation, [download the weights and data](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.4.0) with `python scripts/baseline_assets.py reference-grid` or use `reference-wave`.
+
 ### Two-Room · What if a better plan is already available?
 
 We held 15 of 16 plans fixed at each of 96 grid-rotation states. In **65 states**, the replacement beat all 16 original plans in the simulator. Frozen JEPA chose it **0/65** times. JEPA-TTT chose it **64/65** times. Across all 96 states, the adapted model’s return also **fell in 13** after the swap. This extra test evaluates a single 25-step decision.

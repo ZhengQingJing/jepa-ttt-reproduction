@@ -124,5 +124,82 @@
       }
     },
     "sha256": "f40e597b284f99f44d0c6f2c5a880ec724f1c9785d222a2088d3df1a07a239c7"
+  },
+  "reference-grid": {
+    "bytes": 69450091,
+    "entries": {
+      "reference-two/grid/check.json": {
+        "bytes": 123,
+        "sha256": "3fad15bf3580d5126fe9c83461241df01352b6cb130514ec8d34f4f784033c7b"
+      },
+      "reference-two/grid/collection.json": {
+        "bytes": 269,
+        "sha256": "fd6214533090b1ffb8923eb335964a76e527da64264623c7c98ac2646bf39ed8"
+      },
+      "reference-two/grid/logs/scratch-progress.pt": {
+        "bytes": 1379,
+        "sha256": "e97515fe75740aaba529230038d2f244c339f509d8522a0d66a286739a0b0c69"
+      },
+      "reference-two/grid/models/scratch-reward.pt": {
+        "bytes": 465583,
+        "sha256": "613023abb37a34c11aba14376500b60267a702d20e9b2c6df67e1cc306cd8311"
+      },
+      "reference-two/grid/models/scratch-weights.pt": {
+        "bytes": 72299081,
+        "sha256": "37bc597d1b5cdd459a7fbddefb14167e717a42b6dc7c87a3ef04b38c1a6f723c"
+      },
+      "reference-two/grid/trajectories.npz": {
+        "bytes": 2063229,
+        "sha256": "dc27029a9bf319f69d10325155cec273b850ef5f03e0707545e024ab5e8df102"
+      }
+    },
+    "release": "v1.4.0",
+    "sha256": "a99cd7eb5fe5aa72a8eb35c1b8e2328f8d2acf55a2ebc2aff9c0bfabf95e7daf"
+  },
+  "reference-probes": {
+    "bytes": 133797904,
+    "entries": {
+      "reference-two/grid/models/epoch-09.pt": {
+        "bytes": 72291873,
+        "sha256": "7e3a32b49184484381328bd77001ff002df59630e8677a8c81eb9a58917dc8d6"
+      },
+      "reference-two/wave/models/epoch-01.pt": {
+        "bytes": 72291873,
+        "sha256": "2c30940e04e55da9b83122854edd469b367949ff73467e31962140f764f174a7"
+      }
+    },
+    "release": "v1.4.0",
+    "sha256": "43f7475389bbde29e3648a8ab4ced542f659316ca99e28c4c858362e716f5917"
+  },
+  "reference-wave": {
+    "bytes": 69598534,
+    "entries": {
+      "reference-two/wave/check.json": {
+        "bytes": 123,
+        "sha256": "9975bbcf3d34428e06f5a750554931f39b78cb1c22c5476d721f2edb35e1b6a6"
+      },
+      "reference-two/wave/collection.json": {
+        "bytes": 269,
+        "sha256": "9d88e2c9599346c47c9c39c91eb9aec7281003a7bb18eb5dc2f735c47ce425bf"
+      },
+      "reference-two/wave/logs/scratch-progress.pt": {
+        "bytes": 1379,
+        "sha256": "358e60d53a4d2439c62e4e780b4451ae12bd5dd06573a820c1579a3aa39df8ce"
+      },
+      "reference-two/wave/models/scratch-reward.pt": {
+        "bytes": 465583,
+        "sha256": "6a9da4db7b1c25561502a023aa268c686dec05174a8deffa0533023245ff56a6"
+      },
+      "reference-two/wave/models/scratch-weights.pt": {
+        "bytes": 72299081,
+        "sha256": "bfa7e1ea4d3f58984b7c1f71af00b7c0180f06703579cd45bacf51dbdd1c54c3"
+      },
+      "reference-two/wave/trajectories.npz": {
+        "bytes": 2212291,
+        "sha256": "25cac204823d7271e8fd2bc433df9e04ded377e96ad76ab0155dc5abb06feeb2"
+      }
+    },
+    "release": "v1.4.0",
+    "sha256": "5056ab4c0aa226f95c3f8dcf3c2bf3bf02d322d173cf2b17a098b72cc933fc9e"
   }
 }

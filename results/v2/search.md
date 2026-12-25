@@ -72,4 +72,23 @@ For each start we subtract the frozen score from the adapted score twice, once a
 
 The two budgets here change evaluation only. The 16-episode and 500-episode models also used different planning budgets during training, so comparing the two checkpoints does not isolate the effect of time alone.
 
+## Does more search help while collecting training experience?
+
+We changed the search budget at two points. During 16 episodes the planner chose the actions that generated training experience. After eight updates we froze the weights and evaluated both planners on each of 100 starts. All settings used three deployment seeds and the same training starts. Actions and resulting images could differ.
+
+The first label is the collection budget and the second is the evaluation budget. Small uses 32 candidates for 3 iterations. Large uses 256 for 6. Both keep the top eighth. The last column compares the two collectors under the same large evaluation budget.
+
+| Task | Method | Small → small | Small → large | Large → small | Large → large | Collection gap [95% interval] |
+|---|---|---:|---:|---:|---:|---:|
+| Cube quadratic | [JEPA-TTT](records/collection-budget/cube/quadratic/dense-replay/) | 0.3550 | 0.1135 | 0.3627 | 0.1550 | +0.0415 [+0.0177, +0.0667] |
+| Cube quadratic | [Action encoder](records/collection-budget/cube/quadratic/action-only/) | 0.4654 | 0.2011 | 0.4587 | 0.2044 | +0.0033 [-0.0023, +0.0111] |
+| Cube quadratic | [Action correction](records/collection-budget/cube/quadratic/correction/) | 0.4565 | 0.2074 | 0.4652 | 0.2070 | -0.0004 [-0.0030, +0.0023] |
+| Two-Room grid | [JEPA-TTT](records/collection-budget/two/grid/dense-replay/) | 0.4008 | 0.4690 | 0.3782 | 0.4418 | -0.0272 [-0.0591, +0.0040] |
+| Two-Room grid | [Action encoder](records/collection-budget/two/grid/action-only/) | 0.2117 | 0.1693 | 0.2049 | 0.1703 | +0.0010 [+0.0001, +0.0024] |
+| Two-Room grid | [Action correction](records/collection-budget/two/grid/correction/) | 0.1920 | 0.1700 | 0.1925 | 0.1699 | -0.0001 [-0.0004, +0.0001] |
+
+Each cell is a mean terminal score. We use all 100 standard starts including the original eight. These exploratory intervals resample starts 10,000 times after averaging the three paired differences per start. They hold the trained weights fixed. Each row compares early adaptation under two collection policies and leaves the update count unchanged.
+
+The [full table](tables/collection-effect.csv) also reports goal hits, per-seed differences and the interaction between collection and evaluation budgets. [Small-budget collection](records/paired/) · [Additional evaluations](records/search-budget/) · [Large-budget collection](records/collection-budget/)
+
 [Commands and interpretation](../../experiments/v2/#search-budget-diagnostics) · [Recompute from records](../../scripts/rebuild_v2.py)

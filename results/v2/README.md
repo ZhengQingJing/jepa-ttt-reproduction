@@ -66,6 +66,8 @@ The additional modules improved the goal-hit rate by 40.0 percentage points, wit
 
 The [learned action-correction network](records/formal/cube/quadratic/correction/) adjusts the commands used inside the rollout. The simulator still receives the original command. With the same 250 updates, this control finished at 0.205 and hit the goal in 15.7% of trials. Its AUC of 0.188 was below the frozen score of 0.206. [AUC differences at equal update counts](controls.md) include the comparison with the paper.
 
+[Varying search during collection and evaluation separately](search.md) held the budget at 16 episodes, eight updates and 100 evaluation starts. On Cube quadratic, with large search at evaluation, increasing JEPA-TTT’s collection budget raised its score from 0.1135 to 0.1550. With the latter weights fixed, increasing the evaluation budget lowered its score from 0.3627 to 0.1550. The action encoder alone led JEPA-TTT in all four early comparisons. The order reversed at episode 500.
+
 ## Two-Room · Can the original reward head still interpret the images?
 
 Under grid rotation, updating the whole world model left a final task score of 0.113 versus 0.718 for JEPA-TTT. We then removed future prediction from a separate test. At 96 starting states, we replayed the same ten commands in five-step blocks and checked that the three context frames matched. Each model encoded the same two post-action images. We used the **same frozen reward head** for all encodings.

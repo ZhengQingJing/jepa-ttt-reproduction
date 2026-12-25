@@ -78,6 +78,23 @@ python experiments/v2/render_swap.py --out runs/proposal-swap.webp \
 
 The [shifted-data comparison](../../results/v2/reference.md) follows [Table 10](https://arxiv.org/html/2610.00722v2#S12.SS4) on Two-Room. For each shift, train one model from scratch on 3,000 trajectories in the changed environment, fit a new reward head, then evaluate once on the same 100 starts as the main experiment. The online learner keeps its original reward head and encounters 500 shifted episodes. These methods use different training data and supervision.
 
+### Evaluate the supplied checkpoints
+
+The [offline references](https://github.com/ZhengQingJing/jepa-ttt-reproduction/releases/tag/v1.4.0) support evaluation without retraining. Each archive contains 3,000 compressed simulator trajectories, collection and replay counts, a final world model, its own reward head and an epoch summary. The installer checks the archive and each member. Use `grid` or `wave` after the Two-Room setup.
+
+```bash
+shift=grid
+python scripts/baseline_assets.py "reference-$shift"
+python scripts/baseline_assets.py "reference-$shift" --check
+python experiments/v2/shift_reference.py "$shift" verify --out runs/baselines/reference-two
+python experiments/v2/shift_reference.py "$shift" evaluate --out runs/baselines/reference-two
+python scripts/shift_comparison.py --inputs runs/baselines --out runs/reference-report
+```
+
+The verification stage replays 40 stored trajectories. Evaluation uses CUDA. Compare `runs/baselines/reference-two/$shift/reference.json` with the [100 published starts](../../results/v2/records/reference-two/). Keep fresh training runs in a separate folder.
+
+### Train from scratch
+
 ```bash
 for shift in grid wave; do
   for stage in collect train head evaluate; do
@@ -97,6 +114,8 @@ python experiments/v2/shift_reference.py original collect \
 Training uses 128 windows per batch. The `--recompute` flag lowers memory use by recomputing visual activations during the backward pass. To resume, rerun the train stage with the same dataset, output location and flag. The most recent completed epoch stores parameters, optimizer state and random number states. Separate output directories keep these runs isolated from the original pretrained model.
 
 ### Read-only normalization check
+
+To inspect the downloaded weights, first evaluate the selected shifts as above. Install both early checkpoints with `python scripts/baseline_assets.py reference-probes`. In the loop below change `runs/v2` to `runs/baselines`, restrict the shifts to those you evaluated, and add `if [ "$e" = 20 ]; then file=scratch-weights.pt; fi` after setting `file`. The probe verifies the final checkpoint hash against the saved evaluation.
 
 The saved early grid and wave snapshots in this study came from epochs 9 and 1. Each was the first available checkpoint after resuming, and is compared to epoch 20 of the same run. Use the optional snapshots above on your own training run. This probe changes the statistics used in a forward pass on a separate model copy. It verifies that the stored statistics reproduce the normal projector output and that all model tensors remain unchanged.
 
@@ -337,6 +356,25 @@ python scripts/audit_search.py --inputs runs/v2 --out runs/v2/summary/search.csv
 ```
 
 Omit `--extend` to run only the first eight starts at all four combinations of candidate count and iteration count. The larger evaluation keeps just the two main budgets for the remaining 92. The check validates the frozen scores against the original benchmark and compares each policy fingerprint with the matching training record.
+
+### Vary the search used to collect training experience
+
+Use the same 16 episodes, eight updates and three deployment seeds. Test both planners with the saved weights on the same 100 starts. The small-collection records come from the short runs and the search sweep above. Run the following commands in the matching environment for each task.
+
+```bash
+# For Two-Room, use task=two and shift=grid.
+task=cube
+shift=quadratic
+python experiments/v2/run_jepa.py "$task" --shifts "$shift" \
+  --modes dense-replay action-only correction --seeds 0 1 2 \
+  --episodes 16 --period 16 --eval-n 100 --ada-episodes 8 --chunk 4 \
+  --samples 256 --elites 32 --iterations 6 --save-period 8 \
+  --out runs/v2/collection-budget
+python experiments/v2/collection_budget.py "$task" --models runs/v2/collection-budget
+python scripts/collection_effect.py --inputs runs/v2 --out runs/collection-effect.csv
+```
+
+The first script saves the 256 × 6 evaluation. The second verifies parameter identities and evaluates the same weights using 32 × 3. In the [paired analysis](../../scripts/collection_effect.py), the first letter denotes collection and the second denotes evaluation. For example, `score_sl` uses small collection and large evaluation. The interaction is the effect of increasing the collection budget under large evaluation minus its effect under small evaluation.
 
 ## PushT action-boundary sensitivity
 

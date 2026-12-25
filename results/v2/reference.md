@@ -19,6 +19,19 @@ The paper’s offline score was 0.8021. Our independent estimate is 0.7491 with 
 
 [Collection and evaluation log](records/reference-two/grid/reference.json) · 216,503 observation rows · 163,263 training windows · 3,122 states checked by replay
 
+## Spatial wave
+
+| Training | Mean score | Goal hits |
+|---|---:|---:|
+| Original dynamics, frozen | 0.4445 | 5.0% |
+| JEPA-TTT at its peak, episode 500 | 0.7361 | 73.0% |
+| JEPA-TTT at 500 | 0.7361 | 73.0% |
+| Trained offline under the shift | 0.7853 | 92.0% |
+
+The paper’s offline score was 0.7993. Our independent estimate is 0.7853 with a normal-approximation 95% interval of [0.7740, 0.7966] over starts. It differs from the best online score by +0.0492 and from the final online score by +0.0492 (paired 95% interval [+0.0312, +0.0692]).
+
+[Collection and evaluation log](records/reference-two/wave/reference.json) · 231,612 observation rows · 177,859 training windows · 3,285 states checked by replay
+
 We cap the noisy expert trajectories at 100 steps and independently replay 40 episodes per shift. For the paired interval we resample 100 starts with replacement 10,000 times. The intervals describe variation across starts for these particular model weights. Each offline reference uses a single training seed.
 
 ## Validation check · visual normalization
@@ -31,5 +44,7 @@ For each checkpoint, 1,024 training windows provide the replacement statistics. 
 |---|---:|---:|---:|---:|---:|---:|
 | [Grid rotation](records/reference-two/grid/normalization-9.json) | 9 | 0.22070 | 0.02302 | 0.22408 | 0.02343 | 0.9971 → 0.9807 |
 | [Grid rotation](records/reference-two/grid/normalization-20.json) | 20 | 0.01594 | 0.01628 | 0.01619 | 0.01677 | 0.9784 → 0.9786 |
+| [Spatial wave](records/reference-two/wave/normalization-1.json) | 1 | 764.04513 | 0.28680 | 831.29254 | 0.29502 | 28.1587 → 0.9419 |
+| [Spatial wave](records/reference-two/wave/normalization-20.json) | 20 | 0.01175 | 0.01211 | 0.01221 | 0.01271 | 0.9970 → 0.9974 |
 
 A change in representation scale changes the raw error. These probes cannot establish that a controller improves. The [CSV](tables/reference-normalization.csv) also reports error divided by mean target energy. The inspection-batch setting uses evaluation features and is diagnostic only.

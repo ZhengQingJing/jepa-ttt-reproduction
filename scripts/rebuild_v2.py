@@ -57,6 +57,10 @@ def build(records, out):
         )
         if (records / "search-budget").exists():
             run("audit_search", "--inputs", records, "--out", tables / "search.csv")
+        if (records / "collection-budget").is_dir():
+            from collection_effect import build_collection
+
+            build_collection(records, tables / "collection-effect.csv")
         run("search_report", "--tables", tables, "--out", v)
 
 

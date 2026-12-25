@@ -55,11 +55,27 @@ def run(args):
     folder = args.data / args.shift
     data, info = load_and_check(folder, args.shift)
     snap = torch.load(args.checkpoint, weights_only=True, map_location="cpu")
-    assert snap["data"] in (info["data_sha256"] + "-recompute", info["data_sha256"] + "-direct")
+    if "model" in snap:
+        # Snapshots saved by --keep-epochs include their data identity.
+        assert snap["data"] in (info["data_sha256"] + "-recompute", info["data_sha256"] + "-direct")
+        params, epoch = snap["model"], int(snap["epoch"])
+    else:
+        # The final evaluation checkpoint is a plain state dict. Bind it to
+        # the matching evaluation record before assigning an epoch or dataset.
+        record = json.loads((folder / "reference.json").read_text(encoding="utf8"))
+        with args.checkpoint.open("rb") as f:
+            actual = hashlib.file_digest(f, "sha256").hexdigest()
+        if (
+            record["shift"] != args.shift
+            or record["collection"] != info
+            or record["model_sha256"] != actual
+            or record["pretraining"]["epoch"] != 20
+        ):
+            raise ValueError("Checkpoint and evaluation record differ")
+        params, epoch = snap, 20
     model = model_init()
-    model.load_state_dict(snap["model"], strict=True)
-    epoch = int(snap["epoch"])
-    del snap
+    model.load_state_dict(params, strict=True)
+    del params, snap
     weight = fingerprint(model)
     model.cuda().eval().requires_grad_(False)
     env = TwoRoomEnv()
